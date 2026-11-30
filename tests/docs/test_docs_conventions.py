@@ -20,6 +20,7 @@ REQUIRED_DOCS: list[str] = [
     "reference/README.md",
     "journal/README.md",
     "plans/README.md",
+    "assessment/2026-11-30-v0-prototype-assessment.md",
 ]
 
 _EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -84,3 +85,8 @@ def test_no_email_addresses_in_docs() -> None:
         if not _ALLOWED_EMAIL.search(address)
     ]
     assert leaks == []
+
+
+def test_assessment_cites_code() -> None:
+    text = (DOCS / "assessment/2026-11-30-v0-prototype-assessment.md").read_text(encoding="utf-8")
+    assert len(re.findall(r"\b\w+\.py:\d+", text)) >= 15

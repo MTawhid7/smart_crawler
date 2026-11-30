@@ -29,6 +29,8 @@ They asked for three things: a critical evaluation of the Antigravity-built prot
 
 ## 1. Assessment of the v0 prototype
 
+Full assessment with file-and-line evidence: [v0 prototype assessment](../assessment/2026-11-30-v0-prototype-assessment.md).
+
 **What exists:**
 - **Size and history:** 1,681 LOC in `src/smart_crawler/` (11 modules) plus 370 LOC of tests; 16/16 tests pass. Built in one ~45-minute session (2026-11-30, 12:23–13:06). Not a git repo.
 - **Flow:** `main.py` → `run_smart_crawl` (`crawler.py:354`) → optional Gemini search grounding (`discovery.py`) → SQLite BFS frontier (`frontier.py`) → N threads, each running its own Chrome Canary (`browser.py`). Per page, up to `max_steps` iterations of `snapshot()` → `GeminiCrawlAgent.decide()`, which extracts items **and** picks scroll/click/goto/done. Items are held in memory and written only at the end.

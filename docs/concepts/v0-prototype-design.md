@@ -1,6 +1,6 @@
 # Core Concepts Behind Smart Crawler
 
-> **Historical (v0 prototype).** Describes the design preserved at tag `v0-prototype`. Superseded by [the v1 design](../design/2026-11-30-v1-platform-design.md); see the assessment for why.
+> **Historical (v0 prototype).** Describes the design preserved at tag `v0-prototype`. Superseded by [the v1 design](../design/2026-11-30-v1-platform-design.md); see the [assessment](../assessment/2026-11-30-v0-prototype-assessment.md) for why.
 
 This guide explains how a modern, browser-driven, LLM-guided crawler works and why each safeguard exists.
 
