@@ -2,8 +2,9 @@ case_id: forum-hacker-news-thread
 main_content:
   must_include:
   - 'I have a few qualms with this app:'
-  - '1.'
-  - '2.'
+  - For a Linux user, you can already build such a system yourself quite trivially by getting an FTP account,
+    mounting it locally with curlftpfs, and then using SVN or CVS on the mounted filesystem.
+  - It doesn't actually replace a USB drive.
   - So, that means Dropbox is going to have to resell S3 at a premium for the added value of these nice
     Coda-like features.
   - Also, what's the typical use case?

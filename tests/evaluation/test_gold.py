@@ -124,3 +124,16 @@ def test_gold_round_trips(tmp_path: Path) -> None:
     save_gold(path, original)
     assert load_gold(path) == original
     assert "status: draft" in path.read_text()
+
+
+def test_a_quote_too_short_to_be_distinctive_is_a_problem() -> None:
+    numbered = ["1. The first sentence."]
+    vague = gold(
+        main_content=MainContent(
+            must_include=["1.", "The first sentence.", "A middle paragraph with a fact."],
+            must_exclude=["Home", "Privacy policy"],
+        )
+    )
+    assert check_gold(vague, numbered + PARAGRAPHS) == [
+        "must_include '1.' is too short to identify anything"
+    ]

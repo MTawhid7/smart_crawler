@@ -1,15 +1,15 @@
 case_id: news-conversation-animal-language
 main_content:
   must_include:
+  - Is it possible for another species that lives alongside humans to evolve the ability to understand
+    language? – Skylar, age 14, Portland, Oregon
   - Can animal species evolve the ability to understand human language?
-  - Alex was an African gray parrot who not only talked but knew what he was saying.
   - Research also shows a surprising level of language understanding in a species many people have in
     our homes – dogs.
   - This ability to understand a new word with only a little exposure to it is called fast mapping.
   - Recently, scientists discovered that cats can also learn words very rapidly – in this case, Japanese
     words.
-  - Elephants are highly social animals, which might give them a leg up on understanding language – if
-    they ever got to spend a lot of time around humans.
+  - What do these findings reveal about animals’ abilities to understand human language?
   - All these species are also highly social.
   must_exclude:
   - Search analysis, research, academics…
@@ -33,4 +33,4 @@ review:
   status: draft
   reviewer: null
   reviewed_at: null
-  note: ''
+  note: Figure captions are not used as includes (ambiguous as main content).

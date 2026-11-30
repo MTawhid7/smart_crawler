@@ -14,6 +14,7 @@ from smart_crawler.evaluation.text import match_key
 
 GoldStatus = Literal["draft", "human-verified", "disputed"]
 INCLUDE_RANGE = (3, 8)
+MIN_QUOTE_CHARS = 4  # "1." matches anywhere; "Io" is a substring of many words
 EXCLUDE_RANGE = (0, 5)  # guidelines ask for 2-5; a page with little boilerplate may have fewer
 _CONTENT_ACCESS = {Access.OPEN, Access.PAYWALL_STRIPPED}
 
@@ -92,6 +93,13 @@ def check_gold(gold: Gold, paragraphs: list[str]) -> list[str]:
         low, high = EXCLUDE_RANGE
         if not low <= len(content.must_exclude) <= high:
             problems.append(f"{len(content.must_exclude)} must_exclude; need {low}-{high}")
+    for kind, quotes in (
+        ("must_include", content.must_include),
+        ("must_exclude", content.must_exclude),
+    ):
+        for quote in quotes:
+            if len(match_key(quote)) < MIN_QUOTE_CHARS:
+                problems.append(f"{kind} {quote!r} is too short to identify anything")
     for exclude in content.must_exclude:
         for include in content.must_include:
             if match_key(exclude) in match_key(include):
