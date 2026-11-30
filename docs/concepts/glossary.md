@@ -6,6 +6,8 @@ The project's working vocabulary. Each entry links to the section of the [v1 pla
 
 **ADR (architecture decision record).** A short document recording one significant decision: its context, the decision, the alternatives and the consequences. Decisions are never silently changed; a new ADR supersedes an old one. See [documentation system](../design/2026-11-30-v1-platform-design.md#7-documentation-system).
 
+**AI-usage signal.** An explicit statement by a publisher about AI use of its content, via Content Signals or aipref's `Content-Usage`. A "no" for AI input denies every request, user-initiated or autonomous. See [fetch pipeline](fetch-pipeline.md).
+
 **AI preferences (aipref).** An IETF working group defining a vocabulary that lets publishers state how their content may be used by AI systems, attached via robots.txt or HTTP headers. Still an Internet-Draft. See [compliance policy](../design/2026-11-30-v1-platform-design.md#55-compliance-policy-project-owner-decision-rfc-only).
 
 **Autonomous request.** A request whose URL the system chose: discovered links, sitemap entries, search results, scheduled re-fetches. Autonomous requests obey robots.txt. Contrast *user-initiated request*. See [compliance policy](../design/2026-11-30-v1-platform-design.md#55-compliance-policy-project-owner-decision-rfc-only).
@@ -35,6 +37,8 @@ The project's working vocabulary. Each entry links to the section of the [v1 pla
 **Frontier.** The queue of URLs waiting to be fetched, with priorities, per-host politeness and recrawl schedules. See [target architecture](../design/2026-11-30-v1-platform-design.md#5-target-architecture).
 
 **Gold (gold data).** The correct answers the evaluation harness compares against: expected main text, field values, supporting quotes and change classes. Drafted by Claude, spot-checked by the project owner. See [development strategy](../design/2026-11-30-v1-platform-design.md#6-development-strategy).
+
+**Loophole guard.** The rule that more than 10 user-initiated requests to one host within 10 minutes are treated as autonomous, so one-off fetches cannot be looped into a crawl that ignores robots.txt. See [fetch pipeline](fetch-pipeline.md).
 
 **`llm_policy`.** A per-job setting for how much the LLM is used: `off`, `gap_fill` (default), `verify` or `full`. See [capability tiers](../design/2026-11-30-v1-platform-design.md#51-capability-tiers--graceful-degradation).
 
