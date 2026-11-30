@@ -177,3 +177,11 @@ def test_aggregate_excludes_disputed_and_filters_by_status() -> None:
     assert verified["all"].cases == 1
     assert verified["all"].inclusion_recall == 0.5
     assert aggregate([], statuses={"draft"}) == {}
+
+
+def test_a_reduced_precision_date_matches_by_prefix() -> None:
+    dated = document().model_copy(update={"published": "2023-07-01"})
+    month = gold(metadata=GoldMetadata(published="2023-07"))
+    assert score_fetch(case(), month, Outcome("document", dated)).metadata == {"published": True}
+    other = gold(metadata=GoldMetadata(published="2023-08"))
+    assert score_fetch(case(), other, Outcome("document", dated)).metadata == {"published": False}

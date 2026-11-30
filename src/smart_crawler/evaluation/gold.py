@@ -14,7 +14,7 @@ from smart_crawler.evaluation.text import match_key
 
 GoldStatus = Literal["draft", "human-verified", "disputed"]
 INCLUDE_RANGE = (3, 8)
-EXCLUDE_RANGE = (2, 5)
+EXCLUDE_RANGE = (0, 5)  # guidelines ask for 2-5; a page with little boilerplate may have fewer
 _CONTENT_ACCESS = {Access.OPEN, Access.PAYWALL_STRIPPED}
 
 

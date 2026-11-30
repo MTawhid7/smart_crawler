@@ -51,7 +51,28 @@ def test_check_gold_reports_missing_quotes_and_bad_counts() -> None:
     problems = check_gold(bad, PARAGRAPHS)
     assert "must_include not found: 'A sentence the page never says.'" in problems
     assert any("2 must_include" in p for p in problems)
-    assert any("1 must_exclude" in p for p in problems)
+    assert not any("must_exclude;" in p for p in problems)  # a page may have little boilerplate
+
+
+def test_more_than_five_excludes_is_a_problem() -> None:
+    crowded = gold(
+        main_content=MainContent(
+            must_include=[
+                "The first sentence.",
+                "A middle paragraph with a fact.",
+                "The last sentence of the story.",
+            ],
+            must_exclude=[
+                "Home",
+                "Privacy policy",
+                "Home",
+                "Privacy policy",
+                "Home",
+                "Privacy policy",
+            ],
+        )
+    )
+    assert any("6 must_exclude" in p for p in check_gold(crowded, PARAGRAPHS))
 
 
 def test_quotes_may_not_span_paragraphs() -> None:

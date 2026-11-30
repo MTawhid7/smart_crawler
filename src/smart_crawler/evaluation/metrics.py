@@ -63,7 +63,8 @@ def _metadata(gold: GoldMetadata, document: Document | None) -> dict[str, bool]:
         stated: str | None = getattr(gold, name)
         if stated is not None:
             value: str | None = getattr(document, name) if document else None
-            results[name] = value is not None and value[:10] == stated[:10]
+            day = stated[:10]  # a reduced-precision date (2023-07) matches by prefix
+            results[name] = value is not None and value[: len(day)] == day
     if gold.authors:
         found = {a.casefold().strip() for a in document.authors} if document else set()
         results["authors"] = found == {a.casefold().strip() for a in gold.authors}
