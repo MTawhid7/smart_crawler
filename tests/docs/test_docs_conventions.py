@@ -18,6 +18,7 @@ REQUIRED_DOCS: list[str] = [
     "design/2026-11-30-v1-platform-design.md",
     "guides/README.md",
     "reference/README.md",
+    "reference/configuration.md",
     "journal/README.md",
     "plans/README.md",
     "assessment/2026-11-30-v0-prototype-assessment.md",
