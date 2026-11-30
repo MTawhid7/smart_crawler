@@ -1,100 +1,64 @@
-# Smart Crawler — Intelligent Browser-Driven Web Crawler
+# Smart Crawler
 
-A generic, beginner-friendly web crawler powered by **Google Chrome Canary (Playwright)** and **Gemini 4 Hydrogen (`gemini-4-hydrogen`)**.
+A reusable acquisition layer for LLM applications: it finds, fetches, extracts and verifies information from the web, and returns it with full provenance — every value traceable to the exact passage of a stored page it came from.
 
-Instead of writing fragile site-specific HTML parsers, you give the crawler a **starting URL** and a **plain-English prompt**. It renders modern JavaScript websites in a real browser, decides whether to scroll, click, or navigate, extracts grounded structured data (with verbatim evidence quotes), downloads high-resolution images, and stores everything in **JSON** and **SQLite**.
+## Status
 
----
+- **v0 prototype** — an LLM-guided browser crawler built as a spike — is preserved unchanged at git tag `v0-prototype`. Its [assessment](docs/assessment/2026-11-30-v0-prototype-assessment.md) explains why it is not the foundation going forward.
+- **v1** is in development. **Phase 0 (foundation) is complete:** design, decisions, research notes, evaluation methodology, tooling. Phase 1 (a deterministic-first walking skeleton) is next; see the [roadmap](docs/roadmap.md).
 
-## 1. Project Structure
+## What v1 will do
 
-```text
-Crawler/
-├── .env                           # Your private GEMINI_API_KEY & Chrome Canary path (gitignored)
-├── .env.example                   # Template for environment variables
-├── pyproject.toml                 # Dependencies (playwright, google-genai, python-dotenv, requests)
-├── README.md                      # Main guide (you are here)
-├── docs/
-│   └── CONCEPTS.md                # Beginner-friendly explanation of how the crawler works
-├── src/smart_crawler/
-│   ├── config.py                  # Loads .env & configures polite crawling defaults
-│   ├── browser.py                 # Chrome Canary + Playwright controller & live DOM snapshots
-│   ├── agent.py                   # Gemini 4 Hydrogen decision & anti-hallucination extraction layer
-│   ├── crawler.py                 # Step loop, image downloader, JSON & SQLite storage
-│   └── main.py                    # CLI & interactive prompt entry point
-├── tests/
-│   └── test_smart_crawler.py      # Automated unit tests
-└── data/smart_crawl/              # Crawl outputs (gitignored), e.g. nasa_planets/
-    ├── results.json               # Structured JSON with evidence quotes & metadata
-    ├── results.db                 # SQLite database (extracted_items table)
-    └── images/                    # Downloaded high-resolution images
-```
+Five operations on one core, each usable from Python, a CLI and an MCP server:
 
----
+| Operation | Input → output |
+|---|---|
+| `fetch` | a URL → a clean, provenance-tagged document |
+| `research` | a question → ranked, verified evidence with citations, and optionally a cited answer |
+| `ingest` | sources (URLs, sitemaps, a site) → clean, chunked documents for a knowledge base |
+| `extract` | pages and a schema → records whose every field carries evidence |
+| `watch` | sources → reports of meaningful changes |
 
-## 2. Setup
+Every operation works **without any LLM or API key** using deterministic algorithms, and gets better when LLMs are available; outputs say which capabilities produced them ([design](docs/design/2026-11-30-v1-platform-design.md#51-capability-tiers--graceful-degradation)).
+
+## Documentation
+
+Start at the [documentation index](docs/index.md). Highlights:
+- [v1 platform design](docs/design/2026-11-30-v1-platform-design.md)
+- [Architecture decision records](docs/decisions/README.md)
+- [Research notes](docs/research/README.md)
+- [Evaluation methodology](docs/evaluation/methodology.md)
+
+## Running the v0 prototype
+
+The prototype still runs from this tree (its code lives in `src/smart_crawler/` until v1 replaces it). It needs Google Chrome Canary and a Gemini API key.
 
 1. Install dependencies:
    ```bash
    uv sync
    ```
-2. Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) and paste it into `.env`:
-   ```dotenv
-   GEMINI_API_KEY=your_actual_key_here
-   GEMINI_MODEL=gemini-4-hydrogen
-   CHROME_CANARY_PATH=/Applications/Google Chrome Canary.app/Contents/MacOS/Google Chrome Canary
+2. Copy `.env.example` to `.env` and set `GEMINI_API_KEY` (from [Google AI Studio](https://aistudio.google.com/apikey)), `GEMINI_MODEL`, and `CHROME_CANARY_PATH`.
+3. Run interactively, or with arguments:
+   ```bash
+   .venv/bin/smart-crawler
+   .venv/bin/smart-crawler "https://science.nasa.gov/solar-system/planets/" \
+     --goal "Find the 8 major planets, with name, short description and image URL." \
+     --max-steps 5 --delay 2.0 --output-dir data/smart_crawl/nasa_planets
    ```
+   Results are written to the output directory as `results.json`, `results.db` and downloaded images. Run `.venv/bin/smart-crawler --help` for all flags.
 
----
-
-## 3. Where & How to Enter Your Prompt
-
-You can run the crawler in **two ways**:
-
-### Option A: Interactive Prompt (easiest)
-Run with no arguments and type your URL and prompt when asked:
-```bash
-.venv/bin/smart-crawler
-```
-It will ask:
-```text
-Starting URL (e.g. https://science.nasa.gov/solar-system/planets/):
-Prompt / Goal (what data do you want to collect?):
-```
-
-### Option B: Command-Line Arguments (repeatable)
-Pass the URL, `--goal` prompt, and an organized `--output-dir` directly:
-```bash
-.venv/bin/smart-crawler "https://science.nasa.gov/solar-system/planets/" \
-  --goal "Find the 8 major planets of the Solar System (Mercury through Neptune), extract each planet's name, short description, and a high-resolution image URL, and stop once you have them." \
-  --max-steps 5 \
-  --delay 2.0 \
-  --output-dir data/smart_crawl/nasa_planets
-```
-
-### Useful Flags
-- `--headless`: Run Chrome Canary invisibly in the background (by default, the browser window opens so you can watch it work).
-- `--max-steps N`: Maximum browser/LLM steps before stopping (default: `6`).
-- `--delay SECONDS`: Polite wait time between actions (default: `2.0`).
-- `--skip-images`: Skip downloading images.
-- `--output-dir PATH`: Save results into a specific folder (e.g., `data/smart_crawl/my_site`).
-
----
-
-## 4. Exploring Stored Results
-
-After a crawl finishes, check your output folder (e.g., `data/smart_crawl/nasa_planets/`):
-- `results.json` — Contains `start_url`, `goal`, `crawled_at_utc`, and all extracted `items` with `evidence_quote` and `local_image_paths`.
-- `results.db` — Query with SQLite:
-  ```bash
-  sqlite3 data/smart_crawl/nasa_planets/results.db "SELECT title, source_url FROM extracted_items;"
-  ```
-- `images/` — Downloaded high-resolution images.
-
----
-
-## 5. Running Tests
+## Development
 
 ```bash
-.venv/bin/pytest -v
+make check   # lint, type-check, tests, docs link check, public-readiness check
 ```
+
+Individual targets: `make lint`, `make typecheck`, `make test`, `make docs-check`, `make readiness`. CI runs `make check` on every push.
+
+## Responsible crawling
+
+v1 identifies itself honestly as `SmartCrawler/<version> (+<contact URL>)` on every request, honors robots.txt for autonomous crawling and explicit AI-usage signals for every request, never bypasses bot protection or paywalls, and refuses to fetch live pages until `SMART_CRAWLER_CONTACT_URL` is set — to the project's repository URL, never a personal email address ([ADR 0008](docs/decisions/0008-crawler-etiquette.md)).
+
+## License
+
+[Apache-2.0](LICENSE).

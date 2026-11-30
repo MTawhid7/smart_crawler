@@ -58,6 +58,9 @@ REQUIRED_DOCS: list[str] = [
     "evaluation/methodology.md",
     "evaluation/annotation-guidelines.md",
     "evaluation/corpus.md",
+    "roadmap.md",
+    "journal/2026-11-30-from-prototype-to-v1-design.md",
+    "index.md",
 ]
 
 _EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
