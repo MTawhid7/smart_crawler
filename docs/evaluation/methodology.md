@@ -1,6 +1,6 @@
 # Evaluation methodology
 
-> Status: defined in Phase 0; the harness that implements it is built in Phase 1.
+> Status: defined in Phase 0; implemented for `fetch` in Phase 1B ([harness reference](../reference/evaluation-harness.md), [first baseline](results/2026-11-30-fetch-baseline.md)). The other operations' metrics arrive with their milestones.
 
 ## What we evaluate
 
@@ -27,7 +27,7 @@ The difference in each metric between tiers is the **degradation curve**: how mu
 
 | Operation | Metrics |
 |---|---|
-| `fetch` / `ingest` | main-content **inclusion recall** (share of gold `must_include` sentences present) and **exclusion precision** (share of gold `must_exclude` boilerplate absent); metadata accuracy (title, dates, authors, language, canonical URL); fetch-tier accuracy (did we escalate exactly when needed) |
+| `fetch` / `ingest` | main-content **inclusion recall** (share of gold `must_include` sentences present) and **exclusion precision** (share of gold `must_exclude` boilerplate absent); metadata accuracy (title, dates, authors, language, canonical URL; only fields the page states); **unstated dates** (cases where a publication or modification date was reported that the page does not state); outcome accuracy (the expected access state or denial); fetch-tier accuracy (did we escalate exactly when needed) |
 | `extract` | field-level **precision and recall** against gold records, reported **per page type**; share of values `verified` / `fuzzy` / `unverified` |
 | `research` | **citation precision** (cited passages that support their sentence), **support rate** (answer sentences supported by at least one citation), extractive-answer hit rate (gold answer among candidates), share of low-credibility sources |
 | `watch` | change-class accuracy (`unchanged` / `minor` / `major`) against gold change pairs |

@@ -32,7 +32,7 @@ The project's working vocabulary. Each entry links to the section of the [v1 pla
 
 **Evidence bundle.** The output of a research question: ranked passages with evidence, extractive answer candidates, an optional generated answer whose every sentence cites evidence, source signals and warnings. See [data contracts](../design/2026-11-30-v1-platform-design.md#54-api-and-data-contracts).
 
-**Fixture.** A recorded copy of a web page (bytes and headers) used to replay the evaluation harness offline and deterministically. Only redistributable fixtures are committed. See [development strategy](../design/2026-11-30-v1-platform-design.md#6-development-strategy).
+**Fixture.** A recorded copy of one fetch, used to replay the evaluation harness offline and deterministically: every HTTP exchange (robots.txt, redirects, the page) with its body exactly as the server sent it and a short list of response headers. Only redistributable fixtures are committed. See [corpus](../evaluation/corpus.md#fixtures-and-licensing).
 
 **Frontier.** The queue of URLs waiting to be fetched, with priorities, per-host politeness and recrawl schedules. See [target architecture](../design/2026-11-30-v1-platform-design.md#5-target-architecture).
 
@@ -49,6 +49,8 @@ The project's working vocabulary. Each entry links to the section of the [v1 pla
 **Provenance.** The recorded origin of every output: which request, which snapshot, which method and model produced it. See [data contracts](../design/2026-11-30-v1-platform-design.md#54-api-and-data-contracts).
 
 **Record segmentation.** Finding the repeated records on a listing page (product cards, search results) by detecting repeated DOM subtrees, as in the MDR and DEPTA algorithms. See [deterministic layer](../design/2026-11-30-v1-platform-design.md#52-deterministic-layer-three-levels-of-specificity).
+
+**Reference text.** A recorded page's full visible text, produced by the evaluation harness's own HTML walk, never by the pipeline it measures. Gold quotes must exist in it verbatim. See [annotation guidelines](../evaluation/annotation-guidelines.md#the-verbatim-rule).
 
 **Request class.** Whether a request is *user-initiated* or *autonomous*. The system decides it from the operation, never from a caller flag, and records it in every policy decision and snapshot. See [data model](data-model-and-provenance.md).
 

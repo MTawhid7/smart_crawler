@@ -22,6 +22,8 @@ REQUIRED_DOCS: list[str] = [
     "reference/README.md",
     "reference/configuration.md",
     "reference/cli.md",
+    "reference/evaluation-harness.md",
+    "evaluation/results/2026-11-30-fetch-baseline.md",
     "journal/README.md",
     "plans/README.md",
     "assessment/2026-11-30-v0-prototype-assessment.md",

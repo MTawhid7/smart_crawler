@@ -5,7 +5,7 @@ A reusable acquisition layer for LLM applications, being rebuilt as v1: it will 
 ## Status
 
 - **v0 prototype** — an LLM-guided browser crawler built as a spike — is preserved unchanged at git tag `v0-prototype`. Its [assessment](docs/assessment/2026-11-30-v0-prototype-assessment.md) explains why it is not the foundation going forward.
-- **v1** is in development. **Phase 0 (foundation) is complete:** design, decisions, research notes, evaluation methodology, tooling. Phase 1 (a deterministic-first walking skeleton) is next; see the [roadmap](docs/roadmap.md).
+- **v1** is in development. Phase 0 (foundation) is complete. In Phase 1 (a deterministic-first walking skeleton), milestone 1A built `fetch` and 1B built the evaluation harness and recorded the first [fetch baseline](docs/evaluation/results/2026-11-30-fetch-baseline.md); see the [roadmap](docs/roadmap.md).
 
 ## What v1 will do
 

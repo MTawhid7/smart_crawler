@@ -8,4 +8,10 @@ How we know whether Smart Crawler works. The project is evaluation-driven ([ADR 
 | [Annotation guidelines](annotation-guidelines.md) | how gold data is written, checked and reviewed |
 | [Corpus](corpus.md) | which pages are in the corpus, how they are recorded, and what may be committed |
 
-Results are published as dated reports in `docs/evaluation/results/`, starting with the Phase 1 baseline.
+Results are published as dated reports in `docs/evaluation/results/`:
+
+| Report | Question |
+|---|---|
+| [2026-11-30 fetch baseline](results/2026-11-30-fetch-baseline.md) | how well `fetch` (tier D) keeps main content, drops boilerplate and reads metadata, per page type |
+
+The commands that record the corpus, draft gold and run the measurements are in the [harness reference](../reference/evaluation-harness.md).
