@@ -59,6 +59,31 @@ The class is decided by the operation, never by a caller flag. But a caller coul
 
 Requests to the same host start at least **1 second** apart. For autonomous requests, a robots.txt `Crawl-delay` lengthens that interval. A site that asks for more than **30 seconds** between requests is not crawled autonomously at all, rather than slowed to a crawl. Its wish is respected, not partly ignored.
 
+## Processing
+
+A stored snapshot becomes a [document](data-model-and-provenance.md#document) in `src/smart_crawler/process/`. The checks run in a fixed order, and the first that applies decides the outcome:
+
+| Check | Outcome |
+|---|---|
+| status 402 (pay-per-crawl) | `blocked`: never paid around |
+| a bot-protection challenge page | `blocked`: never solved |
+| any other HTTP error | `http-error`: no text |
+| a `Content-Usage: ai-use=n` response header | `ai-use-withheld`: no text ([ADR 0016](../decisions/0016-ai-usage-signal-interpretation.md)) |
+| HTML (declared, or sniffed when the type is missing) | processed, possibly `paywall-stripped` or `paywall-withheld` |
+| plain text | paragraphs |
+| anything else | `unsupported` (PDFs arrive in milestone 1C) |
+
+**Challenges are detected, not solved.** A challenge interstitial ("Just a moment...") is not content: storing it as the page would be wrong, and getting past it would be circumventing bot protection. Detection is deliberately narrow, using a vendor's header, a vendor's interstitial title, or a vendor's script domain; generic phrases count only on an error status. An article about CAPTCHAs is not a challenge.
+
+**The paywall rule.** Publishers mark paywalled content with schema.org `isAccessibleForFree: false`, and the paywalled sections with `hasPart` + `cssSelector`. That text is often in the HTML, hidden by JavaScript. Extracting it would circumvent the paywall, so the marked sections are removed before extraction (`paywall-stripped`). A page marked not free without naming its paywalled sections keeps its metadata but no text (`paywall-withheld`).
+
+**HTML.**
+- **Encoding.** The text is decoded in the order browsers use: byte-order mark, then the `Content-Type` charset, then a `<meta>` charset. Without any declaration, UTF-8 if the bytes are valid UTF-8, else windows-1252.
+- **Main content.** trafilatura finds it and returns it as XML. Smart Crawler renders that XML to Markdown itself, for three reasons: every block's character span is known exactly; there are no emphasis markers (`**`) to break verbatim quote matching; and whitespace inside code blocks is kept.
+- **Structured data.** JSON-LD is parsed one script at a time, so one broken script does not hide the others. Microdata and OpenGraph come from extruct.
+- **Metadata.** Only what the page states is recorded. A page without a canonical link has no canonical URL, rather than its fetched URL presented as one.
+- **Language.** Detected from the text when there are at least 200 characters of it; otherwise taken from `<html lang>`, and the document records which.
+
 ## Every decision is recorded
 
 Before any page request, the gate stores a [policy decision](data-model-and-provenance.md#policydecision): allowed or denied, the reason, the robots verdict and the signals seen. Requests stopped by the network guard are recorded as denials (`unsafe-target`). Together with the snapshots, these records make the invariant "0 policy violations" something an auditor can check, not something we merely claim.

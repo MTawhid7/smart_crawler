@@ -47,6 +47,22 @@ A `Document` is what processing derived from one snapshot:
 - **content**: `markdown`, plus `blocks`, plus outlinks and structured data (JSON-LD, microdata, OpenGraph);
 - **warnings**: anything a consumer should know, such as truncation or a parse error.
 
+### Access states
+
+A document's `access` says what its text reflects, so a consumer never mistakes an empty or partial document for a complete one:
+
+| Access | Meaning | Text |
+|---|---|---|
+| `open` | the page's main content | yes |
+| `paywall-stripped` | the page declared paywalled sections; they were removed | the free part only |
+| `paywall-withheld` | the page declared itself not free without naming sections | none; metadata kept |
+| `ai-use-withheld` | the response's `Content-Usage` header says no to AI use | none |
+| `blocked` | a bot-protection challenge or a payment wall; not bypassed | none |
+| `http-error` | the server answered with an error status | none |
+| `unsupported` | a content type not processed yet | none |
+
+The snapshot is stored in every case: it is the record of what was seen and why the text is absent.
+
 ### Why blocks with offsets
 
 The main content is Markdown, because that is what LLM applications consume. But a flat string loses structure, and a DOM is too heavy to carry around. Each `Block` is a span `markdown[start:end]` with a kind (`heading`, `paragraph`, `list`, `table`, `code`, `quote`) and, for headings, a level. Blocks are ordered and never overlap; the model refuses a document whose blocks break this.
