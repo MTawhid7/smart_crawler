@@ -37,6 +37,23 @@ REQUIRED_DOCS: list[str] = [
     "research/llm-agent-security.md",
     "research/web-standards-and-etiquette.md",
     "research/tools-landscape.md",
+    "decisions/README.md",
+    "decisions/0000-template.md",
+    "decisions/0001-record-architecture-decisions.md",
+    "decisions/0002-rebuild-core-salvage-selectively.md",
+    "decisions/0003-own-the-core-ports-and-adapters.md",
+    "decisions/0004-python-asyncio-uv.md",
+    "decisions/0005-provenance-first-data-model.md",
+    "decisions/0006-tiered-fetching.md",
+    "decisions/0007-llm-usage-policy.md",
+    "decisions/0008-crawler-etiquette.md",
+    "decisions/0009-sqlite-first-storage.md",
+    "decisions/0010-evaluation-driven-development.md",
+    "decisions/0011-deterministic-first-walking-skeleton.md",
+    "decisions/0012-capability-tiers-graceful-degradation.md",
+    "decisions/0013-site-recipes.md",
+    "decisions/0014-license-and-fixture-redistribution.md",
+    "decisions/0015-eval-gold-production.md",
 ]
 
 _EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
