@@ -14,6 +14,7 @@ DOCS = Path(__file__).resolve().parents[2] / "docs"
 REQUIRED_DOCS: list[str] = [
     "concepts/README.md",
     "concepts/glossary.md",
+    "concepts/data-model-and-provenance.md",
     "concepts/v0-prototype-design.md",
     "design/2026-11-30-v1-platform-design.md",
     "guides/README.md",

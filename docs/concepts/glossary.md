@@ -2,11 +2,15 @@
 
 The project's working vocabulary. Each entry links to the section of the [v1 platform design](../design/2026-11-30-v1-platform-design.md) where the term matters most.
 
+**Access state.** What a document's text reflects: `open`, `paywall-stripped` (paywalled parts removed), `paywall-withheld`, `ai-use-withheld`, `blocked` (a challenge or payment wall, never bypassed), `http-error` or `unsupported`. See [data model](data-model-and-provenance.md).
+
 **ADR (architecture decision record).** A short document recording one significant decision: its context, the decision, the alternatives and the consequences. Decisions are never silently changed; a new ADR supersedes an old one. See [documentation system](../design/2026-11-30-v1-platform-design.md#7-documentation-system).
 
 **AI preferences (aipref).** An IETF working group defining a vocabulary that lets publishers state how their content may be used by AI systems, attached via robots.txt or HTTP headers. Still an Internet-Draft. See [compliance policy](../design/2026-11-30-v1-platform-design.md#55-compliance-policy-project-owner-decision-rfc-only).
 
 **Autonomous request.** A request whose URL the system chose: discovered links, sitemap entries, search results, scheduled re-fetches. Autonomous requests obey robots.txt. Contrast *user-initiated request*. See [compliance policy](../design/2026-11-30-v1-platform-design.md#55-compliance-policy-project-owner-decision-rfc-only).
+
+**Block.** A span `markdown[start:end]` of a document's Markdown with a kind (heading, paragraph, list, table, code, quote). Blocks keep structure without carrying a DOM, and give evidence a place to point. See [data model](data-model-and-provenance.md).
 
 **Capability tier.** One of three levels of machinery the system can use: **D** (deterministic rules and algorithms, always on), **L** (local models, optional, no keys) and **A** (API services such as LLMs and search). See [capability tiers](../design/2026-11-30-v1-platform-design.md#51-capability-tiers--graceful-degradation).
 
@@ -34,11 +38,15 @@ The project's working vocabulary. Each entry links to the section of the [v1 pla
 
 **`llm_policy`.** A per-job setting for how much the LLM is used: `off`, `gap_fill` (default), `verify` or `full`. See [capability tiers](../design/2026-11-30-v1-platform-design.md#51-capability-tiers--graceful-degradation).
 
+**Policy decision.** The record the policy gate writes before every page request, allowed or denied: request class, reason, robots verdict and AI-usage signals. Denials are recorded so that compliance can be audited. See [data model](data-model-and-provenance.md).
+
 **Politeness.** Limiting how hard the crawler hits any one host: minimum delays, crawl-delay, concurrency caps and backing off on errors. See [target architecture](../design/2026-11-30-v1-platform-design.md#5-target-architecture).
 
 **Provenance.** The recorded origin of every output: which request, which snapshot, which method and model produced it. See [data contracts](../design/2026-11-30-v1-platform-design.md#54-api-and-data-contracts).
 
 **Record segmentation.** Finding the repeated records on a listing page (product cards, search results) by detecting repeated DOM subtrees, as in the MDR and DEPTA algorithms. See [deterministic layer](../design/2026-11-30-v1-platform-design.md#52-deterministic-layer-three-levels-of-specificity).
+
+**Request class.** Whether a request is *user-initiated* or *autonomous*. The system decides it from the operation, never from a caller flag, and records it in every policy decision and snapshot. See [data model](data-model-and-provenance.md).
 
 **robots.txt (RFC 9309).** The standard file in which a site tells crawlers which paths they may fetch. Here it governs autonomous requests. See [compliance policy](../design/2026-11-30-v1-platform-design.md#55-compliance-policy-project-owner-decision-rfc-only).
 
@@ -46,7 +54,7 @@ The project's working vocabulary. Each entry links to the section of the [v1 pla
 
 **Site recipe.** A declarative, versioned set of rules for one site or page template (link patterns, pagination, field selectors), hand-written, induced from examples or LLM-generated, and always validated before use. See [deterministic layer](../design/2026-11-30-v1-platform-design.md#52-deterministic-layer-three-levels-of-specificity).
 
-**Snapshot.** The immutable record of one fetch: raw bytes, headers, redirect chain, status, time and fetch tier, stored under its SHA-256 hash. Everything else is derived from snapshots. See [data contracts](../design/2026-11-30-v1-platform-design.md#54-api-and-data-contracts).
+**Snapshot.** The immutable record of one fetch: headers, redirect chain, status, time, fetch tier and request class, with the raw bytes stored under their SHA-256 hash. The record has its own time-ordered id ([data model](data-model-and-provenance.md#content-addressing)). Everything else is derived from snapshots. See [data contracts](../design/2026-11-30-v1-platform-design.md#54-api-and-data-contracts).
 
 **Span grounding.** Checking that a quoted piece of evidence actually occurs in the processed snapshot text and recording its character offsets. A value is only `verified` if this succeeds. See [data contracts](../design/2026-11-30-v1-platform-design.md#54-api-and-data-contracts).
 

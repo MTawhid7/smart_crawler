@@ -8,13 +8,13 @@ Concept docs explain **how Smart Crawler works and why**: they are the "explanat
 
 - [Glossary](glossary.md): the project's vocabulary, each term linked to where the design uses it.
 - [v0 prototype design](v0-prototype-design.md): historical; describes the design preserved at tag `v0-prototype`.
+- [Data model and provenance](data-model-and-provenance.md): policy decisions, snapshots, documents and blocks, and how they link.
 
 ## Planned
 
 | Concept doc | Explains | Arrives with |
 |---|---|---|
 | `architecture-overview.md` | the pipeline, its ports and adapters | Phase 1 |
-| `data-model-and-provenance.md` | snapshots, documents, evidence, honesty rules | Phase 1 |
 | `capability-tiers-and-degradation.md` | D/L/A tiers, routing, circuit breakers | Phase 1 |
 | `fetch-pipeline.md` | policy gate, tiered fetching, snapshots | Phase 1 |
 | `deterministic-extraction.md` | generic heuristics and schema mapping | Phase 1, deepened in Phase 3 |

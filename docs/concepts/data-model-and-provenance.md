@@ -1,0 +1,64 @@
+# Data model and provenance
+
+Every output of Smart Crawler must be traceable to what was actually fetched, when, and under which policy decision. This document explains the records that make that possible, as implemented in `src/smart_crawler/domain/`. The decision behind them is [ADR 0005](../decisions/0005-provenance-first-data-model.md); the contracts are in the [design, §5.4](../design/2026-11-30-v1-platform-design.md#54-api-and-data-contracts).
+
+## The chain of records
+
+```
+PolicyDecision ──► Snapshot ──► Document ──► (later) Evidence, field values, answers
+  why we fetched     what we got    what we derived
+```
+
+Each arrow is an id reference. Nothing downstream can exist without the record before it, and nothing downstream may override a fact recorded upstream: a document's URL and fetch time are copied from its snapshot, never taken from page content or from a model.
+
+## PolicyDecision
+
+Before any page request, the policy gate decides whether it may be made and records a `PolicyDecision`:
+
+- the URL, and the **request class** the caller's operation implied (`requested_class`) and the one actually applied (`effective_class`). They differ when the loophole guard turns a burst of user-initiated requests into autonomous ones;
+- whether the request was **allowed**, and if not, the **reason** (`robots-disallow`, `robots-unreachable`, `ai-signal`, `crawl-delay-too-long`, `unsafe-target`) with a free-text detail;
+- the **robots verdict**: which robots.txt was consulted, its status (`parsed`, `unavailable`, `unreachable`), whether its rules were applied, and the crawl-delay;
+- the **AI-usage signals** seen.
+
+Denied requests are recorded too. That is what makes the invariant "0 policy violations" checkable: an auditor can list every decision and compare it with every snapshot.
+
+## Snapshot
+
+A `Snapshot` is the immutable record of one fetch: the requested and final URL, the redirect chain, status, response headers, content type, fetch time, fetch tier, request class, the id of the decision that allowed it, and the SHA-256 and size of the body. Robots.txt fetches are snapshots too (`kind = "robots"`), so a robots decision can always be traced to the exact file that produced it.
+
+A snapshot is never edited. If a page is fetched again, that is a new snapshot.
+
+### Content addressing
+
+The raw body is stored under its SHA-256, so identical bytes are stored once. The snapshot itself has its own **time-ordered id** (`new_id()`: 12 hex characters of milliseconds, then 14 random ones). This separates two things the word "snapshot" could mean:
+
+- the **bytes**, which are content-addressed: fetching the same unchanged page twice stores one blob;
+- the **observation**, which is not: the two fetches remain two snapshots with their own times, decisions and headers.
+
+This refines ADR 0005's "sha256 id": the blob is addressed by its hash, the record by its id, and the record carries the hash.
+
+## Document
+
+A `Document` is what processing derived from one snapshot:
+
+- **provenance**: snapshot id, body hash, URL and fetch time (all copied from the snapshot), content type, and the processor version;
+- **access state** (below);
+- **metadata**: title, authors, published and modified dates (`YYYY-MM-DD`), canonical URL, language and where the language came from;
+- **content**: `markdown`, plus `blocks`, plus outlinks and structured data (JSON-LD, microdata, OpenGraph);
+- **warnings**: anything a consumer should know, such as truncation or a parse error.
+
+### Why blocks with offsets
+
+The main content is Markdown, because that is what LLM applications consume. But a flat string loses structure, and a DOM is too heavy to carry around. Each `Block` is a span `markdown[start:end]` with a kind (`heading`, `paragraph`, `list`, `table`, `code`, `quote`) and, for headings, a level. Blocks are ordered and never overlap; the model refuses a document whose blocks break this.
+
+Offsets into the stored Markdown are also what evidence will point to (milestone 1D): a quote is verified by finding it at a character span of a specific document, which is derived deterministically from a specific stored snapshot.
+
+### Deterministic document ids
+
+A document's id is derived from its snapshot id and the processor version (`document_id()`). Re-processing the same snapshot with the same processor gives the same id, so re-running a job does not create duplicates. A new processor version gives a new document next to the old one, so improvements can be compared on the same stored bytes without refetching.
+
+## What comes later
+
+- **Evidence and field values** (milestone 1D): a value with its quote, character span, method, confidence and verification status.
+- **`capabilities_used` and `degraded`** (milestone 1C): which capability tiers produced an output.
+- **Version lineage, SimHash and change classes** (milestone 1E).
