@@ -1,0 +1,21 @@
+# Environment variables (contains your private API key)
+.env
+
+# Virtual environments and Python cache
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Collected crawl data (generated when running the crawler)
+data/
+
+# macOS metadata
+.DS_Store
+
+# Local databases and crawl state
+*.db
+
+# Eval fixtures that may not be redistributed (re-recorded locally)
+eval/fixtures/local/
