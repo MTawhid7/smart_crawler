@@ -50,8 +50,8 @@ def audit_policy(data_dir: Path, *, min_interval_s: float = 1.0) -> list[str]:
             violations.append(f"{decision['url']}: autonomous request allowed against robots.txt")
 
     for snapshot in snapshots:
-        decision = by_id.get(snapshot.get("decision_id") or "")
-        if decision is None or not decision.get("allowed"):
+        backing = by_id.get(snapshot.get("decision_id") or "")
+        if backing is None or not backing.get("allowed"):
             violations.append(f"{snapshot['final_url']}: page fetched without an allowed decision")
 
     by_host: dict[str, list[dict[str, Any]]] = {}
