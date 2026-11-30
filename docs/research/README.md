@@ -26,11 +26,19 @@ Living notes on the research, standards and tools behind Smart Crawler. They exi
 | [Deterministic QA and weak supervision](deterministic-qa-and-weak-supervision.md) | answering questions without generation; combining noisy rules | reviewed 2026-11-30 |
 | [LLM extraction economics](llm-extraction-economics.md) | why LLMs should write extractors rather than run on every page | reviewed 2026-11-30 |
 | [Focused and LLM-guided crawling](focused-and-llm-guided-crawling.md) | prioritizing what to fetch next; knowing when to stop | reviewed 2026-11-30 |
-
-Further notes (document parsing, deduplication and freshness, source credibility, verification and attribution, agentic browsing, LLM agent security, web standards and etiquette, and the tools landscape) are added in Phase 0's next task.
+| [Document parsing](document-parsing.md) | PDFs, papers and books; scholarly APIs | reviewed 2026-11-30 |
+| [Deduplication and freshness](dedup-and-freshness.md) | MinHash/SimHash, conditional requests, recrawl policies | reviewed 2026-11-30 |
+| [Source credibility](source-credibility.md) | credibility signals and the limits of LLM raters | reviewed 2026-11-30 |
+| [Verification and attribution](verification-and-attribution.md) | what "grounded" means and how to check it cheaply | reviewed 2026-11-30 |
+| [Agentic browsing](agentic-browsing.md) | web agents, and why they are the last escalation tier | reviewed 2026-11-30 |
+| [LLM agent security](llm-agent-security.md) | prompt injection, the dual-LLM pattern, SSRF | reviewed 2026-11-30 |
+| [Web standards and etiquette](web-standards-and-etiquette.md) | robots.txt, AI-usage signals, bot identity, archiving | reviewed 2026-11-30 |
+| [Tools landscape](tools-landscape.md) | frameworks, Cloudflare, search APIs, and what we use | reviewed 2026-11-30 |
 
 ## Suggested reading order
 
 1. **Learning how crawlers work:** start with *crawler architecture*, then *fetching and rendering*, then *content extraction*.
 2. **Learning how to get structured data without an LLM:** continue with *classic web information extraction* and *deterministic QA and weak supervision*.
-3. **Deciding where LLMs belong:** read *LLM extraction economics* and *focused and LLM-guided crawling* last.
+3. **Deciding where LLMs belong:** read *LLM extraction economics* and *focused and LLM-guided crawling*.
+4. **Trusting the output:** *verification and attribution*, *source credibility*, *deduplication and freshness*, then *document parsing*.
+5. **Operating responsibly and safely:** *web standards and etiquette*, *LLM agent security*, *agentic browsing*, and finally the *tools landscape*.

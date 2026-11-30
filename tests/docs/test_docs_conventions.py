@@ -29,6 +29,14 @@ REQUIRED_DOCS: list[str] = [
     "research/deterministic-qa-and-weak-supervision.md",
     "research/llm-extraction-economics.md",
     "research/focused-and-llm-guided-crawling.md",
+    "research/document-parsing.md",
+    "research/dedup-and-freshness.md",
+    "research/source-credibility.md",
+    "research/verification-and-attribution.md",
+    "research/agentic-browsing.md",
+    "research/llm-agent-security.md",
+    "research/web-standards-and-etiquette.md",
+    "research/tools-landscape.md",
 ]
 
 _EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
