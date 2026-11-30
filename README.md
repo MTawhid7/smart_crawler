@@ -1,6 +1,6 @@
 # Smart Crawler
 
-A reusable acquisition layer for LLM applications: it finds, fetches, extracts and verifies information from the web, and returns it with full provenance — every value traceable to the exact passage of a stored page it came from.
+A reusable acquisition layer for LLM applications, being rebuilt as v1: it will find, fetch, extract and verify information from the web, and return it with full provenance — every value traceable to the exact passage of a stored page it came from.
 
 ## Status
 

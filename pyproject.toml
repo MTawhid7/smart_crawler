@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "smart-crawler"
 version = "0.1.0"
-description = "A generic, browser-driven, Gemini-guided web crawler using Chrome Canary and Playwright."
+description = "A reusable web acquisition layer for LLM applications, with full provenance (v1 in development; v0 prototype at tag v0-prototype)."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]

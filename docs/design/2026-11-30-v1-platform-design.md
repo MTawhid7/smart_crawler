@@ -472,7 +472,7 @@ docs/
 
 ## 9. Verification (Phase 0)
 - `git log --oneline` and `git tag` show the baseline and `v0-prototype`.
-- `uv run pytest` → 16 passed.
+- `uv run pytest` → the 16 v0 tests still pass, alongside the tests added in Phase 0.
 - `uv run ruff check` and `uv run mypy` run with the new config.
 - `uv run python scripts/check_docs_links.py` → all links and anchors resolve.
 - **Public-readiness:** `git ls-files` contains no `.env`, `data/`, `.venv`, or absolute home-directory paths, and `LICENSE` is Apache-2.0.

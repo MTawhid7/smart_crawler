@@ -1,6 +1,6 @@
 # Smart Crawler documentation
 
-Smart Crawler is being rebuilt as a reusable acquisition layer for LLM applications: it finds, fetches, extracts and verifies information from the web and returns it with full provenance, and it keeps working — with lower quality, never silently — when no LLM is available. These docs explain what it does, how it works, and **why** it is built this way.
+Smart Crawler is being rebuilt as a reusable acquisition layer for LLM applications: it will find, fetch, extract and verify information from the web and return it with full provenance, and keep working — with lower quality, never silently — when no LLM is available. These docs explain what it does, how it works, and **why** it is built this way.
 
 ## Map
 

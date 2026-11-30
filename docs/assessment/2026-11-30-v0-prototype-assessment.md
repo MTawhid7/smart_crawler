@@ -33,11 +33,11 @@ PDF links are downloaded with `requests` and sent whole to Gemini (`agent.py:149
 ### 3.1 Features marked "Implemented" were never run end to end
 
 - **Evidence:**
-  - The only real crawl output (`nasa_planets/results.json`) was written at 12:35. Every module behind roadmap milestones 1–5 was modified between 12:48 and 13:06.
+  - The only real crawl output (`nasa_planets/results.json`) was written at 12:35. Every module behind the v0 roadmap's milestones 1–5 (preserved at tag `v0-prototype`) was modified between 12:48 and 13:06.
   - The output's database has no `local_document_path` column, which the current `_save_results` creates (`crawler.py:76`).
   - None of the artifacts the later features produce exist: `crawl_state.db`, `pages/`, `report.md`, `documents/`.
   - The 16 tests exercise only pure helpers: config loading, prompt formatting, schema parsing, SQLite writing, sitemap parsing, frontier enqueue/pop, the rate limiter, Markdown export, retry and grounding-URL extraction.
-- **Impact:** the frontier, PDF reading, search discovery, parallel workers and resume have never met a real website. The roadmap's "Implemented" means "written", not "works".
+- **Impact:** the frontier, PDF reading, search discovery, parallel workers and resume have never met a real website. The v0 roadmap's "Implemented" means "written", not "works".
 - **What v1 does instead:** a feature counts as done only after an end-to-end run on the evaluation corpus (design §6; ADR 0010). The first milestone is a walking skeleton that runs every operation end to end (ADR 0011).
 
 ### 3.2 "Anti-hallucination" exists only in the prompt
@@ -46,7 +46,7 @@ PDF links are downloaded with `requests` and sent whole to Gemini (`agent.py:149
   - The system prompt asks for a verbatim `evidence_quote` (`agent.py:24`), but no code checks that the quote appears on the page.
   - Each item's `source_url` is copied from the model's output (`crawler.py:154`), not from the URL the browser actually loaded.
   - `goto_url` targets are enqueued without checking that they exist among the page's links (`crawler.py:350`).
-  - Image URLs are downloaded without checking that they came from the snapshot (`crawler.py:50`).
+  - Image URLs are downloaded without checking that they came from the snapshot (`crawler.py:58`).
   - The v0 concepts doc nevertheless lists these as protections.
 - **Impact:** a fabricated quote, a wrong source URL or an invented link passes straight into the results and is presented as grounded.
 - **What v1 does instead:**
@@ -71,7 +71,7 @@ PDF links are downloaded with `requests` and sent whole to Gemini (`agent.py:149
   - The snapshot converts `main`, `article` or `body` to Markdown (`browser.py:170`), then cuts it at 24,000 characters (`browser.py:249`, `extractor.py:108`). Text past that point is never seen, and scrolling cannot change this, because the snapshot always starts from the top.
   - Only the first 60 visible links and buttons are offered (`browser.py:163`, `browser.py:182`), which on most sites are navigation.
   - The home-grown HTML-to-Markdown converter has five gaps:
-    - It drops link URLs, despite the roadmap's claim.
+    - It drops link URLs, despite the v0 roadmap's claim.
     - It collapses whitespace inside `<pre>` (`extractor.py:91`), which destroys code samples.
     - It renders ordered lists as bullets (`extractor.py:36`).
     - It ignores metadata: dates, authors, canonical URL, JSON-LD and language.
@@ -99,7 +99,7 @@ PDF links are downloaded with `requests` and sent whole to Gemini (`agent.py:149
     - It matches rules with a plain prefix comparison (`urllib/robotparser.py:229`), so the `*` and `$` wildcards used by many real robots.txt files are not understood.
     - It applies the first matching rule, whereas RFC 9309 says the most specific rule wins.
   - The parser fetches robots.txt with Python's default user agent and no timeout (`urllib/robotparser.py:63`), so a slow server can hang a worker indefinitely.
-  - The crawler treats a failed robots.txt fetch as permission (`browser.py:126`, `browser.py:130`). RFC 9309 treats an unreachable robots.txt as a full disallow.
+  - When robots.txt cannot be fetched at all — a network error or timeout — the crawler treats it as permission (`browser.py:126`, `browser.py:130`), whereas RFC 9309 treats an unreachable robots.txt as a full disallow. (HTTP errors are handled inside CPython's parser: 401/403 mean disallow-all, other 4xx allow-all, and 5xx leaves the file unread, which `can_fetch` treats as disallow.)
   - Robots is checked only in `goto` (`browser.py:132`). Clicks navigate without it (`crawler.py:334`), as do sitemap fetches (`frontier.py:90`), PDF downloads (`documents.py:41`) and image downloads (`crawler.py:28`). Clicks and images also skip the per-domain rate limiter.
   - The browser presents a regular Chrome user agent (`browser.py:81`), while the other HTTP calls identify as a bot.
   - `Crawl-delay` and AI-usage signals such as Content Signals are ignored.
@@ -120,7 +120,7 @@ PDF links are downloaded with `requests` and sent whole to Gemini (`agent.py:149
 - **What v1 does instead:**
   - LLM calls that read page content get no tools.
   - Navigation targets must come from deterministically parsed links.
-  - An SSRF guard sits in the policy gate (design §5; ADR 0007).
+  - An SSRF guard sits in the policy gate (design §5.5; ADR 0008).
 
 ### 3.8 A data model too shallow for LLM applications
 

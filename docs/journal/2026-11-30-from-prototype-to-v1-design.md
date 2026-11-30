@@ -2,7 +2,7 @@
 
 ## What happened
 
-The project began as a prototype built in a single session of about 45 minutes with Google Antigravity: an LLM-guided browser crawler that read each page with Gemini and decided, step by step, what to extract and where to go next. It produced a convincing result on one page (NASA's list of planets), and a roadmap that marked five milestones of further features as "Implemented".
+The project began as a prototype built in a single session of about 45 minutes with Google Antigravity: an LLM-guided browser crawler that read each page with Gemini and decided, step by step, what to extract and where to go next. It produced a convincing result on one page (NASA's list of planets), and a roadmap — now preserved at tag `v0-prototype` — that marked five milestones of further features as "Implemented".
 
 A critical review of that prototype ([assessment](../assessment/2026-11-30-v0-prototype-assessment.md)), a survey of research and tools ([research notes](../research/README.md)), and a design session with the project owner produced the [v1 platform design](../design/2026-11-30-v1-platform-design.md), its [decisions](../decisions/README.md), and an [evaluation methodology](../evaluation/methodology.md). Phase 0 put all of this, and the prototype itself, under version control.
 
