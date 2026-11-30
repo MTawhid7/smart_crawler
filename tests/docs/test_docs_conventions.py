@@ -56,6 +56,7 @@ REQUIRED_DOCS: list[str] = [
     "decisions/0013-site-recipes.md",
     "decisions/0014-license-and-fixture-redistribution.md",
     "decisions/0015-eval-gold-production.md",
+    "decisions/0016-ai-usage-signal-interpretation.md",
     "evaluation/README.md",
     "evaluation/methodology.md",
     "evaluation/annotation-guidelines.md",

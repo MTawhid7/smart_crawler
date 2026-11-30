@@ -19,6 +19,7 @@ Each significant decision is recorded here as a short ADR: its context, the deci
 | 0013 | [Site recipes: format, validation and drift](0013-site-recipes.md) | Accepted 2026-11-30 | design, approved by project owner |
 | 0014 | [Apache-2.0 license and fixture redistribution policy](0014-license-and-fixture-redistribution.md) | Accepted 2026-11-30 | project owner |
 | 0015 | [Evaluation gold: production and review](0015-eval-gold-production.md) | Accepted 2026-11-30 | project owner |
+| 0016 | [Interpreting AI-usage signals](0016-ai-usage-signal-interpretation.md) | Accepted 2026-11-30 | proposed in the Phase 1A plan, approved by project owner |
 
 ## Adding an ADR
 
