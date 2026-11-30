@@ -82,7 +82,11 @@ _IMAGE = re.compile(r"!\[([^\]]*)\]\((?:[^()]|\([^()]*\))*\)")
 _LINK = re.compile(r"\[([^\]]*)\]\((?:[^()]|\([^()]*\))*\)")
 _ESCAPE = re.compile(r"\\([\\`*_{}\[\]()#+\-.!|>~])")
 _CITATION = re.compile(r"\[(?:\d{1,3}|[a-z]|note \d{1,3})\]")
-_DROP = str.maketrans("", "", "*_`#|>­​‌‍⁠﻿")
+_DROP = str.maketrans("", "", "*_`#|>\u00ad\u200b\u200c\u200d\u2060\ufeff")
+_WORD = re.compile(r"\w+")
+# Quotes at least this long (without whitespace) are matched with all whitespace removed;
+# shorter ones word by word, so that "login" cannot match inside "blog in".
+LONG_QUOTE = 16
 
 
 def reference_paragraphs(body: bytes, content_type: str | None) -> list[str]:
@@ -142,3 +146,33 @@ def match_key(text: str) -> str:
     text = _CITATION.sub("", text)
     text = text.translate(_DROP)
     return " ".join(text.split())
+
+
+def compact_key(text: str) -> str:
+    """match_key without any whitespace.
+
+    Adjacent inline elements are joined as written by the reference walk
+    ("Newsnew") and spaced by the pipeline's renderer ("News new"); only
+    whitespace differs, so comparisons ignore it.
+    """
+    return "".join(match_key(text).split())
+
+
+class Haystack:
+    """Text prepared once for many containment checks."""
+
+    def __init__(self, text: str) -> None:
+        key = match_key(text)
+        self.compact = "".join(key.split())
+        self.words = " " + " ".join(_WORD.findall(key)) + " "
+
+
+def found_in(haystack: Haystack, quote: str) -> bool:
+    """Whether a quote occurs in the text, ignoring whitespace and Markdown syntax."""
+    compact = compact_key(quote)
+    if not compact:
+        return False
+    words = _WORD.findall(match_key(quote))
+    if len(compact) >= LONG_QUOTE or not words:
+        return compact in haystack.compact
+    return " " + " ".join(words) + " " in haystack.words

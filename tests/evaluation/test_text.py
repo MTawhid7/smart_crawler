@@ -1,3 +1,6 @@
+import ast
+from pathlib import Path
+
 import pytest
 
 from smart_crawler.evaluation.text import match_key, reference_paragraphs, sentences
@@ -38,15 +41,27 @@ def test_reference_text_handles_an_xml_declaration_and_legacy_charset() -> None:
     assert reference_paragraphs(body, "text/html; charset=windows-1252") == ["Café “quoted”."]
 
 
-def test_reference_text_does_not_use_the_pipeline(monkeypatch: pytest.MonkeyPatch) -> None:
-    import smart_crawler.process.render as render
+def smart_crawler_imports(source: str) -> set[str]:
+    names: set[str] = set()
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            names.update(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            names.add(node.module or "")
+    return {name for name in names if name.startswith("smart_crawler")}
 
-    def boom(*args: object, **kwargs: object) -> None:
-        raise AssertionError("the reference text must not come from the pipeline")
 
-    monkeypatch.setattr(render, "extract_main_xml", boom)
-    monkeypatch.setattr(render, "render_main_content", boom)
-    assert reference_paragraphs(html("<p>Still works.</p>"), "text/html") == ["Still works."]
+def test_import_guard_sees_a_pipeline_import() -> None:
+    source = "from smart_crawler.process.html import process_html\nimport smart_crawler.process"
+    assert smart_crawler_imports(source) == {"smart_crawler.process.html", "smart_crawler.process"}
+
+
+def test_reference_text_does_not_use_the_pipeline() -> None:
+    """Only character decoding is shared with the pipeline being measured."""
+    import smart_crawler.evaluation.text as text
+
+    source = Path(text.__file__).read_text()
+    assert smart_crawler_imports(source) <= {"smart_crawler.process.decode"}
 
 
 def test_match_key_ignores_markdown_syntax() -> None:
@@ -77,3 +92,34 @@ def test_sentences_split_english_prose() -> None:
         "3 days later.",
     ]
     assert sentences("No terminal punctuation here") == ["No terminal punctuation here"]
+
+
+# --- containment (final review, Critical 1) ------------------------------------------
+
+from smart_crawler.evaluation.text import Haystack, found_in  # noqa: E402
+
+
+@pytest.mark.parametrize(
+    ("page_text", "quote"),
+    [
+        # adjacent inline elements: the reference walk joins them, the Markdown spaces them
+        (
+            "I built an LLM ( weights-as-code.pages.dev )",
+            "I built an LLM (weights-as-code.pages.dev)",
+        ),
+        ("Hacker News new | past | comments | ask", "Hacker Newsnew | past | comments | ask"),
+        (
+            "Warning!This is a demo website for scraping",
+            "Warning! This is a demo website for scraping",
+        ),
+    ],
+)
+def test_containment_ignores_whitespace_at_inline_boundaries(page_text: str, quote: str) -> None:
+    assert found_in(Haystack(page_text), quote)
+
+
+def test_short_quotes_keep_word_boundaries() -> None:
+    assert not found_in(Haystack("I wrote my blog in the park"), "login")
+    assert found_in(Haystack("Login | Sign up"), "Login")
+    assert found_in(Haystack("Price: £53.74 each"), "£53.74")
+    assert not found_in(Haystack("Price: £153.74 each"), "£53.74")

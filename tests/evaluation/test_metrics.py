@@ -197,3 +197,26 @@ def test_dates_the_page_does_not_state_are_counted() -> None:
         [score, score_fetch(case(), stated, Outcome("document", dated))], statuses={"draft"}
     )
     assert agg["all"].unstated_dates == 1
+
+
+def test_inclusion_ignores_whitespace_at_inline_boundaries() -> None:
+    spaced = document().model_copy(update={"markdown": "Show HN: a card ( gh-stats.com )\n\nTerms"})
+    joined = gold(
+        main_content=MainContent(
+            must_include=["Show HN: a card (gh-stats.com)"], must_exclude=["Terms"]
+        )
+    )
+    score = score_fetch(case(), joined, Outcome("document", spaced))
+    assert (score.included, score.excluded) == (1, 0)
+
+
+def test_forbidden_text_anywhere_in_the_document_is_found() -> None:
+    from smart_crawler.domain import Outlink
+
+    leaked = document().model_copy(
+        update={"outlinks": [Outlink(url="https://ferry.test/x", text="SECRET-TEXT in a link")]}
+    )
+    guarded = gold(expected=Expected(forbidden=["SECRET-TEXT"]))
+    assert score_fetch(case(), guarded, Outcome("document", leaked)).forbidden_found == [
+        "SECRET-TEXT"
+    ]

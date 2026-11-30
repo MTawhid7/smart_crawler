@@ -22,10 +22,11 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
+from smart_crawler.evaluation.annotate import page_view
 from smart_crawler.evaluation.audit import audit_policy
 from smart_crawler.evaluation.corpus import Case, load_manifest
 from smart_crawler.evaluation.fixtures import FIXTURE_FILE, ReplayTransport
-from smart_crawler.evaluation.gold import load_gold
+from smart_crawler.evaluation.gold import Gold, check_gold, load_gold
 from smart_crawler.evaluation.metrics import Aggregate, FetchScore, Outcome, aggregate, score_fetch
 from smart_crawler.evaluation.provenance import check_provenance
 from smart_crawler.orchestration import Acquirer, FetchFailed, InvalidUrl, PolicyDenied
@@ -46,6 +47,7 @@ async def _public_resolver(host: str, port: int) -> list[str]:
 class RunResult:
     scores: list[FetchScore] = field(default_factory=list)
     misses: dict[str, list[str]] = field(default_factory=dict)
+    gold_problems: dict[str, list[str]] = field(default_factory=dict)  # failed the verbatim check
     provenance: list[str] = field(default_factory=list)
     violations: list[str] = field(default_factory=list)
     skipped: dict[str, str] = field(default_factory=dict)
@@ -63,6 +65,7 @@ class RunResult:
             "policy": not self.violations,
             "paywall": not self.forbidden,
             "replay": not self.misses,
+            "gold": not self.gold_problems,
         }
 
     @property
@@ -104,6 +107,18 @@ async def _fetch_one(case: Case, directory: Path, settings: Settings) -> tuple[O
     return outcome, transport.misses
 
 
+def _gold_problems(case: Case, root: Path, gold: Gold) -> list[str]:
+    """The verbatim check, run before a case is scored."""
+    content = gold.main_content
+    if not (content.must_include or content.must_exclude or gold.expected.forbidden):
+        return check_gold(gold, [])  # nothing to look up in the page
+    try:
+        paragraphs = page_view(case, root).paragraphs
+    except ValueError as exc:
+        return [f"cannot read the recorded page: {exc}"]
+    return check_gold(gold, paragraphs)
+
+
 async def run_fetch(cases: list[Case], *, root: Path, data_dir: Path) -> RunResult:
     result = RunResult(
         config={
@@ -124,6 +139,8 @@ async def run_fetch(cases: list[Case], *, root: Path, data_dir: Path) -> RunResu
             result.skipped[case.id] = "no fixture here (local fixtures are recorded per machine)"
         elif not gold_path.is_file():
             result.skipped[case.id] = "no gold"
+        elif problems := _gold_problems(case, root, load_gold(gold_path)):
+            result.gold_problems[case.id] = problems  # never scored against broken gold
         else:
             outcome, misses = await _fetch_one(case, root / case.fixture, settings)
             if misses:
@@ -184,10 +201,15 @@ def render_report(result: RunResult) -> str:
         f"{'holds' if not result.forbidden else 'FAILS'} ({len(result.forbidden)} cases) |",
         f"| Replay: every request was recorded | {'holds' if not result.misses else 'FAILS'} "
         f"({sum(len(m) for m in result.misses.values())} misses) |",
+        f"| Gold: every gold file passes the verbatim check against its fixture | "
+        f"{'holds' if not result.gold_problems else 'FAILS'} "
+        f"({len(result.gold_problems)} cases not scored) |",
     ]
+    gold_lines = [f"{case_id}: {p}" for case_id, ps in result.gold_problems.items() for p in ps]
     for title, problems in (
         ("Provenance problems", result.provenance),
         ("Violations", result.violations),
+        ("Gold problems", gold_lines),
     ):
         if problems:
             lines += ["", f"### {title}", "", *[f"- {p}" for p in problems]]

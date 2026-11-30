@@ -1,5 +1,6 @@
 import gzip
 import json
+import shutil
 import zlib
 from collections import Counter
 from datetime import UTC, date, datetime
@@ -237,3 +238,20 @@ def test_fixture_json_is_untouched_by_drafting(tmp_path: Path) -> None:
     before = json.loads((tmp_path / case.fixture / "fixture.json").read_text())
     main(["draft", case.id, "--include-text", "The council will vote"], root=tmp_path)
     assert json.loads((tmp_path / case.fixture / "fixture.json").read_text()) == before
+
+
+def test_check_skips_cases_without_a_fixture(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    case = setup_case(tmp_path)
+    main(["draft", case.id, "--include-text", "The council will vote"], root=tmp_path)
+    shutil.rmtree(tmp_path / case.fixture)
+    assert main(["check"], root=tmp_path) == 0
+    assert "news-harbor: skipped, no fixture on this machine" in capsys.readouterr().out
+
+
+def test_draw_sample_only_grows_when_page_types_are_added() -> None:
+    sizes = {"news": 5, "wikipedia": 4, "forum": 3}
+    cases = [make_case(f"{t}-{n}", t) for t, count in sizes.items() for n in range(count)]
+    more = cases + [make_case(f"pdf-{n}", "pdf") for n in range(4)]
+    assert set(draw_sample(cases)) <= set(draw_sample(more))

@@ -17,8 +17,8 @@ from __future__ import annotations
 import argparse
 import contextlib
 import gzip
+import hashlib
 import json
-import random
 import re
 import sys
 import zlib
@@ -33,7 +33,7 @@ import lxml.html
 
 from smart_crawler.domain import Access, DenyReason
 from smart_crawler.evaluation.corpus import Case, load_manifest
-from smart_crawler.evaluation.fixtures import Exchange, fixture_body, read_fixture
+from smart_crawler.evaluation.fixtures import FIXTURE_FILE, Exchange, fixture_body, read_fixture
 from smart_crawler.evaluation.gold import (
     Expected,
     Gold,
@@ -220,15 +220,22 @@ def render_view(
 def draw_sample(
     cases: list[Case], seed: int = SAMPLE_SEED, share: float = SAMPLE_SHARE
 ) -> list[str]:
-    """A stratified sample of case ids: max(1, round(share * n)) per page type."""
+    """A stratified sample of case ids: max(1, round(share * n)) per page type.
+
+    Within a page type, cases are ranked by a seeded hash of their id, so a case's
+    chance of being drawn never depends on other page types: adding the gold of a
+    new page type adds cases to the sample and removes none.
+    """
     groups: dict[str, list[str]] = {}
     for case in cases:
         groups.setdefault(case.page_type, []).append(case.id)
-    rng = random.Random(seed)
     chosen: list[str] = []
     for page_type in sorted(groups):
-        ids = sorted(groups[page_type])
-        chosen += sorted(rng.sample(ids, max(1, round(share * len(ids)))))
+        ranked = sorted(
+            groups[page_type],
+            key=lambda case_id: hashlib.sha256(f"{seed}:{case_id}".encode()).hexdigest(),
+        )
+        chosen += sorted(ranked[: max(1, round(share * len(ranked)))])
     return chosen
 
 
@@ -240,7 +247,7 @@ def review_sheet(cases: list[Case], golds: dict[str, Gold]) -> str:
     lines = [
         "# Gold review sample",
         "",
-        f"Drawn with `random.Random({SAMPLE_SEED})`, {SAMPLE_SHARE:.0%} per page type "
+        f"Drawn with seed {SAMPLE_SEED} (cases ranked by a seeded hash of their id), {SAMPLE_SHARE:.0%} per page type "
         "(at least one case each), from the cases that have gold.",
         "",
         "For each case, open the URL and check that:",
@@ -375,6 +382,9 @@ def main(
         selected = [cases[i] for i in args.case_ids] if args.case_ids else with_gold
         problems = 0
         for case in selected:
+            if not (root / case.fixture / FIXTURE_FILE).is_file():
+                print(f"{case.id}: skipped, no fixture on this machine")
+                continue
             for problem in check_gold(
                 load_gold(_gold_path(root, case)), page_view(case, root).paragraphs
             ):

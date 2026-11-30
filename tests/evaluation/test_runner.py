@@ -108,3 +108,21 @@ def test_main_writes_reports_and_exits_zero(tmp_path: Path) -> None:
     assert code == 0
     assert "## Invariants" in (out / "report.md").read_text()
     assert '"provenance": []' in (out / "result.json").read_text()
+
+
+async def test_run_fetch_refuses_gold_that_fails_the_verbatim_check(tmp_path: Path) -> None:
+    root = make_root(tmp_path / "root")
+    broken = GOLD["synthetic-robots-disallow-all"].model_copy(
+        update={
+            "main_content": MainContent(
+                must_include=["A sentence this page never says, anywhere at all."]
+            )
+        }
+    )
+    save_gold(root / "eval/gold/synthetic-robots-disallow-all.yaml", broken)
+    cases = load_manifest(root / "eval/corpus/manifest.yaml")
+    result = await run_fetch(cases, root=root, data_dir=tmp_path / "store")
+    assert "synthetic-robots-disallow-all" in result.gold_problems
+    assert "synthetic-robots-disallow-all" not in {s.case_id for s in result.scores}
+    assert not result.ok
+    assert "gold" in render_report(result).lower()

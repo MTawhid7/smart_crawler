@@ -10,7 +10,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 from smart_crawler.domain import Access, DenyReason
-from smart_crawler.evaluation.text import match_key
+from smart_crawler.evaluation.text import Haystack, compact_key, found_in
 
 GoldStatus = Literal["draft", "human-verified", "disputed"]
 INCLUDE_RANGE = (3, 8)
@@ -76,11 +76,10 @@ def save_gold(path: Path, gold: Gold) -> None:
 
 def check_gold(gold: Gold, paragraphs: list[str]) -> list[str]:
     """Problems with a gold file against its page's reference paragraphs (empty = valid)."""
-    keys = [match_key(paragraph) for paragraph in paragraphs]
+    haystacks = [Haystack(paragraph) for paragraph in paragraphs]
 
-    def found(quote: str) -> bool:
-        needle = match_key(quote)
-        return bool(needle) and any(needle in key for key in keys)
+    def found(quote: str) -> bool:  # within one paragraph
+        return any(found_in(haystack, quote) for haystack in haystacks)
 
     content = gold.main_content
     problems = [f"must_include not found: {q!r}" for q in content.must_include if not found(q)]
@@ -98,10 +97,10 @@ def check_gold(gold: Gold, paragraphs: list[str]) -> list[str]:
         ("must_exclude", content.must_exclude),
     ):
         for quote in quotes:
-            if len(match_key(quote)) < MIN_QUOTE_CHARS:
+            if len(compact_key(quote)) < MIN_QUOTE_CHARS:
                 problems.append(f"{kind} {quote!r} is too short to identify anything")
     for exclude in content.must_exclude:
         for include in content.must_include:
-            if match_key(exclude) in match_key(include):
+            if found_in(Haystack(include), exclude):
                 problems.append(f"must_exclude {exclude!r} occurs inside must_include {include!r}")
     return problems

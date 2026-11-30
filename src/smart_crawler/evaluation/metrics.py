@@ -8,7 +8,7 @@ from typing import Literal
 from smart_crawler.domain import DenyReason, Document, InvalidUrl, normalize_url
 from smart_crawler.evaluation.corpus import Case
 from smart_crawler.evaluation.gold import Gold, GoldMetadata
-from smart_crawler.evaluation.text import match_key
+from smart_crawler.evaluation.text import Haystack, compact_key, found_in
 
 
 @dataclass(frozen=True)
@@ -60,7 +60,7 @@ def _metadata(gold: GoldMetadata, document: Document | None) -> dict[str, bool]:
     results: dict[str, bool] = {}
     if gold.title is not None:
         results["title"] = bool(
-            document and document.title and match_key(document.title) == match_key(gold.title)
+            document and document.title and compact_key(document.title) == compact_key(gold.title)
         )
     for name in ("published", "modified"):
         stated: str | None = getattr(gold, name)
@@ -84,6 +84,20 @@ def _metadata(gold: GoldMetadata, document: Document | None) -> dict[str, bool]:
     return results
 
 
+def _strings(document: Document) -> list[str]:
+    found: list[str] = []
+    stack: list[object] = [document.model_dump(mode="json")]
+    while stack:
+        item = stack.pop()
+        if isinstance(item, str):
+            found.append(item)
+        elif isinstance(item, dict):
+            stack.extend(item.values())
+        elif isinstance(item, list):
+            stack.extend(item)
+    return found
+
+
 def score_fetch(case: Case, gold: Gold, outcome: Outcome) -> FetchScore:
     expected = gold.expected
     document = outcome.document if outcome.result == "document" else None
@@ -93,17 +107,15 @@ def score_fetch(case: Case, gold: Gold, outcome: Outcome) -> FetchScore:
     if outcome_ok and expected.outcome == "denied" and expected.deny_reason is not None:
         outcome_ok = outcome.deny_reason == expected.deny_reason
 
-    text = match_key(document.markdown) if document else ""
-    structured = document.structured_data.model_dump_json() if document else ""
+    text = Haystack(document.markdown if document else "")
+    # Forbidden text is searched in every string the document carries (markdown, title,
+    # outlinks, structured data, ...): the paywall rule covers all of them.
+    everything = [Haystack(value) for value in _strings(document)] if document else []
     includes = gold.main_content.must_include
     excludes = gold.main_content.must_exclude
-    missing = [q for q in includes if match_key(q) not in text]
-    present = [q for q in excludes if match_key(q) in text]
-    forbidden = [
-        q
-        for q in expected.forbidden
-        if document and (match_key(q) in text or q in structured or match_key(q) in structured)
-    ]
+    missing = [q for q in includes if not found_in(text, q)]
+    present = [q for q in excludes if found_in(text, q)]
+    forbidden = [q for q in expected.forbidden if any(found_in(h, q) for h in everything)]
     return FetchScore(
         case_id=case.id,
         page_type=case.page_type,
