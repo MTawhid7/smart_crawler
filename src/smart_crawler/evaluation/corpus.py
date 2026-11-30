@@ -84,4 +84,5 @@ def save_manifest(path: Path, cases: list[Case]) -> None:
     """Rewrite the whole manifest. Comments are not kept: notes belong in a case's `notes`."""
     data = [case.model_dump(mode="json") for case in cases]
     text = yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=100)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
