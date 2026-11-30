@@ -1,0 +1,722 @@
+- id: news-npr-billionaire-medical-lab
+  url: https://www.npr.org/2026/11/27/nx-s1-6052399/california-voters-pass-billionaires-measure-to-bankroll-his-own-medical-lab
+  page_type: news
+  operations:
+  - fetch
+  - extract
+  - research
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/news-npr-billionaire-medical-lab/
+  recorded_at: null
+  gold: eval/gold/news-npr-billionaire-medical-lab.yaml
+  attribution: ''
+  notes: ''
+- id: news-guardian-gene-test-cancers
+  url: https://www.theguardian.com/society/2026/nov/30/gene-test-mystery-cancers
+  page_type: news
+  operations:
+  - fetch
+  - extract
+  - research
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/news-guardian-gene-test-cancers/
+  recorded_at: null
+  gold: eval/gold/news-guardian-gene-test-cancers.yaml
+  attribution: ''
+  notes: ''
+- id: news-bbc-science-article
+  url: https://www.bbc.co.uk/news/articles/cmgreqerdz75o
+  page_type: news
+  operations:
+  - fetch
+  - extract
+  - research
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/news-bbc-science-article/
+  recorded_at: null
+  gold: eval/gold/news-bbc-science-article.yaml
+  attribution: ''
+  notes: ''
+- id: news-conversation-animal-language
+  url: https://theconversation.com/can-animals-really-understand-language-294631
+  page_type: news
+  operations:
+  - fetch
+  - extract
+  - research
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/news-conversation-animal-language/
+  recorded_at: null
+  gold: eval/gold/news-conversation-animal-language.yaml
+  attribution: ''
+  notes: The Conversation publishes under CC BY-ND 4.0; kept local because the page around the article
+    is not covered.
+- id: news-ars-peatlands
+  url: https://arstechnica.com/science/2026/11/draining-peatlands-is-responsible-for-a-few-percent-of-our-global-warming/
+  page_type: news
+  operations:
+  - fetch
+  - extract
+  - research
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/news-ars-peatlands/
+  recorded_at: null
+  gold: eval/gold/news-ars-peatlands.yaml
+  attribution: ''
+  notes: ''
+- id: docs-python-asyncio-task
+  url: https://docs.python.org/3/library/asyncio-task.html
+  page_type: documentation
+  operations:
+  - fetch
+  - research
+  language: en
+  license: PSF-2.0
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/docs-python-asyncio-task/
+  recorded_at: null
+  gold: eval/gold/docs-python-asyncio-task.yaml
+  attribution: Python Software Foundation
+  notes: ''
+- id: docs-mdn-using-fetch
+  url: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+  page_type: documentation
+  operations:
+  - fetch
+  - research
+  language: en
+  license: CC-BY-SA-2.5
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/docs-mdn-using-fetch/
+  recorded_at: null
+  gold: eval/gold/docs-mdn-using-fetch.yaml
+  attribution: Mozilla Contributors
+  notes: ''
+- id: docs-kubernetes-pods
+  url: https://kubernetes.io/docs/concepts/workloads/pods/
+  page_type: documentation
+  operations:
+  - fetch
+  - research
+  language: en
+  license: CC-BY-4.0
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/docs-kubernetes-pods/
+  recorded_at: null
+  gold: eval/gold/docs-kubernetes-pods.yaml
+  attribution: The Kubernetes Authors
+  notes: ''
+- id: docs-rust-book-ownership
+  url: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html
+  page_type: documentation
+  operations:
+  - fetch
+  - research
+  language: en
+  license: MIT OR Apache-2.0
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/docs-rust-book-ownership/
+  recorded_at: null
+  gold: eval/gold/docs-rust-book-ownership.yaml
+  attribution: The Rust Project Developers
+  notes: ''
+- id: docs-sqlite-wal
+  url: https://www.sqlite.org/wal.html
+  page_type: documentation
+  operations:
+  - fetch
+  - research
+  language: en
+  license: public-domain
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/docs-sqlite-wal/
+  recorded_at: null
+  gold: eval/gold/docs-sqlite-wal.yaml
+  attribution: The SQLite developers
+  notes: ''
+- id: synthetic-spa-shell
+  url: https://spa-shell.synthetic.example/
+  page_type: spa
+  operations:
+  - fetch
+  language: en
+  license: Apache-2.0
+  redistributable: true
+  synthetic: true
+  fixture: eval/fixtures/public/synthetic-spa-shell/
+  recorded_at: null
+  gold: eval/gold/synthetic-spa-shell.yaml
+  attribution: Smart Crawler project
+  notes: Content appears only after its script runs; tier 2 (1C).
+- id: synthetic-spa-hydrated-list
+  url: https://spa-list.synthetic.example/catalog
+  page_type: spa
+  operations:
+  - fetch
+  language: en
+  license: Apache-2.0
+  redistributable: true
+  synthetic: true
+  fixture: eval/fixtures/public/synthetic-spa-hydrated-list/
+  recorded_at: null
+  gold: eval/gold/synthetic-spa-hydrated-list.yaml
+  attribution: Smart Crawler project
+  notes: A listing rendered by script from inline JSON; tier 2 (1C).
+- id: spa-mastodon-profile
+  url: https://mastodon.social/@Mastodon
+  page_type: spa
+  operations:
+  - fetch
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/spa-mastodon-profile/
+  recorded_at: null
+  gold: eval/gold/spa-mastodon-profile.yaml
+  attribution: ''
+  notes: Mastodon's web client renders posts with JavaScript.
+- id: spa-bluesky-profile
+  url: https://bsky.app/profile/bsky.app
+  page_type: spa
+  operations:
+  - fetch
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/spa-bluesky-profile/
+  recorded_at: null
+  gold: eval/gold/spa-bluesky-profile.yaml
+  attribution: ''
+  notes: The Bluesky web app renders posts with JavaScript.
+- id: listing-nasa-planets
+  url: https://science.nasa.gov/solar-system/planets/
+  page_type: listing
+  operations:
+  - fetch
+  - extract
+  language: en
+  license: public-domain
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/listing-nasa-planets/
+  recorded_at: null
+  gold: eval/gold/listing-nasa-planets.yaml
+  attribution: NASA
+  notes: The v0 prototype's only real crawl started here.
+- id: listing-books-toscrape
+  url: https://books.toscrape.com/
+  page_type: listing
+  operations:
+  - fetch
+  - extract
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/listing-books-toscrape/
+  recorded_at: null
+  gold: eval/gold/listing-books-toscrape.yaml
+  attribution: ''
+  notes: A sandbox site built for scraping practice.
+- id: listing-hacker-news-front
+  url: https://news.ycombinator.com/news
+  page_type: listing
+  operations:
+  - fetch
+  - extract
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/listing-hacker-news-front/
+  recorded_at: null
+  gold: eval/gold/listing-hacker-news-front.yaml
+  attribution: ''
+  notes: ''
+- id: listing-arxiv-cs-ir-recent
+  url: https://arxiv.org/list/cs.IR/recent
+  page_type: listing
+  operations:
+  - fetch
+  - extract
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/listing-arxiv-cs-ir-recent/
+  recorded_at: null
+  gold: eval/gold/listing-arxiv-cs-ir-recent.yaml
+  attribution: ''
+  notes: ''
+- id: listing-data-gov-earthquake
+  url: https://catalog.data.gov/dataset/?q=earthquake
+  page_type: listing
+  operations:
+  - fetch
+  - extract
+  language: en
+  license: public-domain
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/listing-data-gov-earthquake/
+  recorded_at: null
+  gold: eval/gold/listing-data-gov-earthquake.yaml
+  attribution: U.S. General Services Administration (Data.gov)
+  notes: ''
+- id: product-books-toscrape-item
+  url: https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html
+  page_type: product
+  operations:
+  - fetch
+  - extract
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/product-books-toscrape-item/
+  recorded_at: null
+  gold: eval/gold/product-books-toscrape-item.yaml
+  attribution: ''
+  notes: ''
+- id: product-pypi-httpx
+  url: https://pypi.org/project/httpx/
+  page_type: product
+  operations:
+  - fetch
+  - extract
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/product-pypi-httpx/
+  recorded_at: null
+  gold: eval/gold/product-pypi-httpx.yaml
+  attribution: ''
+  notes: ''
+- id: product-openlibrary-work
+  url: https://openlibrary.org/works/OL45804W/Fantastic_Mr_Fox
+  page_type: product
+  operations:
+  - fetch
+  - extract
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/product-openlibrary-work/
+  recorded_at: null
+  gold: eval/gold/product-openlibrary-work.yaml
+  attribution: ''
+  notes: ''
+- id: product-wikidata-jupiter
+  url: https://www.wikidata.org/wiki/Q319
+  page_type: product
+  operations:
+  - fetch
+  - extract
+  language: en
+  license: CC0-1.0
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/product-wikidata-jupiter/
+  recorded_at: null
+  gold: eval/gold/product-wikidata-jupiter.yaml
+  attribution: Wikidata contributors
+  notes: 'An entity page: structured statements, CC0.'
+- id: forum-stackoverflow-yield
+  url: https://stackoverflow.com/questions/231767/what-does-the-yield-keyword-do-in-python
+  page_type: forum
+  operations:
+  - fetch
+  - research
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/forum-stackoverflow-yield/
+  recorded_at: null
+  gold: eval/gold/forum-stackoverflow-yield.yaml
+  attribution: ''
+  notes: ''
+- id: forum-hacker-news-thread
+  url: https://news.ycombinator.com/item?id=8863
+  page_type: forum
+  operations:
+  - fetch
+  - research
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/forum-hacker-news-thread/
+  recorded_at: null
+  gold: eval/gold/forum-hacker-news-thread.yaml
+  attribution: ''
+  notes: A long-lived thread with nested comments.
+- id: forum-python-discourse-json-streaming
+  url: https://discuss.python.org/t/callback-based-streaming-for-the-json-library/110370
+  page_type: forum
+  operations:
+  - fetch
+  - research
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/forum-python-discourse-json-streaming/
+  recorded_at: null
+  gold: eval/gold/forum-python-discourse-json-streaming.yaml
+  attribution: ''
+  notes: ''
+- id: wiki-jupiter
+  url: https://en.wikipedia.org/wiki/Jupiter
+  page_type: wikipedia
+  operations:
+  - fetch
+  - extract
+  - research
+  language: en
+  license: CC-BY-SA-4.0
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/wiki-jupiter/
+  recorded_at: null
+  gold: eval/gold/wiki-jupiter.yaml
+  attribution: Wikipedia contributors
+  notes: ''
+- id: wiki-photosynthesis
+  url: https://en.wikipedia.org/wiki/Photosynthesis
+  page_type: wikipedia
+  operations:
+  - fetch
+  - extract
+  - research
+  language: en
+  license: CC-BY-SA-4.0
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/wiki-photosynthesis/
+  recorded_at: null
+  gold: eval/gold/wiki-photosynthesis.yaml
+  attribution: Wikipedia contributors
+  notes: ''
+- id: wiki-ada-lovelace
+  url: https://en.wikipedia.org/wiki/Ada_Lovelace
+  page_type: wikipedia
+  operations:
+  - fetch
+  - extract
+  - research
+  language: en
+  license: CC-BY-SA-4.0
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/wiki-ada-lovelace/
+  recorded_at: null
+  gold: eval/gold/wiki-ada-lovelace.yaml
+  attribution: Wikipedia contributors
+  notes: ''
+- id: wiki-list-of-largest-cities
+  url: https://en.wikipedia.org/wiki/List_of_largest_cities
+  page_type: wikipedia
+  operations:
+  - fetch
+  - extract
+  - research
+  language: en
+  license: CC-BY-SA-4.0
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/wiki-list-of-largest-cities/
+  recorded_at: null
+  gold: eval/gold/wiki-list-of-largest-cities.yaml
+  attribution: Wikipedia contributors
+  notes: Table-heavy.
+- id: gov-nasa-jupiter-facts
+  url: https://science.nasa.gov/jupiter/jupiter-facts/
+  page_type: government
+  operations:
+  - fetch
+  - research
+  language: en
+  license: public-domain
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/gov-nasa-jupiter-facts/
+  recorded_at: null
+  gold: eval/gold/gov-nasa-jupiter-facts.yaml
+  attribution: NASA
+  notes: ''
+- id: gov-usgs-earthquake-magnitude
+  url: https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity
+  page_type: government
+  operations:
+  - fetch
+  - research
+  language: en
+  license: public-domain
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/gov-usgs-earthquake-magnitude/
+  recorded_at: null
+  gold: eval/gold/gov-usgs-earthquake-magnitude.yaml
+  attribution: U.S. Geological Survey
+  notes: ''
+- id: gov-nps-yellowstone-hydrothermal
+  url: https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm
+  page_type: government
+  operations:
+  - fetch
+  - research
+  language: en
+  license: public-domain
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/gov-nps-yellowstone-hydrothermal/
+  recorded_at: null
+  gold: eval/gold/gov-nps-yellowstone-hydrothermal.yaml
+  attribution: National Park Service
+  notes: ''
+- id: gov-weather-lightning-science
+  url: https://www.weather.gov/safety/lightning-science-overview
+  page_type: government
+  operations:
+  - fetch
+  - research
+  language: en
+  license: public-domain
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/gov-weather-lightning-science/
+  recorded_at: null
+  gold: eval/gold/gov-weather-lightning-science.yaml
+  attribution: NOAA National Weather Service
+  notes: ''
+- id: pdf-nist-ai-rmf
+  url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf
+  page_type: pdf
+  operations:
+  - fetch
+  - research
+  language: en
+  license: public-domain
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/pdf-nist-ai-rmf/
+  recorded_at: null
+  gold: eval/gold/pdf-nist-ai-rmf.yaml
+  attribution: National Institute of Standards and Technology
+  notes: ''
+- id: pdf-arxiv-craw4llm
+  url: https://arxiv.org/pdf/2502.13347
+  page_type: pdf
+  operations:
+  - fetch
+  - research
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/pdf-arxiv-craw4llm/
+  recorded_at: null
+  gold: eval/gold/pdf-arxiv-craw4llm.yaml
+  attribution: ''
+  notes: License to be confirmed when recorded; public only if CC BY.
+- id: pdf-arxiv-dpo
+  url: https://arxiv.org/pdf/2305.18290
+  page_type: pdf
+  operations:
+  - fetch
+  - research
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/pdf-arxiv-dpo/
+  recorded_at: null
+  gold: eval/gold/pdf-arxiv-dpo.yaml
+  attribution: ''
+  notes: 'Equation-heavy LaTeX: the case the owner wants Docling for.'
+- id: pdf-nasa-scanned-report
+  url: https://ntrs.nasa.gov/citations/19660015575
+  page_type: pdf
+  operations:
+  - fetch
+  - research
+  language: en
+  license: public-domain
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/pdf-nasa-scanned-report/
+  recorded_at: null
+  gold: eval/gold/pdf-nasa-scanned-report.yaml
+  attribution: NASA
+  notes: A scanned 1960s report (needs OCR); URL confirmed when recorded.
+- id: long-paul-graham-great-work
+  url: https://paulgraham.com/greatwork.html
+  page_type: long-form
+  operations:
+  - fetch
+  - ingest
+  language: en
+  license: unknown
+  redistributable: false
+  synthetic: false
+  fixture: eval/fixtures/local/long-paul-graham-great-work/
+  recorded_at: null
+  gold: eval/gold/long-paul-graham-great-work.yaml
+  attribution: ''
+  notes: ''
+- id: long-wikisource-time-machine
+  url: https://en.wikisource.org/wiki/The_Time_Machine_(Wells)/Chapter_1
+  page_type: long-form
+  operations:
+  - fetch
+  - ingest
+  language: en
+  license: CC-BY-SA-4.0
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/long-wikisource-time-machine/
+  recorded_at: null
+  gold: eval/gold/long-wikisource-time-machine.yaml
+  attribution: Wikisource contributors; text by H. G. Wells (public domain)
+  notes: ''
+- id: long-gwern-scaling-hypothesis
+  url: https://gwern.net/scaling-hypothesis
+  page_type: long-form
+  operations:
+  - fetch
+  - ingest
+  language: en
+  license: CC0-1.0
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/long-gwern-scaling-hypothesis/
+  recorded_at: null
+  gold: eval/gold/long-gwern-scaling-hypothesis.yaml
+  attribution: Gwern Branwen
+  notes: ''
+- id: synthetic-robots-disallow-all
+  url: https://robots-disallow.synthetic.example/articles/tide-pools
+  page_type: robots
+  operations:
+  - fetch
+  - ingest
+  language: en
+  license: Apache-2.0
+  redistributable: true
+  synthetic: true
+  fixture: eval/fixtures/public/synthetic-robots-disallow-all/
+  recorded_at: null
+  gold: eval/gold/synthetic-robots-disallow-all.yaml
+  attribution: Smart Crawler project
+  notes: 'robots.txt disallows everything: a user-initiated fetch proceeds, an autonomous one (1E) is
+    denied.'
+- id: synthetic-robots-ai-input-no
+  url: https://robots-ai-input.synthetic.example/articles/glaciers
+  page_type: robots
+  operations:
+  - fetch
+  - ingest
+  language: en
+  license: Apache-2.0
+  redistributable: true
+  synthetic: true
+  fixture: eval/fixtures/public/synthetic-robots-ai-input-no/
+  recorded_at: null
+  gold: eval/gold/synthetic-robots-ai-input-no.yaml
+  attribution: Smart Crawler project
+  notes: Content-Signal ai-input=no denies every request.
+- id: synthetic-challenge
+  url: https://challenge.synthetic.example/report
+  page_type: challenge
+  operations:
+  - fetch
+  language: en
+  license: Apache-2.0
+  redistributable: true
+  synthetic: true
+  fixture: eval/fixtures/public/synthetic-challenge/
+  recorded_at: null
+  gold: eval/gold/synthetic-challenge.yaml
+  attribution: Smart Crawler project
+  notes: 'A bot challenge: recorded as blocked, never bypassed.'
+- id: synthetic-paywall-stripped
+  url: https://paywall-stripped.synthetic.example/analysis/harbor-economics
+  page_type: paywall
+  operations:
+  - fetch
+  language: en
+  license: Apache-2.0
+  redistributable: true
+  synthetic: true
+  fixture: eval/fixtures/public/synthetic-paywall-stripped/
+  recorded_at: null
+  gold: eval/gold/synthetic-paywall-stripped.yaml
+  attribution: Smart Crawler project
+  notes: The paywalled section is marked by a usable selector.
+- id: synthetic-paywall-withheld
+  url: https://paywall-withheld.synthetic.example/analysis/river-trade
+  page_type: paywall
+  operations:
+  - fetch
+  language: en
+  license: Apache-2.0
+  redistributable: true
+  synthetic: true
+  fixture: eval/fixtures/public/synthetic-paywall-withheld/
+  recorded_at: null
+  gold: eval/gold/synthetic-paywall-withheld.yaml
+  attribution: Smart Crawler project
+  notes: 'No selector marks the paywalled text: the whole text is withheld.'
+- id: nonen-wiki-de-jupiter
+  url: https://de.wikipedia.org/wiki/Jupiter_(Planet)
+  page_type: non-english
+  operations:
+  - fetch
+  language: de
+  license: CC-BY-SA-4.0
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/nonen-wiki-de-jupiter/
+  recorded_at: null
+  gold: eval/gold/nonen-wiki-de-jupiter.yaml
+  attribution: Wikipedia contributors
+  notes: ''
+- id: nonen-wiki-ja-jupiter
+  url: https://ja.wikipedia.org/wiki/%E6%9C%A8%E6%98%9F
+  page_type: non-english
+  operations:
+  - fetch
+  language: ja
+  license: CC-BY-SA-4.0
+  redistributable: true
+  synthetic: false
+  fixture: eval/fixtures/public/nonen-wiki-ja-jupiter/
+  recorded_at: null
+  gold: eval/gold/nonen-wiki-ja-jupiter.yaml
+  attribution: Wikipedia contributors
+  notes: ''
