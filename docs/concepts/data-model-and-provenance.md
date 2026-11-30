@@ -57,6 +57,21 @@ Offsets into the stored Markdown are also what evidence will point to (milestone
 
 A document's id is derived from its snapshot id and the processor version (`document_id()`). Re-processing the same snapshot with the same processor gives the same id, so re-running a job does not create duplicates. A new processor version gives a new document next to the old one, so improvements can be compared on the same stored bytes without refetching.
 
+## Storage
+
+Records live in `src/smart_crawler/storage/`, following [ADR 0009](../decisions/0009-sqlite-first-storage.md). The data directory (default `data/store`, set by `SMART_CRAWLER_DATA_DIR`) holds:
+
+```
+data/store/
+  smart_crawler.db          SQLite in WAL mode: policy_decisions, snapshots, documents
+  blobs/ab/cd/<sha256>.gz   raw bodies, gzip-compressed, named by their SHA-256
+```
+
+- **Each record is stored as its full JSON**, plus a few indexed columns (URL, time, hash, foreign keys) for queries. The JSON is the record; the columns are an index into it.
+- **Writes are crash-safe.** Every write is a single SQLite statement, so a record is either fully stored or absent. A snapshot's blob is written first (to a temporary file, flushed to disk, then renamed into place) and its row second. A crash in between leaves at worst an unreferenced blob, never a row whose bytes are missing.
+- **Integrity is checked, not assumed.** Saving a snapshot whose body does not hash to its `body_sha256` is refused. Reading a blob whose content no longer matches its name raises an error instead of returning wrong bytes. Foreign keys tie snapshots to the decisions that allowed them and documents to their snapshots.
+- **Migrations** are numbered SQL scripts. The database's `user_version` records how many have been applied, and opening a database applies the rest, each in its own transaction.
+
 ## What comes later
 
 - **Evidence and field values** (milestone 1D): a value with its quote, character span, method, confidence and verification status.
