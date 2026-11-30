@@ -1,0 +1,35 @@
+case_id: docs-rust-book-ownership
+main_content:
+  must_include:
+  - Ownership is a set of rules that govern how a Rust program manages memory.
+  - Because ownership is a new concept for many programmers, it does take some time to get used to.
+  - Both the stack and the heap are parts of memory available to your code to use at runtime, but they
+    are structured in different ways.
+  - Take a look at Figure 4-1 to see what is happening to String under the covers.
+  - The length is how much memory, in bytes, the contents of the String are currently using.
+  - When we assign s1 to s2, the String data is copied, meaning we copy the pointer, the length, and the
+    capacity that are on the stack.
+  - 'The ownership of a variable follows the same pattern every time: Assigning a value to another variable
+    moves it.'
+  - Rust does let us return multiple values using a tuple, as shown in Listing 4-5.
+  must_exclude:
+  - Keyboard shortcuts
+  - Press ← or → to navigate between chapters
+  - Press S or / to search in the book
+metadata:
+  title: What is Ownership?
+  published: null
+  modified: null
+  authors: []
+  language: en
+  canonical_url: null
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

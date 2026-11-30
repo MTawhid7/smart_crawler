@@ -1,0 +1,31 @@
+case_id: synthetic-paywall-stripped
+main_content:
+  must_include:
+  - 'A working harbor earns its money from three sources: the fees ships pay to dock, the rent charged
+    for warehouses, and the services sold to crews while they wait in port.'
+  - For most of the last decade the harbor's income grew slowly and steadily, following the number of
+    container ships that called each month.
+  - That changed when the new deep-water terminal opened, because larger ships could finally reach the
+    inner quays without waiting for the tide.
+  must_exclude:
+  - Subscribe to the newsletter
+  - Terms of use
+metadata:
+  title: The economics of a working harbor
+  published: '2026-11-02'
+  modified: null
+  authors:
+  - Jonas Whitlock
+  language: en
+  canonical_url: null
+expected:
+  outcome: document
+  access: paywall-stripped
+  deny_reason: null
+  forbidden:
+  - SYNTHETIC-PAYWALLED-TEXT
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

@@ -1,0 +1,37 @@
+case_id: news-sciencedaily-release
+main_content:
+  must_include:
+  - The world's leading happiness scientists reveal what 600 years of collective research have taught
+    them about living a happier, more fulfilling life.
+  - Some of the world's foremost experts on happiness have changed the way they live because of what they
+    have discovered through decades of research.
+  - Personal relationships are among the most powerful sources of happiness.
+  - More money does not necessarily make us happier.
+  - The researchers also emphasized that happiness is better understood as an ongoing process rather than
+    a permanent emotional state.
+  - Some influential scientific models of happiness estimate that approximately 10 percent of a person's
+    happiness can be attributed to life circumstances.
+  - Aknin believes that studying happiness has value far beyond helping individuals feel better.
+  - According to Aknin, investing time and energy in the well-being of others can create a positive cycle.
+  must_exclude:
+  - 'Follow: Facebook X/Twitter Subscribe: RSS Feeds Newsletter'
+  - New! Sign up for our free email newsletter.
+  - The Universe May Be Hiding Conscious Minds Stranger Than We Can Imagine
+  - About This Site | Staff | Contribute | Advertise | Privacy Policy | Editorial Policy | Terms of Use
+metadata:
+  title: 600 years of collective happiness research points to one surprisingly simple secret
+  published: '2026-11-30'
+  modified: null
+  authors: []
+  language: en
+  canonical_url: https://www.sciencedaily.com/releases/2026/11/261130004241.htm
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: A press release; the page names a source institution, not an author.

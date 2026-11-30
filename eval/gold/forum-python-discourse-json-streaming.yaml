@@ -1,0 +1,34 @@
+case_id: forum-python-discourse-json-streaming
+main_content:
+  must_include:
+  - I just implemented callback based streaming for jsonyx in the C extension. commit 472bd50
+  - Is this something you would like to see in the stdlib?
+  - 'Sidenote: neither jsonyx or the stdlib support reading a file incrementally.'
+  - I’d love to see a way to incrementally decode JSON rather than loading an entire file into memory
+    because that wastes resources if the JSON is not correct (which may happen with customer’s code for
+    instance), but your proposal is about incremental encoding right which may also be worth it depending
+    on how complex it makes the JSON module.
+  - I also don’t understand how a single 7-bit character is written faster in streaming mode vs in non-streaming
+    mode.
+  - 'I just wrapped the calls to _PyUnicodeWriter like this (so it’s extremely simple):'
+  - These benchmarks measure the throughput on very large objects.
+  must_exclude:
+  - Discussions on Python.org
+  - Powered by Discourse, best viewed with JavaScript enabled
+metadata:
+  title: Callback based streaming for the json library
+  published: '2026-11-29'
+  modified: null
+  authors: []
+  language: en
+  canonical_url: https://discuss.python.org/t/callback-based-streaming-for-the-json-library/110370
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

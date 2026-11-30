@@ -1,0 +1,42 @@
+case_id: wiki-ada-lovelace
+main_content:
+  must_include:
+  - Augusta Ada King, Countess of Lovelace (née Byron; 10 December 1815 – 27 November 1852), also known
+    as Ada Lovelace, was an English mathematician and writer chiefly known for work on Charles Babbage's
+    proposed mechanical general-purpose computer, the analytical engine.
+  - Lovelace was the only legitimate child of poet Lord Byron and reformer Anne Isabella Milbanke.[2]
+    Lord Byron separated from his wife a month after Ada was born, and died when she was eight.
+  - Lovelace's educational and social exploits brought her into contact with scientists such as Andrew
+    Crosse, Charles Babbage, David Brewster, Charles Wheatstone and Michael Faraday, and the author Charles
+    Dickens, contacts which she used to further her education.
+  - Lovelace was often ill, beginning in early childhood.
+  - Lovelace died at the age of 36 on 27 November 1852[44] from cervical cancer (which contemporary accounts
+    called uterine cancer, since a distinction between the two was not made at that time).[45][46] The
+    illness lasted several months, in which time Lady Byron took command over whom Ada saw, and excluded
+    all of her friends and confidants.
+  - Lovelace first met Charles Babbage in June 1833, through their mutual friend Mary Somerville.
+  - In 1953, more than a century after her death, Ada Lovelace's notes on Babbage's Analytical Engine
+    were republished as an appendix to B.
+  must_exclude:
+  - Jump to content
+  - Main page
+  - This page was last edited on 18 November 2026, at 12:08 (UTC).
+  - Text is available under the Creative Commons Attribution-ShareAlike 4.0 License; additional terms
+    may apply.
+metadata:
+  title: Ada Lovelace
+  published: '2001-03-12'
+  modified: '2026-11-18'
+  authors: []
+  language: en
+  canonical_url: https://en.wikipedia.org/wiki/Ada_Lovelace
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

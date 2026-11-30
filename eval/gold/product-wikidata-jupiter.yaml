@@ -1,0 +1,33 @@
+case_id: product-wikidata-jupiter
+main_content:
+  must_include:
+  - fifth planet in the Solar System and largest among all; gaseous giant mainly composed of hydrogen
+    and helium
+  - gas giant
+  - outer planet
+  - Ganymede
+  - Callisto
+  must_exclude:
+  - Jump to content
+  - Retrieved from "https://www.wikidata.org/w/index.php?title=Q319&oldid=2574509926"
+  - This page was last edited on 24 November 2026, at 16:56.
+  - All structured data from the main, Property, Lexeme, and EntitySchema namespaces is available under
+    the Creative Commons CC0 License; text in the other namespaces is available under the Creative Commons
+    Attribution-ShareAlike License; additional terms may apply.
+metadata:
+  title: Jupiter
+  published: null
+  modified: '2026-11-24'
+  authors: []
+  language: en
+  canonical_url: https://www.wikidata.org/wiki/Q319
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: 'An entity page: includes are the description and statement values.'

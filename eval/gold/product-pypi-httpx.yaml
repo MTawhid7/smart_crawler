@@ -1,0 +1,30 @@
+case_id: product-pypi-httpx
+main_content:
+  must_include:
+  - HTTPX - A next-generation HTTP client for Python.
+  - HTTPX is a fully featured HTTP client library for Python 3.
+  - 'HTTPX builds on the well-established usability of requests, and gives you:'
+  - HTTPX requires Python 3.9+.
+  - HTTPX is BSD licensed code.
+  must_exclude:
+  - Skip to main content Switch to mobile version
+  - Developed and maintained by the Python Software Foundation and Python community, for the Python community.
+  - '"PyPI", "Python Package Index", and the blocks logos are registered trademarks of the Python Software
+    Foundation.'
+metadata:
+  title: httpx
+  published: null
+  modified: null
+  authors: []
+  language: en
+  canonical_url: https://pypi.org/project/httpx/
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

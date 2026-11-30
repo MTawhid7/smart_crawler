@@ -1,0 +1,33 @@
+case_id: nonen-wiki-de-jupiter
+main_content:
+  must_include:
+  - Jupiter ist mit einem Äquatordurchmesser von 142.976 Kilometern[2] der größte Planet des Sonnensystems.
+  - Jupiter ist das dritthellste Objekt des Nachthimmels nach Mond und Venus; nur selten kann Mars geringfügig
+    heller sein.
+  - Jupiter hat eine wichtige Funktion im Sonnensystem.
+  - Jupiter ist der massereichste Planet im Sonnensystem.
+  - Jupiter hat keine feste Oberfläche und keine klar begrenzte Atmosphäre.
+  - Jupiters Außenbereich enthält Oxide sowie Schwefelwasserstoff und andere Sulfide.
+  must_exclude:
+  - Zum Inhalt springen
+  - Diese Seite wurde zuletzt am 16.
+  - Der Text ist unter der Lizenz „Creative-Commons Namensnennung – Weitergabe unter gleichen Bedingungen“
+    verfügbar; Informationen zu den Urhebern und zum Lizenzstatus eingebundener Mediendateien (etwa Bilder
+    oder Videos) können im Regelfall durch Anklicken dieser abgerufen werden.
+metadata:
+  title: Jupiter (Planet)
+  published: '2002-05-02'
+  modified: '2026-11-16'
+  authors: []
+  language: de
+  canonical_url: https://de.wikipedia.org/wiki/Jupiter_(Planet)
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

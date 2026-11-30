@@ -1,0 +1,34 @@
+case_id: news-npr-billionaire-medical-lab
+main_content:
+  must_include:
+  - California voters passed a ballot measure backed by a billionaire to fund $8.4 billion in immunology
+    research.
+  - 'DEMBOSKY: O''Malley worked for 30 years at the state Legislative Analyst''s Office in Sacramento.'
+  - 'DEMBOSKY: But other patients see merit in Prop 38.'
+  - 'DEMBOSKY: In 2018, she enrolled in a clinical trial for an immunotherapy called CAR-T.'
+  - 'DEMBOSKY: Adami had one CAR-T treatment and has been cancer-free ever since.'
+  - 'DEMBOSKY: The billionaire behind the measure, Gary Michelson, is not doing interviews.'
+  - For NPR News, I'm April Dembosky in San Francisco.
+  must_exclude:
+  - Skip to main content
+  - Culture Expand/collapse submenu for Culture
+  - Copyright © 2026 NPR.
+  - NPR does not offer or accept money for coverage or interviews.
+metadata:
+  title: California voters pass billionaire's measure to bankroll his own medical lab
+  published: '2026-11-27'
+  modified: '2026-11-27'
+  authors:
+  - April Dembosky
+  language: en
+  canonical_url: https://www.npr.org/2026/11/27/nx-s1-6052399/california-voters-pass-billionaires-measure-to-bankroll-his-own-medical-lab
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

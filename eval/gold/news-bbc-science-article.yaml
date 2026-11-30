@@ -1,0 +1,41 @@
+case_id: news-bbc-science-article
+main_content:
+  must_include:
+  - Heavy rain is causing travel disruption across Scotland with one rail line and a number of roads forced
+    to close due to flooding.
+  - The A83 at the Rest and Be Thankful has been shut due to landslides and police have urged drivers
+    to avoid the area.
+  - A Met Office yellow weather warning stretching from the southern coast to the Highlands came into
+    force from 03:00 and runs until 20:00 on Tuesday.
+  - Forecasters have said 1-2.3in (2.5-6cm) of rain is expected widely, while some of the wettest spots
+    in the Highlands and Dumfries and Galloway could see over 4in (10cm) over the two days.
+  - ScotRail said emergency speed restrictions would be in place from midday to 15:00 in areas where the
+    heaviest rainfall and strongest winds are expected.
+  - Highland Main Line (Pitlochry-Dalwhinnie)
+  - Avanti West Coast, Northern and TransPennine Express passengers have also been warned of disruption
+    to services.
+  - From 14:00 until the end of Monday, the majority of TransPennine Express services from Preston to
+    Glasgow or Edinburgh will be cancelled.
+  must_exclude:
+  - Skip to content
+  - Image gallerySkip image gallery
+  - Scotrail warns of delays on 8 lines as speed restrictions put in place - full list
+  - Information about BBC links to other news sites
+  - Copyright © 2026 BBC.
+metadata:
+  title: Rail line and roads closed by flooding as heavy rain sweeps in
+  published: '2026-11-29'
+  modified: '2026-11-30'
+  authors: []
+  language: en
+  canonical_url: https://www.bbc.co.uk/news/articles/cmgreqerdz75o
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: A Scotland weather story from the BBC science and environment feed; the byline names no person.

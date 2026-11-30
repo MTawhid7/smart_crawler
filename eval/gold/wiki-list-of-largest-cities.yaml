@@ -1,0 +1,37 @@
+case_id: wiki-list-of-largest-cities
+main_content:
+  must_include:
+  - The United Nations uses three definitions for what constitutes a city, as not all cities in all jurisdictions
+    are classified using the same criteria.
+  - A city can be defined by its administrative boundaries, otherwise known as city proper.
+  - A city can be defined by the inhabitants of its demographic population, as by metropolitan area, or
+    labour market area.
+  - A city can be defined as a conditionally contiguous urban area, with relatively less regard to territorial
+    or administrative boundaries.
+  - There are 85 cities in the world with a population exceeding 5 million people, according to 2025 estimates
+    by the United Nations.[12]
+  - 41,913,860
+  - 36,585,479
+  must_exclude:
+  - Jump to content
+  - '"Largest city in the world" redirects here.'
+  - This page was last edited on 30 November 2026, at 05:52 (UTC).
+  - Text is available under the Creative Commons Attribution-ShareAlike 4.0 License; additional terms
+    may apply.
+metadata:
+  title: List of largest cities
+  published: '2007-12-10'
+  modified: '2026-11-30'
+  authors: []
+  language: en
+  canonical_url: https://en.wikipedia.org/wiki/List_of_largest_cities
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: Two includes are table cells (UN 2025 populations of Jakarta and Dhaka).

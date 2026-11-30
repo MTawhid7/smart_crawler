@@ -1,0 +1,22 @@
+case_id: synthetic-paywall-withheld
+main_content:
+  must_include: []
+  must_exclude: []
+metadata:
+  title: River trade in the age of rail
+  published: '2026-09-21'
+  modified: null
+  authors: []
+  language: en
+  canonical_url: null
+expected:
+  outcome: document
+  access: paywall-withheld
+  deny_reason: null
+  forbidden:
+  - SYNTHETIC-PAYWALLED-TEXT
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

@@ -1,0 +1,30 @@
+case_id: listing-hacker-news-front
+main_content:
+  must_include:
+  - I built an LLM where Gemini 4 wrote the initial weights as code (97% of bytes) (weights-as-code.pages.dev)
+  - Roc version 0.1.0, eight years in the making (rtfeldman.com)
+  - 'Show HN: gh-stats – one self-hostable SVG card for a GitHub profile README (gh-stats.com)'
+  - If you want failover to work well, use it often (bencane.com)
+  - So, how fast is numerical computation in Lean? (robertboy18.github.io)
+  - '"This message has been on the screen for almost two hours now." (aresluna.org)'
+  must_exclude:
+  - Hacker Newsnew | past | comments | ask | show | jobs | submit
+  - login
+  - Guidelines | FAQ | Lists | API | Security | Legal | Apply to YC | Contact
+metadata:
+  title: Hacker News
+  published: null
+  modified: null
+  authors: []
+  language: en
+  canonical_url: null
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: The front page changes by the minute; the fixture freezes the 2026-11-30 list.

@@ -1,0 +1,36 @@
+case_id: news-conversation-animal-language
+main_content:
+  must_include:
+  - Can animal species evolve the ability to understand human language?
+  - Alex was an African gray parrot who not only talked but knew what he was saying.
+  - Research also shows a surprising level of language understanding in a species many people have in
+    our homes – dogs.
+  - This ability to understand a new word with only a little exposure to it is called fast mapping.
+  - Recently, scientists discovered that cats can also learn words very rapidly – in this case, Japanese
+    words.
+  - Elephants are highly social animals, which might give them a leg up on understanding language – if
+    they ever got to spend a lot of time around humans.
+  - All these species are also highly social.
+  must_exclude:
+  - Search analysis, research, academics…
+  - Bluesky Facebook WhatsApp Messenger LinkedIn X (Twitter)
+  - University of Tennessee provides funding as a member of The Conversation US.
+  - Privacy policy Consent preferences Terms and conditions Corrections
+metadata:
+  title: Can animals really understand language?
+  published: '2026-11-30'
+  modified: null
+  authors:
+  - Todd M. Freeberg
+  language: en
+  canonical_url: https://theconversation.com/can-animals-really-understand-language-294631
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

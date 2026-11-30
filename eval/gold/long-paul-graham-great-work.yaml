@@ -1,0 +1,32 @@
+case_id: long-paul-graham-great-work
+main_content:
+  must_include:
+  - If you collected lists of techniques for doing great work in a lot of different fields, what would
+    the intersection look like?
+  - The following recipe assumes you're very ambitious.
+  - The first step is to decide what to work on.
+  - In practice you don't have to worry much about the third criterion.
+  - One of the most interesting kinds of unfashionable problem is the problem that people think has been
+    fully explored, but hasn't.
+  - You do need to work on important problems, but almost everyone is too conservative about what counts
+    as one.
+  - Originality in choosing problems seems to matter even more than originality in solving them.
+  must_exclude: []
+metadata:
+  title: How to Do Great Work
+  published: 2023-07
+  modified: null
+  authors:
+  - Paul Graham
+  language: en
+  canonical_url: null
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: 'A bare essay page: it has no boilerplate to exclude.'

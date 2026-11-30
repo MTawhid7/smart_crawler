@@ -1,0 +1,34 @@
+case_id: product-openlibrary-work
+main_content:
+  must_include:
+  - Three farmers, each one meaner than the other, try all-out warfare to get rid of the fox and his family.
+  - 'Previews available in: Spanish Welsh Polish English Scots Japanese Chinese French'
+  - Showing 10 featured editions.
+  - The main character of Fantastic Mr.
+  - Finally tired of being constantly outwitted by Mr.
+  - Aided by a friendly Badger, the animals bring the stolen food back and Mrs.
+  must_exclude:
+  - It looks like you're offline.
+  - Subjects Browse books by topic Trending Most popular right now Library Explorer Browse the virtual
+    shelves Lists Reader-curated collections
+  - When you buy books using these links the Internet Archive may earn a small commission.
+  - Open Library is an initiative of the Internet Archive, a 501(c)(3) non-profit, building a digital
+    library of Internet sites and other cultural artifacts in digital form.
+metadata:
+  title: El Superzorro (1970) by Roald Dahl
+  published: null
+  modified: null
+  authors:
+  - Roald Dahl
+  language: en
+  canonical_url: https://openlibrary.org/works/OL45804W/Fantastic_Mr_Fox
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: Open Library showed its Spanish edition as the work's display title when recorded.

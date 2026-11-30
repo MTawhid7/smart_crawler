@@ -262,6 +262,8 @@ def review_sheet(cases: list[Case], golds: dict[str, Gold]) -> str:
             f"## {number}. `{case.id}` ({case.page_type})",
             "",
             f"- URL: {case.url}",
+            f"- Recorded copy: `{case.fixture}` (what the gold was drafted from; "
+            "`scripts/gold.py show " + case.id + "` prints it)",
             f"- Expected outcome: {expected.outcome}"
             + (f", access `{expected.access.value}`" if expected.access else "")
             + (f", denied for `{expected.deny_reason.value}`" if expected.deny_reason else ""),

@@ -1,0 +1,21 @@
+case_id: synthetic-challenge
+main_content:
+  must_include: []
+  must_exclude: []
+metadata:
+  title: null
+  published: null
+  modified: null
+  authors: []
+  language: null
+  canonical_url: null
+expected:
+  outcome: document
+  access: blocked
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: A challenge page is recorded as blocked, never solved.

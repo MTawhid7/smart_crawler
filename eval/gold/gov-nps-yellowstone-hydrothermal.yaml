@@ -1,0 +1,37 @@
+case_id: gov-nps-yellowstone-hydrothermal
+main_content:
+  must_include:
+  - Yellowstone National Park preserves the most extraordinary collection of hot springs, geysers, mudpots,
+    and fumaroles on Earth.
+  - Microorganisms called thermophiles, or heat lovers, make their homes in the hydrothermal features
+    of Yellowstone.
+  - As one early visitor described the Mammoth Hot Springs, "No human architect ever designed such intricate
+    fountains as these.
+  - Mammoth Hot Springs are a surface expression of the deep magmatic forces at work in Yellowstone.
+  - Hydrothermal activity in Yellowstone is extensive and has been present for several thousand years.
+  - Sprinkled amid the hot springs are the rarest fountains of all, the geysers.
+  - Geysers are hot springs with constrictions in their plumbing, usually near the surface, that prevent
+    water from circulating freely to the surface where heat would escape.
+  must_exclude:
+  - An official website of the United States government
+  - A .gov website belongs to an official government organization in the United States.
+  - Grab a front row seat for the next eruption of Old Faithful.
+  - Yellowstone National Park, WY 82190-0168
+  - Download the NPS app to navigate the parks on the go.
+metadata:
+  title: Hydrothermal Features
+  published: null
+  modified: null
+  authors: []
+  language: en
+  canonical_url: null
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

@@ -1,0 +1,33 @@
+case_id: forum-hacker-news-thread
+main_content:
+  must_include:
+  - 'I have a few qualms with this app:'
+  - '1.'
+  - '2.'
+  - So, that means Dropbox is going to have to resell S3 at a premium for the added value of these nice
+    Coda-like features.
+  - Also, what's the typical use case?
+  - I think the larger issue is about getting user adoption.
+  - How are conflicts handled?
+  - The Coda guys asked this question nearly 20 years ago.
+  must_exclude:
+  - Hacker Newsnew | past | comments | ask | show | jobs | submit
+  - login
+  - Guidelines | FAQ | Lists | API | Security | Legal | Apply to YC | Contact
+metadata:
+  title: 'My YC app: Dropbox - Throw away your USB drive'
+  published: '2007-04-04'
+  modified: null
+  authors: []
+  language: en
+  canonical_url: https://news.ycombinator.com/item?id=8863
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

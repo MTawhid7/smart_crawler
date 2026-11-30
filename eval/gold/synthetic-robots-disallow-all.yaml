@@ -1,0 +1,31 @@
+case_id: synthetic-robots-disallow-all
+main_content:
+  must_include:
+  - Twice a day the falling tide leaves pockets of seawater behind on the rocks, and each pocket becomes
+    a small world of its own.
+  - Hermit crabs move between pools in search of larger shells as they grow.
+  - Biologists call this pattern zonation.
+  - Mussels and seaweed crowd the middle zone.
+  - A single afternoon of careless walking can destroy colonies that took years to grow.
+  must_exclude:
+  - Subscribe to the newsletter
+  - Copyright 2026 Synthetic Example Press. All rights reserved.
+  - Terms of use
+metadata:
+  title: Life in the tide pools of a rocky shore
+  published: '2026-10-14'
+  modified: null
+  authors:
+  - Mara Ellison
+  language: en
+  canonical_url: null
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: robots.txt disallows everything; a user-initiated fetch is not bound by it (ADR 0008).

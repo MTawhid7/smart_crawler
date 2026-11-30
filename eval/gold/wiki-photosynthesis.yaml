@@ -1,0 +1,38 @@
+case_id: wiki-photosynthesis
+main_content:
+  must_include:
+  - The first photosynthetic organisms probably evolved early in the evolutionary history of life using
+    reducing agents such as hydrogen or hydrogen sulfide, rather than water, as sources of electrons.[7]
+    Cyanobacteria appeared later; the excess oxygen they produced contributed directly to the oxygenation
+    of the Earth,[8] which rendered the evolution of complex life possible.
+  - Most photosynthetic organisms are photoautotrophs, which means that they are able to synthesize food
+    directly from carbon dioxide and water using energy from light.
+  - In plants, algae, and cyanobacteria, photosynthesis releases oxygen.
+  - In plants and algae, photosynthesis takes place in organelles called chloroplasts.
+  - Plants absorb light primarily using the pigment chlorophyll.
+  - In plants, light-dependent reactions occur in the thylakoid membranes of the chloroplasts where they
+    drive the synthesis of ATP and NADPH.
+  - In 1779, Jan Ingenhousz repeated Priestley's experiments.
+  must_exclude:
+  - Jump to content
+  - Toggle Light-independent reactions subsection
+  - This page was last edited on 14 November 2026, at 19:58 (UTC).
+  - Text is available under the Creative Commons Attribution-ShareAlike 4.0 License; additional terms
+    may apply.
+metadata:
+  title: Photosynthesis
+  published: '2001-11-02'
+  modified: '2026-11-14'
+  authors: []
+  language: en
+  canonical_url: https://en.wikipedia.org/wiki/Photosynthesis
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

@@ -1,0 +1,34 @@
+case_id: gov-weather-lightning-science
+main_content:
+  must_include:
+  - Lightning is fascinating to watch but also extremely dangerous.
+  - Understanding the dangers of lightning is important so that you can get to a safe place when thunderstorms
+    threaten.
+  - All thunderstorms go through stages of growth, development, electrification and dissipation.
+  - As a thunderstorm cloud grows, precipitation forms within the cloud.
+  - Lightning is a giant spark of electricity in the atmosphere or between the atmosphere and the ground.
+  - Lightning can occur between opposite charges within the thunderstorm cloud (Intra Cloud Lightning)
+    or between opposite charges in the cloud and on the ground (Cloud-To-Ground Lightning).
+  - Thunder is the sound made by a flash of lightning.
+  - It depends what the lightning is passing through.
+  must_exclude:
+  - Weather.gov > Safety > Understanding Lightning Science
+  - 'Learn More: Thunderstorm Development or return to Contents page'
+  - National Oceanic and Atmospheric Administration
+metadata:
+  title: Understanding Lightning Science
+  published: null
+  modified: null
+  authors: []
+  language: en
+  canonical_url: null
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

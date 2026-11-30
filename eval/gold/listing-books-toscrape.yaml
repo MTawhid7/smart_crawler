@@ -1,0 +1,31 @@
+case_id: listing-books-toscrape
+main_content:
+  must_include:
+  - 1000 results - showing 1 to 20.
+  - Tipping the Velvet
+  - £53.74
+  - Sharp Objects
+  - The Requiem Red
+  - Shakespeare's Sonnets
+  must_exclude:
+  - Books to Scrape We love being scraped!
+  - Warning! This is a demo website for web scraping purposes. Prices and ratings here were randomly assigned
+    and have no real meaning.
+  - Add to basket
+metadata:
+  title: All products
+  published: null
+  modified: null
+  authors: []
+  language: en
+  canonical_url: null
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: 'A listing: includes are the result count and item titles and a price.'

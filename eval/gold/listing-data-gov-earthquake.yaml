@@ -1,0 +1,31 @@
+case_id: listing-data-gov-earthquake
+main_content:
+  must_include:
+  - 533,978 datasets available on Data.gov.
+  - Electric Vehicle Population Data Trending
+  - The JPL Small-Body Database Browser provides data for all known asteroids and many comets.
+  - NPS Visitor Use Statistics Data Package, 2024 Trending
+  - The NPS Social Science Program is responsible for coordinating visitor use statistics reporting for
+    units administered by the NPS.
+  must_exclude:
+  - An official website of the United States government
+  - A .gov website belongs to an official government organization in the United States.
+  - Please enter the details of your request.
+metadata:
+  title: null
+  published: null
+  modified: null
+  authors: []
+  language: en
+  canonical_url: null
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: The search URL redirected to the catalog front page (popular datasets) when recorded; the title
+    is left empty because the page's headline and title disagree (Search datasets / Catalog).

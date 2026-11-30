@@ -1,0 +1,36 @@
+case_id: gov-nasa-jupiter-facts
+main_content:
+  must_include:
+  - Jupiter's signature stripes and swirls are actually cold, windy clouds of ammonia and water, floating
+    in an atmosphere of hydrogen and helium.
+  - The king of planets was named for Jupiter, king of the gods in Roman mythology.
+  - Jupiter’s environment is probably not conducive to life as we know it.
+  - While planet Jupiter is an unlikely place for living things to take hold, the same is not true of
+    some of its many moons.
+  - With a radius of 43,440.7 miles (69,911 kilometers), Jupiter is 11 times wider than Earth.
+  - The Jovian magnetosphere is the region of space influenced by Jupiter's powerful magnetic field.
+  - Jupiter's magnetic field also causes some of the solar system's most spectacular aurorae at the planet's
+    poles.
+  must_exclude:
+  - NASA’s Titan-Bound Dragonfly Rotorcraft Gets Its Eyes
+  - NASA explores the unknown in air and space, innovates for the benefit of humanity, and inspires the
+    world through discovery.
+  - Did you find what you were looking for?(Required)
+metadata:
+  title: Jupiter Facts
+  published: '2017-10-05'
+  modified: '2026-10-15'
+  authors:
+  - Alicia Cermak
+  language: en
+  canonical_url: https://science.nasa.gov/jupiter/jupiter-facts/
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

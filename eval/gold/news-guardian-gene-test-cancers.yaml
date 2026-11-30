@@ -1,0 +1,43 @@
+case_id: news-guardian-gene-test-cancers
+main_content:
+  must_include:
+  - Thousands of patients in England with “mystery” cancers could be offered a genetic blood test that
+    identifies which primary cancer they have, under what health bosses said was the world’s first national
+    programme.
+  - A rare form of cancer, CUP is thought to account for about 2-5% of cancers globally and is the fourth
+    leading cause of cancer-related death.
+  - Now these patients can get a blood test that analyses tiny fragments of circulating tumour DNA (ctDNA)
+    shed by cancer cells into the bloodstream.
+  - Prof Peter Johnson, NHS national clinical director for cancer, said it was “fantastic news that clinicians
+    will be able to solve a crucial part of the puzzle for some cancers where, until now, it is has been
+    impossible to pinpoint exactly where the disease started.
+  - UK research among CUP patients found blood testing could successfully identify the cancers of more
+    participants than tissue testing.
+  - Andrew Beggs, professor of cancer genetics and surgery at the University of Birmingham, said the rollout
+    was important.
+  - Cancer Research UK’s director of research and partnerships, Dr Catherine Elliott, said the blood test
+    could help CUP patients live longer without their cancer progressing.
+  must_exclude:
+  - Print subscriptions
+  - Our morning email breaks down the key stories of the day, telling you what’s happening and why it
+    matters
+  - Original reporting and incisive analysis, direct from the Guardian every morning
+  - © 2026 Guardian News & Media Limited or its affiliated companies.
+metadata:
+  title: Patients in England could get blood test to identify their ‘mystery’ cancers
+  published: '2026-11-30'
+  modified: '2026-11-30'
+  authors:
+  - Anna Bawden
+  language: en
+  canonical_url: https://www.theguardian.com/society/2026/nov/30/gene-test-mystery-cancers
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

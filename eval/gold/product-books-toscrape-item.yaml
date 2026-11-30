@@ -1,0 +1,31 @@
+case_id: product-books-toscrape-item
+main_content:
+  must_include:
+  - It's hard to imagine a world without A Light in the Attic.
+  - This now-classic collection of poetry and drawings from Shel Silverstein celebrates its 20th anniversary
+    with this special edition.
+  - Silverstein's humorous and creative verse can amuse the dowdiest of readers.
+  - £51.77
+  - In stock (22 available)
+  - a897fe39b1053632
+  must_exclude:
+  - Books to Scrape We love being scraped!
+  - Warning! This is a demo website for web scraping purposes. Prices and ratings here were randomly assigned
+    and have no real meaning.
+metadata:
+  title: A Light in the Attic
+  published: null
+  modified: null
+  authors: []
+  language: en
+  canonical_url: null
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

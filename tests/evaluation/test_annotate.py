@@ -225,6 +225,9 @@ def test_review_sheet_lists_every_sampled_case(tmp_path: Path) -> None:
     assert case.url in sheet
     assert "The council will vote" in sheet
     assert "Harbor lights" in sheet
+    assert (
+        f"`{case.fixture}`" in sheet
+    )  # the recorded copy, for pages that changed or are synthetic
     assert main(["sheet", "--out", str(tmp_path / "sheet.md")], root=tmp_path) == 0
     assert "news-harbor" in (tmp_path / "sheet.md").read_text()
 

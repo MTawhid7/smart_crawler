@@ -1,0 +1,36 @@
+case_id: long-wikisource-time-machine
+main_content:
+  must_include:
+  - I think that at that time none of us quite believed in the Time Machine.
+  - The next Thursday I went again to Richmond—I suppose I was one of the Time Traveller's most constant
+    guests—and, arriving late, found four or five men already assembled in his drawing-room.
+  - '"What''s the game?" said the Journalist.'
+  - The first to recover completely from this surprise was the Medical Man, who rang the bell—the Time
+    Traveller hated to have servants waiting at dinner—for a hot plate.
+  - The Time Traveller came to the place reserved for him without a word.
+  - '"Story be damned!" said the Time Traveller.'
+  - '"Agreed," said the Editor, and the rest of us echoed "Agreed." And with that the Time Traveller began
+    his story as I have set it forth.'
+  must_exclude:
+  - Jump to content
+  - This page was last edited on 6 May 2023, at 20:25.
+  - Text is available under the Creative Commons Attribution-ShareAlike License; additional terms may
+    apply.
+metadata:
+  title: The Time Machine (Heinemann text)/Chapter 3
+  published: null
+  modified: '2023-05-06'
+  authors:
+  - Herbert George Wells
+  language: en
+  canonical_url: https://en.wikisource.org/wiki/The_Time_Machine_(Heinemann_text)/Chapter_3
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

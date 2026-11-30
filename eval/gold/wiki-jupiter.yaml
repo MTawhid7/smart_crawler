@@ -1,0 +1,39 @@
+case_id: wiki-jupiter
+main_content:
+  must_include:
+  - Jupiter is the fifth planet from the Sun, and the largest in the Solar System.
+  - It is a gas giant with a mass nearly 2.5 times that of all the other planets in the Solar System combined
+    and slightly less than one-thousandth the mass of the Sun.
+  - The Great Red Spot is larger than the Earth.[120] Mathematical models suggest that the storm is stable
+    and will be a permanent feature of the planet.[121] However, it has significantly decreased in size
+    since its discovery.
+  - Juno missions found several cyclone groups at Jupiter's poles.
+  - Jupiter's magnetic field is the strongest of any planet in the Solar System,[109] with a dipole moment
+    of 4.170 gauss (0.4170 mT) that is tilted at an angle of 10.31° to the pole of rotation.
+  - Jupiter is usually the fourth-brightest object in the sky (after the Sun, the Moon, and Venus),[109]
+    although at opposition Mars can appear brighter than Jupiter.
+  - In 1610, Italian polymath Galileo Galilei discovered the four largest moons of Jupiter (now known
+    as the Galilean moons) using a telescope.
+  must_exclude:
+  - Jump to content
+  - Toggle Physical characteristics subsection
+  - This page was last edited on 29 November 2026, at 13:59 (UTC).
+  - Text is available under the Creative Commons Attribution-ShareAlike 4.0 License; additional terms
+    may apply.
+metadata:
+  title: Jupiter
+  published: '2001-11-05'
+  modified: '2026-11-29'
+  authors: []
+  language: en
+  canonical_url: https://en.wikipedia.org/wiki/Jupiter
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: The page's lead paragraph comes after its infobox in the HTML.

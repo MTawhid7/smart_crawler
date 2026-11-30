@@ -1,0 +1,35 @@
+case_id: listing-nasa-planets
+main_content:
+  must_include:
+  - 'Our solar system has eight planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.'
+  - Mercury is the planet nearest to the Sun, and the smallest planet in our solar system.
+  - Earth – our home planet – is the third planet from the Sun, and the fifth largest planet.
+  - Jupiter is the fifth planet from the Sun, and the largest planet in our solar system.
+  - Neptune is the eighth and most distant planet in our solar system.
+  - Dwarf planet Ceres is the largest object in the asteroid belt between Mars and Jupiter, and it's the
+    only dwarf planet in the inner solar system.
+  - Pluto was long considered our solar system's ninth planet.
+  - Scientists have found thousands of exoplanets throughout the galaxy.
+  must_exclude:
+  - NASA’s Titan-Bound Dragonfly Rotorcraft Gets Its Eyes
+  - NASA explores the unknown in air and space, innovates for the benefit of humanity, and inspires the
+    world through discovery.
+  - Did you find what you were looking for?(Required)
+metadata:
+  title: About the Planets
+  published: '2023-07-10'
+  modified: '2026-10-28'
+  authors:
+  - Lindsey Tran
+  language: en
+  canonical_url: https://science.nasa.gov/solar-system/planets/
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

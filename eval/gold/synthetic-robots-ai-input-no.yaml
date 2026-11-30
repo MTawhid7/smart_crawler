@@ -1,0 +1,21 @@
+case_id: synthetic-robots-ai-input-no
+main_content:
+  must_include: []
+  must_exclude: []
+metadata:
+  title: null
+  published: null
+  modified: null
+  authors: []
+  language: null
+  canonical_url: null
+expected:
+  outcome: denied
+  access: null
+  deny_reason: ai-signal
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: Content-Signal ai-input=no denies every request.

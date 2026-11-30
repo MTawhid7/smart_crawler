@@ -1,0 +1,36 @@
+case_id: gov-usgs-earthquake-magnitude
+main_content:
+  must_include:
+  - Earthquake magnitude, energy release, and shaking intensity are all related measurements of an earthquake
+    that are often confused with one another.
+  - The energy can be converted into yet another magnitude type called the Energy Magnitude (Me).
+  - The energy release can also be roughly estimated by converting the moment magnitude, Mw, to energy
+    using the equation log E = 5.24 + 1.44Mw, where Mw is the moment magnitude.
+  - Whereas the magnitude of an earthquake is one value that describes the size, there are many intensity
+    values for each earthquake that are distributed across the geographic area around the earthquake epicenter.
+  - Traditionally the intensity is a subjective measure derived from human observations and reports of
+    felt shaking and damage.
+  - You would need ~80,000km of fault length with an average seismogenic width of 100km to produce an
+    Mw10.5.
+  must_exclude:
+  - An official website of the United States government
+  - A .gov website belongs to an official government organization in the United States.
+  - 12201 Sunrise Valley Drive Reston, VA 20192
+  - 'Sources/Usage: Public Domain. View Media Details'
+metadata:
+  title: Earthquake Magnitude, Energy Release, and Shaking Intensity
+  published: null
+  modified: null
+  authors: []
+  language: en
+  canonical_url: https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

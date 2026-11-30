@@ -1,0 +1,34 @@
+case_id: docs-python-asyncio-task
+main_content:
+  must_include:
+  - This section outlines high-level asyncio APIs to work with coroutines and Tasks.
+  - Coroutines declared with the async/await syntax is the preferred way of writing asyncio applications.
+  - 'Note that simply calling a coroutine will not schedule it to be executed:'
+  - Timeout context managers can be safely nested.
+  - Wait for the aw awaitable to complete with a timeout.
+  - If a timeout occurs, it cancels aw and raises TimeoutError.
+  - Return the contextvars.Context object associated with the task.
+  - Return the number of pending cancellation requests to this Task, i.e., the number of calls to cancel()
+    less the number of uncancel() calls.
+  must_exclude:
+  - © Copyright 2001 Python Software Foundation.
+  - The Python Software Foundation is a non-profit corporation.
+  - Last updated on Nov 30, 2026 (13:02 UTC).
+  - Networking and Interprocess Communication »
+metadata:
+  title: Coroutines and tasks
+  published: null
+  modified: '2026-11-30'
+  authors: []
+  language: en
+  canonical_url: https://docs.python.org/3/library/asyncio-task.html
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

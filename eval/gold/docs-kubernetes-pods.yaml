@@ -1,0 +1,36 @@
+case_id: docs-kubernetes-pods
+main_content:
+  must_include:
+  - Pods are the smallest deployable units of computing that you can create and manage in Kubernetes.
+  - A Pod (as in a pod of whales or pea pod) is a group of one or more containers, with shared storage
+    and network resources, and a specification for how to run the containers.
+  - A Pod is similar to a set of containers with shared namespaces and shared filesystem volumes.
+  - Usually you don't need to create Pods directly, even singleton Pods.
+  - 'Pods natively provide two kinds of shared resources for their constituent containers: networking
+    and storage.'
+  - A Pod can specify a set of shared storage volumes.
+  - Each Pod is assigned a unique IP address for each address family.
+  - 'To understand the context for why Kubernetes wraps a common Pod API in other resources (such as StatefulSets
+    or Deployments), you can read about the prior art, including:'
+  must_exclude:
+  - © 2026 The Kubernetes Authors | Documentation Distributed under CC BY 4.0
+  - Thanks for the feedback.
+  - Installing Kubernetes with deployment tools
+  - Training
+metadata:
+  title: Pods
+  published: null
+  modified: '2026-10-11'
+  authors: []
+  language: en
+  canonical_url: null
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''

@@ -1,0 +1,31 @@
+case_id: forum-lobsters-roc-release
+main_content:
+  must_include:
+  - that's an attractive set of features! i'll have to sit down and learn roc some time soon
+  - Perfect timing for AoC.
+  - haha I was hoping to get it out the door last week, but ended up needing the Thanksgiving weekend
+    to finish the announcement post!
+  - Congratulations for the effort and perseverance!
+  - Could I interest you in some interactive syntax highlighting for the code examples on your website?
+  - Ah, I should have been more clear.
+  - What I'm offering is sort of like being able to embed ASTExplorer into code examples.
+  must_exclude:
+  - Active
+  - Login
+metadata:
+  title: Roc version 0.1.0, eight years in the making
+  published: '2026-11-30'
+  modified: null
+  authors: []
+  language: en
+  canonical_url: null
+expected:
+  outcome: document
+  access: open
+  deny_reason: null
+  forbidden: []
+review:
+  status: draft
+  reviewer: null
+  reviewed_at: null
+  note: ''
