@@ -84,3 +84,19 @@ def test_main_ok(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     _write(tmp_path, "a.md", "# A\n[self](#a)\n")
     assert main([str(tmp_path)]) == 0
     assert "docs links OK" in capsys.readouterr().out
+
+
+def test_link_case_must_match_the_file_on_disk(tmp_path: Path) -> None:
+    _write(tmp_path, "roadmap.md", "# R\n")
+    a = _write(tmp_path, "a.md", "[r](ROADMAP.md)\n[ok](roadmap.md)\n")
+    assert find_broken_links([a]) == [BrokenLink(a, 1, "ROADMAP.md", "missing file")]
+
+
+def test_windows_drive_path_is_an_absolute_path(tmp_path: Path) -> None:
+    a = _write(tmp_path, "a.md", "[w](C:/docs/guide.md)\n")
+    assert find_broken_links([a]) == [BrokenLink(a, 1, "C:/docs/guide.md", "absolute path")]
+
+
+def test_fence_line_with_info_string_does_not_close_an_open_fence() -> None:
+    md = "```\n```python\n[x](inside.md)\n```\n[y](after.md)\n"
+    assert list(iter_links(md)) == [(5, "after.md")]

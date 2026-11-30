@@ -79,24 +79,53 @@ def is_binary(data: bytes) -> bool:
     return False
 
 
-def tracked_files(repo: Path) -> list[str]:
-    """Return the repository-relative paths in the git index, in git's order."""
-    result = subprocess.run(["git", "ls-files", "-z"], cwd=repo, capture_output=True, check=True)
-    return [path for path in result.stdout.decode("utf-8").split("\0") if path]
+_GITLINK_MODE = "160000"  # a submodule: no blob to scan
+
+
+def index_blobs(repo: Path) -> list[tuple[str, bytes | None]]:
+    """Return (path, content) for every git index entry, in git's order.
+
+    Content is read from the index, not the working tree, because the index is
+    what the next commit publishes: a file cleaned on disk but not re-staged,
+    or deleted on disk but still staged, is published as staged. Submodules
+    have no content (None).
+    """
+    listing = subprocess.run(
+        ["git", "ls-files", "-s", "-z"], cwd=repo, capture_output=True, check=True
+    ).stdout.decode("utf-8")
+    entries: list[tuple[str, str, str]] = []
+    for record in filter(None, listing.split("\0")):
+        meta, path = record.split("\t", 1)
+        mode, sha, _stage = meta.split(" ")
+        entries.append((mode, sha, path))
+
+    wanted = [sha for mode, sha, _ in entries if mode != _GITLINK_MODE]
+    batch = subprocess.run(
+        ["git", "cat-file", "--batch"],
+        cwd=repo,
+        input="".join(f"{sha}\n" for sha in wanted).encode("ascii"),
+        capture_output=True,
+        check=True,
+    ).stdout
+    contents: dict[str, bytes] = {}
+    offset = 0
+    for sha in wanted:
+        header_end = batch.index(b"\n", offset)
+        size = int(batch[offset:header_end].split(b" ")[2])
+        start = header_end + 1
+        contents[sha] = batch[start : start + size]
+        offset = start + size + 1  # skip the newline after each object
+    return [(path, contents.get(sha)) for mode, sha, path in entries]
 
 
 def check_repo(repo: Path) -> list[Finding]:
-    """Return every publication problem in the repository's tracked files."""
+    """Return every publication problem in the repository's git index."""
     findings: list[Finding] = []
-    for path in tracked_files(repo):
+    for path, data in index_blobs(repo):
         reason = forbidden_path_reason(path)
         if reason is not None:
             findings.append(Finding(path, None, reason))
-        file = repo / path
-        if not file.is_file():
-            continue  # staged deletion or submodule
-        data = file.read_bytes()
-        if is_binary(data):
+        if data is None or is_binary(data):
             continue
         for line, content_reason in scan_text(data.decode("utf-8")):
             findings.append(Finding(path, line, content_reason))

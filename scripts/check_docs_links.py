@@ -11,6 +11,7 @@ who is not on the author's machine.
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 from collections.abc import Iterable, Iterator
@@ -19,6 +20,8 @@ from pathlib import Path
 from urllib.parse import unquote
 
 _FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+# A closing fence carries no info string (CommonMark): "```python" never closes.
+_FENCE_CLOSE = re.compile(r"^\s{0,3}(`{3,}|~{3,})\s*$")
 _HEADING = re.compile(r"^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$")
 _HTML_ANCHOR = re.compile(r"""<a\s+(?:[^>]*?\s)?(?:id|name)=["']([^"']+)["']""", re.IGNORECASE)
 # One level of nested brackets in link text, e.g. [`code` [x]](target).
@@ -30,6 +33,7 @@ _REFERENCE_DEF = re.compile(r"^\s{0,3}\[(?!\^)[^\]]+\]:\s*(<[^>]*>|\S+)")
 # A code span opens and closes with backtick runs of equal length.
 _CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)")
 _URI_SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+_WINDOWS_DRIVE = re.compile(r"^[A-Za-z]:[\\/]")
 
 
 @dataclass(frozen=True)
@@ -58,8 +62,10 @@ def _content_lines(markdown: str) -> Iterator[tuple[int, str]]:
                 fence = match.group(1)
                 continue
             yield number, line
-        elif match and match.group(1)[0] == fence[0] and len(match.group(1)) >= len(fence):
-            fence = None
+        else:
+            closer = _FENCE_CLOSE.match(line)
+            if closer and closer.group(1)[0] == fence[0] and len(closer.group(1)) >= len(fence):
+                fence = None
 
 
 def heading_anchors(markdown: str) -> set[str]:
@@ -92,14 +98,37 @@ def iter_links(markdown: str) -> Iterator[tuple[int, str]]:
             yield number, reference.group(1).strip("<>")
 
 
+def _exists_with_exact_case(base: Path, relative: str) -> bool:
+    """True if `relative` exists under `base` with exactly this spelling.
+
+    Path.exists() is case-insensitive on macOS and Windows, but GitHub is not:
+    a link to ROADMAP.md must not pass because roadmap.md exists.
+    """
+    current = base
+    for part in Path(relative).parts:
+        if part == ".":
+            continue
+        if part == "..":
+            current = current.parent
+            continue
+        try:
+            names = os.listdir(current)
+        except (FileNotFoundError, NotADirectoryError):
+            return False
+        if part not in names:
+            return False
+        current = current / part
+    return True
+
+
 def _problem(source: Path, target: str, anchor_cache: dict[Path, set[str]]) -> str | None:
-    if target.lower().startswith("file:") or target.startswith("/"):
+    if target.lower().startswith("file:") or target.startswith("/") or _WINDOWS_DRIVE.match(target):
         return "absolute path"
     if _URI_SCHEME.match(target):
         return None  # external: http, https, mailto, …
     path_part, _, anchor = target.partition("#")
     destination = source if not path_part else source.parent / unquote(path_part)
-    if not destination.exists():
+    if path_part and not _exists_with_exact_case(source.parent, unquote(path_part)):
         return "missing file"
     if anchor and destination.is_file() and destination.suffix.lower() == ".md":
         key = destination.resolve()

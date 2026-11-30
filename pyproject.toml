@@ -42,9 +42,30 @@ asyncio_default_fixture_loop_scope = "function"
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-# v0 prototype modules and tests are legacy: unchanged until replaced (Phase 1+).
+# The frozen v0 prototype files, listed one by one: a glob such as
+# "src/smart_crawler/*.py" would also match every v1 subpackage (ruff's "*"
+# crosses "/"). Remove each entry when its module is replaced (ADR 0002).
 # Markdown code blocks are illustrative prose, not formatted source.
-extend-exclude = ["src/smart_crawler/*.py", "tests/test_*.py", "*.md"]
+extend-exclude = [
+    "src/smart_crawler/__init__.py",
+    "src/smart_crawler/agent.py",
+    "src/smart_crawler/browser.py",
+    "src/smart_crawler/config.py",
+    "src/smart_crawler/crawler.py",
+    "src/smart_crawler/discovery.py",
+    "src/smart_crawler/documents.py",
+    "src/smart_crawler/extractor.py",
+    "src/smart_crawler/frontier.py",
+    "src/smart_crawler/main.py",
+    "src/smart_crawler/retry.py",
+    "tests/test_documents.py",
+    "tests/test_extractor.py",
+    "tests/test_frontier.py",
+    "tests/test_parallel_and_exports.py",
+    "tests/test_retry_and_discovery.py",
+    "tests/test_smart_crawler.py",
+    "*.md",
+]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]

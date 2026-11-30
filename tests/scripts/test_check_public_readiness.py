@@ -90,3 +90,21 @@ def test_main_ok(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     _git(tmp_path, "add", "README.md")
     assert main([str(tmp_path)]) == 0
     assert "public-readiness OK" in capsys.readouterr().out
+
+
+def test_scans_staged_content_not_the_working_tree(tmp_path: Path) -> None:
+    _git(tmp_path, "init", "-q")
+    config = tmp_path / "config.py"
+    config.write_text("KEY = '" + "AIza" + "A" * 35 + "'\n")
+    _git(tmp_path, "add", "config.py")
+    config.write_text("KEY = 'redacted'\n")  # cleaned on disk, but the key is still staged
+    assert check_repo(tmp_path) == [Finding("config.py", 1, "Google API key")]
+
+
+def test_scans_files_deleted_from_disk_but_still_staged(tmp_path: Path) -> None:
+    _git(tmp_path, "init", "-q")
+    notes = tmp_path / "notes.md"
+    notes.write_text("path " + HOME + "\n")
+    _git(tmp_path, "add", "notes.md")
+    notes.unlink()
+    assert check_repo(tmp_path) == [Finding("notes.md", 1, "absolute home path")]
