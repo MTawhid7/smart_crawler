@@ -7,6 +7,8 @@ name = "smart-crawler"
 version = "0.1.0"
 description = "A generic, browser-driven, Gemini-guided web crawler using Chrome Canary and Playwright."
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
     "google-genai>=1.0.0",
