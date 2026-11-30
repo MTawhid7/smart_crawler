@@ -21,6 +21,14 @@ REQUIRED_DOCS: list[str] = [
     "journal/README.md",
     "plans/README.md",
     "assessment/2026-11-30-v0-prototype-assessment.md",
+    "research/README.md",
+    "research/crawler-architecture.md",
+    "research/fetching-and-rendering.md",
+    "research/content-extraction.md",
+    "research/classic-web-information-extraction.md",
+    "research/deterministic-qa-and-weak-supervision.md",
+    "research/llm-extraction-economics.md",
+    "research/focused-and-llm-guided-crawling.md",
 ]
 
 _EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
