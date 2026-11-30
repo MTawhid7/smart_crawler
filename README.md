@@ -29,9 +29,22 @@ Start at the [documentation index](docs/index.md). Highlights:
 - [Research notes](docs/research/README.md)
 - [Evaluation methodology](docs/evaluation/methodology.md)
 
+## Using v1 (in development)
+
+Milestone 1A provides `fetch`: one URL in, one clean Markdown document out, with its provenance stored. No LLM or API key is needed.
+
+1. Install dependencies: `uv sync`.
+2. Set `SMART_CRAWLER_CONTACT_URL` in `.env` to the project's repository URL. Live fetching refuses to start without it ([configuration](docs/reference/configuration.md)).
+3. Fetch a page:
+   ```bash
+   uv run smart-crawler fetch https://en.wikipedia.org/wiki/Jupiter
+   uv run smart-crawler fetch --json https://en.wikipedia.org/wiki/Jupiter
+   ```
+   Snapshots, policy decisions and documents are stored under `data/store/`. See the [CLI reference](docs/reference/cli.md) and [the fetch pipeline](docs/concepts/fetch-pipeline.md).
+
 ## Running the v0 prototype
 
-The prototype still runs from this tree (its code lives in `src/smart_crawler/` until v1 replaces it). It needs Google Chrome Canary and a Gemini API key.
+The prototype still runs from this tree as `smart-crawler-v0` until milestone 1E removes its code; after that it is available at tag `v0-prototype`. It needs Google Chrome Canary and a Gemini API key.
 
 1. Install dependencies:
    ```bash
@@ -40,12 +53,12 @@ The prototype still runs from this tree (its code lives in `src/smart_crawler/` 
 2. Copy `.env.example` to `.env` and set `GEMINI_API_KEY` (from [Google AI Studio](https://aistudio.google.com/apikey)), `GEMINI_MODEL`, and `CHROME_CANARY_PATH`.
 3. Run interactively, or with arguments:
    ```bash
-   .venv/bin/smart-crawler
-   .venv/bin/smart-crawler "https://science.nasa.gov/solar-system/planets/" \
+   .venv/bin/smart-crawler-v0
+   .venv/bin/smart-crawler-v0 "https://science.nasa.gov/solar-system/planets/" \
      --goal "Find the 8 major planets, with name, short description and image URL." \
      --max-steps 5 --delay 2.0 --output-dir data/smart_crawl/nasa_planets
    ```
-   Results are written to the output directory as `results.json`, `results.db` and downloaded images. Run `.venv/bin/smart-crawler --help` for all flags.
+   Results are written to the output directory as `results.json`, `results.db` and downloaded images. Run `.venv/bin/smart-crawler-v0 --help` for all flags.
 
 ## Development
 

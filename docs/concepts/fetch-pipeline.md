@@ -84,6 +84,19 @@ A stored snapshot becomes a [document](data-model-and-provenance.md#document) in
 - **Metadata.** Only what the page states is recorded. A page without a canonical link has no canonical URL, rather than its fetched URL presented as one.
 - **Language.** Detected from the text when there are at least 200 characters of it; otherwise taken from `<html lang>`, and the document records which.
 
+## End to end
+
+What `Acquirer.fetch(url)` (and `smart-crawler fetch URL`) does, in order:
+
+1. **Normalize** the URL; refuse anything that is not `http`/`https`, or carries credentials.
+2. **Authorize** it as a user-initiated request. The gate fetches robots.txt for the origin if not cached (and stores it as a snapshot), checks AI-usage signals, applies the loophole guard, records the decision, and waits for the host's rate limit. A denial raises `PolicyDenied`; nothing else happens.
+3. **Fetch** it. The network guard checks the target before and after connecting. Each redirect hop is checked again and authorized by the gate as part of the same request.
+4. **Store the snapshot**: the body as a blob, then the record, which points to the decision that allowed the final URL.
+5. **Build the document** from the stored snapshot (processing, above) and store it.
+6. **Return the document.** Its id is derived from the snapshot, so it can always be traced back.
+
+A request stopped by the network guard is recorded as a denied decision (`unsafe-target`) and raised as `PolicyDenied`. A network failure or timeout raises `FetchFailed`; nothing is stored, because nothing was received.
+
 ## Every decision is recorded
 
 Before any page request, the gate stores a [policy decision](data-model-and-provenance.md#policydecision): allowed or denied, the reason, the robots verdict and the signals seen. Requests stopped by the network guard are recorded as denials (`unsafe-target`). Together with the snapshots, these records make the invariant "0 policy violations" something an auditor can check, not something we merely claim.

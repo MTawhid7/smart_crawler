@@ -26,7 +26,8 @@ dependencies = [
 ]
 
 [project.scripts]
-smart-crawler = "smart_crawler.main:main"
+smart-crawler = "smart_crawler.interfaces.cli:main"
+smart-crawler-v0 = "smart_crawler.main:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/smart_crawler"]
