@@ -7,10 +7,11 @@ name = "smart-crawler"
 version = "0.1.0"
 description = "A generic, browser-driven, Gemini-guided web crawler using Chrome Canary and Playwright."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "google-genai>=1.0.0",
     "playwright>=1.48.0",
+    "pydantic>=2.14.4",
     "python-dotenv>=1.0.0",
     "requests>=2.31.0",
 ]
@@ -23,9 +24,31 @@ packages = ["src/smart_crawler"]
 
 [dependency-groups]
 dev = [
+    "mypy>=2.4.1",
     "pytest>=8.0.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "scripts"]
 testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# v0 prototype modules and tests are legacy: unchanged until replaced (Phase 1+).
+# Markdown code blocks are illustrative prose, not formatted source.
+extend-exclude = ["src/smart_crawler/*.py", "tests/test_*.py", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]  # line length is owned by `ruff format`
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["scripts"]
