@@ -1,0 +1,5 @@
+License: Apache-2.0
+Source: https://robots-ai-input.synthetic.example/articles/glaciers
+Attribution: Smart Crawler project
+Retrieved: never; written by hand for this project (synthetic case)
+Note: robots.txt states ai-input=no, so every request is denied before it is made.

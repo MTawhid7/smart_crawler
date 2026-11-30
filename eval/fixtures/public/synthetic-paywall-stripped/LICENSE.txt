@@ -1,0 +1,5 @@
+License: Apache-2.0
+Source: https://paywall-stripped.synthetic.example/analysis/harbor-economics
+Attribution: Smart Crawler project
+Retrieved: never; written by hand for this project (synthetic case)
+Note: The paywalled section is marked by a usable CSS selector, so only the free part is kept.

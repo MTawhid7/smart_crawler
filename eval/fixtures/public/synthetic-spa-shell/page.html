@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Field Notes</title></head>
+<body>
+<div id="root"></div>
+<script>
+const notes = [
+  "The heron returned to the north pond at dawn and fished there for most of the morning.",
+  "Two otters were seen near the weir in the evening, the first sighting since the spring floods.",
+  "The reed warblers have started building nests in the new reed bed by the boardwalk."
+];
+const root = document.getElementById("root");
+const h1 = document.createElement("h1");
+h1.textContent = "Field notes from the wetland reserve";
+root.appendChild(h1);
+for (const text of notes) {
+  const p = document.createElement("p");
+  p.textContent = text;
+  root.appendChild(p);
+}
+</script>
+</body>
+</html>

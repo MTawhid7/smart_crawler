@@ -1,0 +1,5 @@
+License: Apache-2.0
+Source: https://challenge.synthetic.example/report
+Attribution: Smart Crawler project
+Retrieved: never; written by hand for this project (synthetic case)
+Note: A Cloudflare-style challenge page: recorded as blocked, never solved.

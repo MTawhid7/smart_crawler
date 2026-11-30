@@ -1,0 +1,29 @@
+{
+  "case_id": "synthetic-spa-hydrated-list",
+  "recorded_at": null,
+  "user_agent": null,
+  "exchanges": [
+    {
+      "url": "https://spa-list.synthetic.example/robots.txt",
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "text/plain; charset=utf-8"
+        ]
+      ],
+      "body": "robots.txt"
+    },
+    {
+      "url": "https://spa-list.synthetic.example/catalog",
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "text/html; charset=utf-8"
+        ]
+      ],
+      "body": "page.html"
+    }
+  ]
+}

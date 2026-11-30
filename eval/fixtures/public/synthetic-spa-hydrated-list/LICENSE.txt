@@ -1,0 +1,5 @@
+License: Apache-2.0
+Source: https://spa-list.synthetic.example/catalog
+Attribution: Smart Crawler project
+Retrieved: never; written by hand for this project (synthetic case)
+Note: A listing rendered by script from inline JSON; it needs the browser tier (1C).

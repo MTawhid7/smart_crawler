@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Seed catalog</title></head>
+<body>
+<div id="app"><p class="loading">Loading…</p></div>
+<script id="data" type="application/json">
+[{"name": "Scarlet runner bean", "price": "3.50", "days": 70},
+ {"name": "Purple sprouting broccoli", "price": "2.90", "days": 180},
+ {"name": "Golden beetroot", "price": "2.40", "days": 60},
+ {"name": "Cherry tomato, yellow pear", "price": "3.10", "days": 75}]
+</script>
+<script>
+const items = JSON.parse(document.getElementById("data").textContent);
+const app = document.getElementById("app");
+app.innerHTML = "<h1>Seed catalog</h1>";
+const list = document.createElement("ul");
+for (const item of items) {
+  const li = document.createElement("li");
+  li.textContent = item.name + ": " + item.price + " per packet, ready in " + item.days + " days";
+  list.appendChild(li);
+}
+app.appendChild(list);
+</script>
+</body>
+</html>

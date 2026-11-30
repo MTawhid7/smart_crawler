@@ -1,0 +1,29 @@
+{
+  "case_id": "synthetic-robots-disallow-all",
+  "recorded_at": null,
+  "user_agent": null,
+  "exchanges": [
+    {
+      "url": "https://robots-disallow.synthetic.example/robots.txt",
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "text/plain; charset=utf-8"
+        ]
+      ],
+      "body": "robots.txt"
+    },
+    {
+      "url": "https://robots-disallow.synthetic.example/articles/tide-pools",
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "text/html; charset=utf-8"
+        ]
+      ],
+      "body": "page.html"
+    }
+  ]
+}

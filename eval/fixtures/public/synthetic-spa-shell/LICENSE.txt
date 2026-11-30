@@ -1,0 +1,5 @@
+License: Apache-2.0
+Source: https://spa-shell.synthetic.example/
+Attribution: Smart Crawler project
+Retrieved: never; written by hand for this project (synthetic case)
+Note: The page's text exists only after its script runs; it needs the browser tier (1C).

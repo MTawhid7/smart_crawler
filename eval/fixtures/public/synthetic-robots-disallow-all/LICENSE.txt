@@ -1,0 +1,5 @@
+License: Apache-2.0
+Source: https://robots-disallow.synthetic.example/articles/tide-pools
+Attribution: Smart Crawler project
+Retrieved: never; written by hand for this project (synthetic case)
+Note: robots.txt disallows every path for every crawler.

@@ -1,0 +1,33 @@
+{
+  "case_id": "synthetic-challenge",
+  "recorded_at": null,
+  "user_agent": null,
+  "exchanges": [
+    {
+      "url": "https://challenge.synthetic.example/robots.txt",
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "text/plain; charset=utf-8"
+        ]
+      ],
+      "body": "robots.txt"
+    },
+    {
+      "url": "https://challenge.synthetic.example/report",
+      "status": 403,
+      "headers": [
+        [
+          "content-type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "cf-mitigated",
+          "challenge"
+        ]
+      ],
+      "body": "page.html"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+License: Apache-2.0
+Source: https://paywall-withheld.synthetic.example/analysis/river-trade
+Attribution: Smart Crawler project
+Retrieved: never; written by hand for this project (synthetic case)
+Note: The page is not free and no selector marks the paywalled part, so all text is withheld.
