@@ -24,6 +24,39 @@ from pydantic import BaseModel, ConfigDict
 FIXTURE_FILE = "fixture.json"
 RECORDING_MAX_BODY = 12 * 2**20  # above the fetcher's 10 MiB page cap, so its overflow still shows
 
+# Fixtures are published, so they keep only the response headers that replay
+# and processing use. Everything else is dropped: cookies (some carry a
+# location), headers that echo the client's address, and tracking ids.
+KEPT_HEADERS = frozenset(
+    [
+        "age",
+        "cache-control",
+        "cf-mitigated",
+        "content-disposition",
+        "content-encoding",
+        "content-language",
+        "content-length",
+        "content-type",
+        "content-usage",
+        "date",
+        "etag",
+        "expires",
+        "last-modified",
+        "link",
+        "location",
+        "refresh",
+        "retry-after",
+        "server",
+        "vary",
+        "x-robots-tag",
+    ]
+)
+
+
+def replay_headers(headers: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """The headers a fixture keeps, in their original order."""
+    return [(name, value) for name, value in headers if name.lower() in KEPT_HEADERS]
+
 
 class Exchange(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
@@ -78,7 +111,12 @@ def write_fixture(
             name = f"{number:03d}.bin"
             (staging / name).write_bytes(item.body)
             exchanges.append(
-                Exchange(url=item.url, status=item.status, headers=item.headers, body=name)
+                Exchange(
+                    url=item.url,
+                    status=item.status,
+                    headers=replay_headers(item.headers),
+                    body=name,
+                )
             )
         fixture = Fixture(
             case_id=case_id, recorded_at=recorded_at, user_agent=user_agent, exchanges=exchanges

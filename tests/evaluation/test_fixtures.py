@@ -231,3 +231,30 @@ def test_write_fixture_keeps_the_old_fixture_on_failure(tmp_path: Path) -> None:
     assert fixture_body(directory, fixture.exchanges[1]) == HTML
     assert sorted(p.name for p in tmp_path.iterdir()) == ["f"]  # no temporary leftovers
     assert json.loads((directory / "fixture.json").read_text())["case_id"] == "case"
+
+
+def test_write_fixture_keeps_only_replay_relevant_headers(tmp_path: Path) -> None:
+    """Fixtures are published: no cookies, no echoed client address, no tracking ids."""
+    response = RecordedExchange(
+        "https://site.test/article",
+        200,
+        [
+            ("content-type", "text/html"),
+            ("content-encoding", "gzip"),
+            ("set-cookie", "GeoIP=XX:Somewhere:12.34:56.78:v4; Path=/"),
+            ("x-client-ip", "198.51.100.7"),
+            ("x-analytics", "client=198.51.100.7"),
+            ("cf-mitigated", "challenge"),
+            ("location", "/next"),
+            ("x-robots-tag", "noai"),
+        ],
+        b"",
+    )
+    directory = save(tmp_path / "f", response)
+    assert read_fixture(directory).exchanges[0].headers == [
+        ("content-type", "text/html"),
+        ("content-encoding", "gzip"),
+        ("cf-mitigated", "challenge"),
+        ("location", "/next"),
+        ("x-robots-tag", "noai"),
+    ]
