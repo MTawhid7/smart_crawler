@@ -1,4 +1,4 @@
-.PHONY: check lint typecheck test docs-check readiness
+.PHONY: check lint typecheck test docs-check readiness eval
 
 check: lint typecheck test docs-check readiness
 
@@ -17,3 +17,7 @@ docs-check:
 
 readiness:
 	uv run python scripts/check_public_readiness.py
+
+# Replay the whole corpus (public and locally recorded fixtures) through fetch and report.
+eval:
+	uv run python scripts/eval_fetch.py --subset all
