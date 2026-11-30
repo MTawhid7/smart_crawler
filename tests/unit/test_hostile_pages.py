@@ -193,3 +193,34 @@ def test_schema_org_url_false_counts_as_not_free(value: str) -> None:
     doc = build(body)
     assert doc.access is Access.PAYWALL_WITHHELD
     assert SECRET not in doc.markdown
+
+
+def test_paywalled_link_text_never_reaches_outlinks() -> None:
+    data = paywalled_article(
+        hasPart={
+            "@type": "WebPageElement",
+            "isAccessibleForFree": False,
+            "cssSelector": ".paywalled",
+        }
+    )
+    body = page(
+        f'<article><p>{ENGLISH}</p><p><a href="/free">a free link</a></p>'
+        f'<div class="paywalled"><p><a href="/full">{SECRET} full report</a></p></div></article>',
+        head=jsonld(data),
+    )
+    doc = build(body)
+    assert doc.access is Access.PAYWALL_STRIPPED
+    assert SECRET not in doc.model_dump_json()
+    assert [link.text for link in doc.outlinks] == ["a free link"]
+
+
+def test_withheld_document_keeps_no_link_text() -> None:
+    body = page(
+        f'<article><p>{ENGLISH}</p><p><a href="/full">{SECRET} full report</a></p></article>',
+        head=jsonld(paywalled_article()),
+    )
+    doc = build(body)
+    assert doc.access is Access.PAYWALL_WITHHELD
+    assert SECRET not in doc.model_dump_json()
+    assert [link.url for link in doc.outlinks] == ["https://site.test/full"]
+    assert all(link.text == "" for link in doc.outlinks)

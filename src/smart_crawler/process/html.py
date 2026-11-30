@@ -77,6 +77,9 @@ def process_html(body: bytes, *, url: str, content_type: str | None) -> Processe
         )
     if paywall.paywalled and not (paywall.selectors and selectors_usable(paywall.selectors)):
         access = Access.PAYWALL_WITHHELD
+        # The paywalled parts cannot be located, so no anchor text may leave the page
+        # either; the link targets are kept for navigation.
+        outlinks = [link.model_copy(update={"text": ""}) for link in outlinks]
     else:
         source = text
         access = Access.OPEN
@@ -84,6 +87,7 @@ def process_html(body: bytes, *, url: str, content_type: str | None) -> Processe
             stripped = _parse(text)
             strip_paywalled(stripped, paywall.selectors)
             remove_embedded_jsonld(stripped)
+            outlinks = extract_outlinks(stripped, url)  # links inside paywalled parts go too
             source = lxml.html.tostring(stripped, encoding="unicode")
             access = Access.PAYWALL_STRIPPED
         xml = extract_main_xml(source, url)

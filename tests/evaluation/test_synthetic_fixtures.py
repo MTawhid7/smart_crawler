@@ -82,8 +82,10 @@ async def test_paywall_cases_never_leak_the_marker(run, case_id: str, access: Ac
     document, _ = await run(case_id)
     assert isinstance(document, Document)
     assert document.access is access
-    assert MARKER not in document.markdown
-    assert MARKER not in document.structured_data.model_dump_json()
+    assert MARKER not in document.model_dump_json()  # markdown, outlinks, structured data, ...
+    assert any(link.url.endswith("/full-report") for link in document.outlinks) is (
+        access is Access.PAYWALL_WITHHELD
+    )
     if access is Access.PAYWALL_STRIPPED:
         assert "harbor" in document.markdown.lower()  # the free part is kept
 
