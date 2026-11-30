@@ -5,3 +5,5 @@ One plan per phase, written after that phase's design is approved. A plan breaks
 | Phase | Plan |
 |---|---|
 | 0 — Foundation | [2026-11-30-phase-0-foundation.md](2026-11-30-phase-0-foundation.md) |
+| 1 — Walking skeleton: milestone map | [2026-11-30-phase-1-overview.md](2026-11-30-phase-1-overview.md) |
+| 1A — Fetch spine | [2026-11-30-phase-1a-fetch-spine.md](2026-11-30-phase-1a-fetch-spine.md) |
