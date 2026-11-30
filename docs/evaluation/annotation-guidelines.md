@@ -13,7 +13,7 @@ Quotes are matched after these normalizations, applied to both sides:
 - invisible characters (soft hyphens, zero-width spaces) removed;
 - Markdown syntax removed: link and image brackets, emphasis, heading and quote markers, table pipes, backslash escapes;
 - numeric footnote markers such as `[12]` dropped;
-- whitespace collapsed.
+- whitespace ignored: where inline elements meet, a page's text and the extracted Markdown space words differently ("Newsnew" against "News new"). Quotes of 16 or more characters are compared with all whitespace removed; shorter ones are compared word by word, so "login" cannot match inside "blog in".
 
 A quote must lie within one paragraph and be at least 4 characters long: "1." would match anywhere. Drafting with `scripts/gold.py draft` picks quotes by paragraph reference (`p12`, `p12s2`, `p12*`), so nothing is retyped ([harness reference](../reference/evaluation-harness.md#scriptsgoldpy)).
 
@@ -52,7 +52,7 @@ A quote must lie within one paragraph and be at least 4 characters long: "1." wo
 
 1. **Draft.** Claude writes gold for each case following these guidelines. Every item starts with status `draft`.
 2. **Script checks.** Quotes and values are checked against the fixtures (the verbatim rule). Failures go back to step 1.
-3. **Sample.** A stratified ~20% sample is drawn **per page type** with `random.Random(20261130)`: `max(1, round(0.2 × n))` cases per page type, so every page type gets at least one human-checked case and the same sample is drawn on every machine (`scripts/gold.py sample`).
+3. **Sample.** A stratified ~20% sample is drawn **per page type** with the fixed seed 20261130: `max(1, round(0.2 × n))` cases per page type, those ranking first by a seeded hash of their id. Every page type gets at least one human-checked case, the same sample is drawn on every machine, and adding the gold of a new page type adds cases to the sample without removing any (`scripts/gold.py sample`).
 4. **Human review.** `scripts/gold.py sheet` writes the sample as a review sheet: each case's URL, recorded copy, metadata, includes and excludes. The project owner reviews the sample plus every case marked `disputed`. Each reviewed case is set to `human-verified` or `disputed` with a short note (`scripts/gold.py review`). Status is kept per case, as in the [gold file schema](corpus.md#gold-file-schema): a disputed item takes its whole case out of scoring until it is resolved.
 5. **Disputes** are resolved by the project owner; the resolution note stays in the gold file.
 

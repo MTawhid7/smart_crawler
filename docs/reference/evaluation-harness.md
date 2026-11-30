@@ -42,7 +42,7 @@ Cookies, headers that echo the client's address, and tracking ids are dropped, b
 |---|---|
 | `show ID [--grep REGEX] [--window N]` | prints the recorded page's numbered paragraphs (start, middle and end windows, or the paragraphs matching `--grep`) and the page's own metadata (title, `lang`, canonical link, dates and authors from meta tags and JSON-LD) |
 | `draft ID --include REFS --exclude REFS [metadata] [expectations]` | writes `eval/gold/ID.yaml` with status `draft` |
-| `check [ID ...]` | runs the verbatim checker on every gold file (or those named); exits 1 on any problem |
+| `check [ID ...]` | runs the verbatim checker on every gold file (or those named), skipping cases whose fixture is not on this machine; exits 1 on any problem |
 | `sample` | prints the seeded review sample |
 | `sheet --out PATH` | writes the review sheet for the sample |
 | `review ID --status S --note TEXT [--reviewer NAME]` | records the owner's review (`human-verified`, `disputed` or back to `draft`) |
@@ -68,6 +68,7 @@ eval_fetch.py [--subset public|all] [--markdown PATH] [--json PATH] [--manifest 
 ```
 
 How it runs:
+- It first runs the verbatim checker on each case's gold. A case whose gold fails is not scored.
 - It replays every case that has a `fetch` operation, a fixture on this machine and a gold file. It uses the real fetcher, decoder, policy gate and processing, with the real clock, so rate-limit waits are real (a few seconds).
 - The run writes to a temporary store. The independent provenance checker and the policy auditor then read that store.
 
@@ -82,7 +83,8 @@ What it reports:
 It exits 1 when an invariant fails:
 - a provenance problem;
 - a policy violation;
-- extracted paywalled text;
-- a replay miss.
+- extracted paywalled text, searched in every field of the document;
+- a replay miss;
+- gold that fails the verbatim check.
 
-CI runs the same replay over the committed public cases (`tests/evaluation/test_replay_public.py`).
+CI runs the same replay over the committed public cases (`tests/evaluation/test_replay_public.py`). It also checks every public case's gold against its fixture, and every public fixture's headers against the allowlist (`tests/evaluation/test_committed_data.py`).
