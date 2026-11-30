@@ -36,3 +36,17 @@ def test_combine_is_most_restrictive() -> None:
     combined = combine(allowed, denied)
     assert combined.content_usage == {"ai-use": False}
     assert combined.sources == ["a", "b"]
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("ai-use=n, x=(a b)", {"ai-use": False}),
+        ('ai-use=n, x=("s" 1 ?0);p=1', {"ai-use": False}),
+        ('ai-use=n, label=%"caf%c3%a9"', {"ai-use": False}),
+        ("ai-use=n, x=()", {"ai-use": False}),
+        ("ai-use=n, x=(a", {}),
+    ],
+)
+def test_parse_content_usage_valid_structured_values(value: str, expected: dict[str, bool]) -> None:
+    assert parse_content_usage(value) == expected

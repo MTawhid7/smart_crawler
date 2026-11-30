@@ -44,11 +44,13 @@ class _ParseError(ValueError):
 
 
 class _DictionaryParser:
-    """The subset of RFC 9651 §4.2.2 (dictionaries) the aipref vocabulary needs.
+    """RFC 9651 §4.2.2 dictionaries, as far as the aipref vocabulary needs them.
 
     Each member's value is reduced to its token text, or None when it is not a
-    token (a string, number, boolean or byte sequence). Parameters are parsed
-    and discarded, as the vocabulary requires.
+    token (a string, display string, number, boolean, byte sequence or inner
+    list). Parameters are parsed and discarded, as the vocabulary requires.
+    Every valid value must parse: an unsupported one would fail the whole
+    dictionary and lose a stated preference.
     """
 
     def __init__(self, text: str) -> None:
@@ -64,7 +66,10 @@ class _DictionaryParser:
             value: str | None = None
             if self._peek() == "=":
                 self.pos += 1
-                value = self._bare_item()
+                if self._peek() == "(":
+                    self._inner_list()  # a valid value, but never a y/n token
+                else:
+                    value = self._bare_item()
             self._parameters()
             members[key] = value  # the last occurrence of a key wins
             self._skip_ows()
@@ -99,6 +104,12 @@ class _DictionaryParser:
         if char == '"':
             self._string()
             return None
+        if char == "%":  # display string (RFC 9651 §3.3.8)
+            self.pos += 1
+            if self._peek() != '"':
+                raise _ParseError("bad display string")
+            self._string()
+            return None
         if char == "?":
             if self.text[self.pos : self.pos + 2] not in ("?0", "?1"):
                 raise _ParseError("bad boolean")
@@ -114,6 +125,22 @@ class _DictionaryParser:
             self._match(_NUMBER)
             return None
         return self._match(_TOKEN)
+
+    def _inner_list(self) -> None:
+        """Skip an inner list: '(' items separated by spaces ')'. Its parameters follow."""
+        self.pos += 1
+        while True:
+            while self._peek() == " ":
+                self.pos += 1
+            if self._peek() == ")":
+                self.pos += 1
+                return
+            if self.pos >= len(self.text):
+                raise _ParseError("unterminated inner list")
+            self._bare_item()
+            self._parameters()
+            if self._peek() not in (" ", ")"):
+                raise _ParseError(f"unexpected character in inner list at {self.pos}")
 
     def _string(self) -> None:
         self.pos += 1

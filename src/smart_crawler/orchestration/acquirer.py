@@ -63,7 +63,7 @@ class Acquirer:
         transport: httpx.AsyncBaseTransport | None = None,
         resolver: Resolver | None = None,
         verify_peer: bool = True,
-        clock: Clock = time.monotonic,
+        clock: Clock = time.time,
         sleep: Sleep = asyncio.sleep,
     ) -> Acquirer:
         """Open the store and wire the pipeline. Production code passes only settings.
@@ -84,8 +84,8 @@ class Acquirer:
             RobotsCache(fetcher, store, clock=clock),
             store,
             clock=clock,
-            limiter=RateLimiter(clock=clock, sleep=sleep),
-            burst=BurstGuard(clock=clock),
+            limiter=RateLimiter(clock=clock, sleep=sleep, history=store.last_admission),
+            burst=BurstGuard(),
         )
         return cls(store, fetcher, gate)
 

@@ -146,3 +146,34 @@ async def test_unreachable_is_cached_briefly(site, public_resolver, store, clock
     clock.advance(301)
     await cache.get("https://site.test/c")
     assert transport.paths.count("/robots.txt") == 2
+
+
+def test_signal_paths_use_robots_wildcards() -> None:
+    robots = RobotsFile.parse(
+        "User-agent: *\nContent-Usage: /*.pdf$ ai-use=n\nContent-Usage: /docs/*/draft ai-use=n\n"
+    )
+    assert robots.signals_for("https://site.test/papers/a.pdf").content_usage == {"ai-use": False}
+    assert robots.signals_for("https://site.test/papers/a.pdf?x=1").content_usage == {}
+    assert robots.signals_for("https://site.test/docs/v2/draft-1").content_usage == {
+        "ai-use": False
+    }
+    assert robots.signals_for("https://site.test/docs/final").content_usage == {}
+
+
+def test_signal_paths_compare_percent_escapes_case_insensitively() -> None:
+    robots = RobotsFile.parse("User-agent: *\nContent-Usage: /caf%c3%a9/ ai-use=n\n")
+    assert robots.signals_for("https://site.test/caf%C3%A9/menu").content_usage == {"ai-use": False}
+
+
+async def test_429_is_unreachable(site, public_resolver, store, clock) -> None:
+    transport = site({ROBOTS: httpx.Response(429, text="slow down")})
+    result = await cache_for(transport, public_resolver, store, clock).get("https://site.test/a")
+    assert result.status is RobotsStatus.UNREACHABLE
+
+
+async def test_malformed_robots_redirect_is_unreachable(
+    site, public_resolver, store, clock
+) -> None:
+    transport = site({ROBOTS: httpx.Response(301, headers={"Location": "http://[evil/"})})
+    result = await cache_for(transport, public_resolver, store, clock).get("https://site.test/a")
+    assert result.status is RobotsStatus.UNREACHABLE

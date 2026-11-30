@@ -17,7 +17,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import TypeVar
 
-from smart_crawler.domain import Document, PolicyDecision, Snapshot
+from smart_crawler.domain import Document, PolicyDecision, RequestClass, Snapshot, host_of
 from smart_crawler.storage.blobs import BlobStore
 from smart_crawler.storage.schema import MIGRATIONS
 
@@ -65,10 +65,15 @@ class Store:
         return str(row[0])
 
     async def save_decision(self, decision: PolicyDecision) -> None:
+        try:
+            host: str | None = host_of(decision.url)
+        except ValueError:
+            host = None
+
         def work() -> None:
             self._conn.execute(
-                "INSERT INTO policy_decisions (id, decided_at, url, allowed, reason, json)"
-                " VALUES (?, ?, ?, ?, ?, ?)",
+                "INSERT INTO policy_decisions (id, decided_at, url, allowed, reason, json,"
+                " host, decided_ts, requested_class, hop) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     decision.id,
                     decision.decided_at.isoformat(),
@@ -76,10 +81,39 @@ class Store:
                     int(decision.allowed),
                     decision.reason.value if decision.reason else None,
                     decision.model_dump_json(),
+                    host,
+                    decision.decided_at.timestamp(),
+                    decision.requested_class.value,
+                    int(decision.hop),
                 ),
             )
 
         await self._run(work)
+
+    async def count_user_requests(self, host: str, since_ts: float) -> int:
+        """User-initiated requests (not redirect hops) to a host decided after since_ts."""
+
+        def work() -> int:
+            row = self._conn.execute(
+                "SELECT COUNT(*) FROM policy_decisions WHERE host = ? AND decided_ts > ?"
+                " AND requested_class = ? AND hop = 0",
+                (host, since_ts, RequestClass.USER_INITIATED.value),
+            ).fetchone()
+            return int(row[0])
+
+        return await self._run(work)
+
+    async def last_admission(self, host: str) -> float | None:
+        """When the latest allowed request to a host started (seconds since the epoch)."""
+
+        def work() -> float | None:
+            row = self._conn.execute(
+                "SELECT MAX(decided_ts) FROM policy_decisions WHERE host = ? AND allowed = 1",
+                (host,),
+            ).fetchone()
+            return None if row[0] is None else float(row[0])
+
+        return await self._run(work)
 
     async def get_decision(self, decision_id: str) -> PolicyDecision:
         raw = await self._run(lambda: self._fetch_json("policy_decisions", decision_id))

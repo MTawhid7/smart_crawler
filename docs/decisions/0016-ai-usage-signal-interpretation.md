@@ -20,7 +20,7 @@ The drafts leave three things for us to decide: which categories bind us, which 
 
 - **Categories that bind us.** Every Smart Crawler job feeds content to LLM applications. So Content Signals' `ai-input` and aipref's `ai-use` bind us. `ai-train`, `train-ai` and `search` do not: we never train models and do not build a search index for others.
 - **robots.txt signals** come from the group RFC 9309 selects for our product token, or `*` when there is none. If that group carries no signal lines of a type (Content-Signal or Content-Usage), the `*` group's lines of that type apply.
-- **Path scoping.** Rules with a path apply when the URL's path starts with it; the longest matching path wins. A rule without a path applies to every path.
+- **Path scoping.** A rule's path matches the way robots.txt `Allow`/`Disallow` paths do (RFC 9309 §2.2.2, `*` and `$` included), as attach-05 §3.1 requires; the longest matching path wins. A rule without a path applies to every path. *(Amended 2026-11-30 after the Phase 1A review: first implemented as a plain prefix match, which ignored wildcard rules.)*
 - **Conflicts** resolve to the most restrictive value (vocabulary §5.1). Unknown or malformed values mean "no preference stated".
 - **Timing.**
   - A `no` or `n` for our categories in robots.txt **denies the request before it is made**, for user-initiated and autonomous requests alike.

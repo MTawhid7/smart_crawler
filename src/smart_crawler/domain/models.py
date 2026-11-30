@@ -84,6 +84,12 @@ class RobotsVerdict(_Model):
 
 
 class PolicyDecision(_Model):
+    """Why a request was or was not made.
+
+    decided_at is when a denied request was refused, or when an allowed one was
+    admitted (after its rate-limit wait): the start of the request.
+    """
+
     id: str
     decided_at: datetime
     url: str
@@ -94,6 +100,7 @@ class PolicyDecision(_Model):
     detail: str = ""
     robots: RobotsVerdict | None
     signals: AiSignals
+    hop: bool = False  # a redirect hop, continuing an earlier request
 
 
 class Redirect(_Model):

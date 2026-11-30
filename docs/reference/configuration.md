@@ -16,6 +16,7 @@ These are fixed in milestone 1A. They will become configurable when a use case n
 | Limit | Value |
 |---|---|
 | page body cap (after decompression) | 10 MiB |
+| content codings accepted | `gzip` or `deflate`, one per response |
 | robots.txt parse cap | 500 KiB (truncated, not rejected) |
 | redirects followed for pages | 10 |
 | redirects followed for robots.txt | 5; more means "unavailable" |

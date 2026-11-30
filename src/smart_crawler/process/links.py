@@ -2,18 +2,20 @@
 
 from __future__ import annotations
 
+import contextlib
 from urllib.parse import urljoin
 
 import lxml.html
 
-from smart_crawler.domain import InvalidUrl, Outlink, normalize_url
+from smart_crawler.domain import Outlink, normalize_url
 
 
 def extract_outlinks(tree: lxml.html.HtmlElement, base_url: str) -> list[Outlink]:
     """Return the page's http(s) links in page order, first occurrence of each URL kept."""
     base = base_url
     for href in tree.xpath("//base/@href"):
-        base = urljoin(base_url, str(href).strip())
+        with contextlib.suppress(ValueError):  # a malformed <base> is ignored, as browsers do
+            base = normalize_url(urljoin(base_url, str(href).strip()))
         break
     seen: set[str] = set()
     links: list[Outlink] = []
@@ -23,8 +25,8 @@ def extract_outlinks(tree: lxml.html.HtmlElement, base_url: str) -> list[Outlink
             continue
         try:
             url = normalize_url(urljoin(base, href))
-        except InvalidUrl:
-            continue  # javascript:, mailto:, tel:, malformed
+        except ValueError:  # InvalidUrl (javascript:, mailto:, tel:) or a malformed URL
+            continue
         if url in seen:
             continue
         seen.add(url)

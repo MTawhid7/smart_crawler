@@ -14,7 +14,7 @@ from urllib.parse import urljoin
 
 import lxml.html
 
-from smart_crawler.domain import InvalidUrl, StructuredData, normalize_url
+from smart_crawler.domain import StructuredData, normalize_url
 from smart_crawler.process._trafilatura import trafilatura
 
 _ISO_DATE = re.compile(r"^(\d{4}-\d{2}-\d{2})")
@@ -56,7 +56,7 @@ def _canonical(tree: lxml.html.HtmlElement, url: str) -> str | None:
     for href in candidates:
         try:
             return normalize_url(urljoin(url, str(href).strip()))
-        except InvalidUrl:
+        except ValueError:  # InvalidUrl, or urljoin rejecting a malformed host
             continue
     return None
 

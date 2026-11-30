@@ -77,7 +77,11 @@ def _split(url: str) -> tuple[str, str, int | None, str, str]:
     candidate = url.strip()
     if not candidate:
         raise InvalidUrl("empty URL")
-    parts = urlsplit(candidate)
+    try:
+        parts = urlsplit(candidate)
+        parts.hostname  # noqa: B018 - validates a bracketed host, raising ValueError if malformed
+    except ValueError as exc:
+        raise InvalidUrl(f"malformed URL {candidate!r}: {exc}") from exc
     scheme = parts.scheme.lower()
     if scheme not in _SCHEMES:
         raise InvalidUrl(f"unsupported scheme in {candidate!r}; only http and https are fetched")

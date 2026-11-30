@@ -1,11 +1,15 @@
 """Network guard: never send a request to a non-public address (SSRF).
 
-Two checks, because one is not enough:
+The fetcher applies these checks at three points:
 
-1. Before connecting, every address the host name resolves to must be public.
-2. After connecting, the address actually connected to must be public. This
-   closes the gap where DNS answers differently the second time (rebinding).
-   If the connected address cannot be determined, the check fails closed.
+1. Before connecting, every address the host name resolves to must be public
+   (resolve_public).
+2. The moment the TCP connection opens, before TLS and before any request
+   bytes are sent, the connected address must be public (check_peer, from an
+   httpcore trace hook). This closes the gap where DNS answers differently the
+   second time (rebinding).
+3. After the response headers arrive, as a backstop (check_peer again). If
+   the connected address cannot be determined, the check fails closed.
 """
 
 from __future__ import annotations

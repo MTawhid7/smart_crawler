@@ -48,8 +48,8 @@ async def make_gate(  # type: ignore[no-untyped-def]
             RobotsCache(fetcher, store, clock=clock),
             store,
             clock=clock,
-            limiter=RateLimiter(clock=clock, sleep=fake_sleep),
-            burst=BurstGuard(clock=clock),
+            limiter=RateLimiter(clock=clock, sleep=fake_sleep, history=store.last_admission),
+            burst=BurstGuard(),
         )
         return GateKit(gate, store, transport)
 
@@ -161,3 +161,65 @@ async def test_record_unsafe_persists_denial(make_gate) -> None:
     assert stored.reason is DenyReason.UNSAFE_TARGET
     assert stored.allowed is False
     assert stored.detail == "10.0.0.1 is not a public address"
+
+
+# --- across processes: two gates sharing one store ---------------------------
+
+
+@pytest.fixture
+async def gate_pair(  # type: ignore[no-untyped-def]
+    tmp_path: Path, site, public_resolver, clock, fake_sleep
+) -> AsyncIterator[tuple[PolicyGate, PolicyGate, Store]]:
+    store = Store.open(tmp_path / "shared")
+    gates = []
+    for _ in range(2):  # each gate has its own in-memory state, like a separate process
+        transport = site(
+            {
+                "https://site.test/robots.txt": httpx.Response(
+                    200, text="User-agent: *\nDisallow: /p\n"
+                )
+            }
+        )
+        fetcher = HttpFetcher(UA, transport=transport, resolver=public_resolver, verify_peer=False)
+        gates.append(
+            PolicyGate(
+                RobotsCache(fetcher, store, clock=clock),
+                store,
+                clock=clock,
+                limiter=RateLimiter(clock=clock, sleep=fake_sleep, history=store.last_admission),
+                burst=BurstGuard(),
+            )
+        )
+    yield gates[0], gates[1], store
+    await store.close()
+
+
+async def test_loophole_guard_spans_processes(gate_pair) -> None:
+    first, second, _ = gate_pair
+    for _ in range(10):
+        assert (await first.authorize("https://site.test/p", USER)).allowed is True
+    with pytest.raises(PolicyDenied) as caught:
+        await second.authorize("https://site.test/p", USER)
+    assert caught.value.decision.effective_class is AUTO
+
+
+async def test_rate_limit_spans_processes(gate_pair, fake_sleep) -> None:
+    first, second, _ = gate_pair
+    await first.authorize("https://site.test/a", USER)
+    await second.authorize("https://site.test/b", USER)
+    assert fake_sleep.durations == [1.0]
+
+
+async def test_hop_decisions_are_recorded_and_not_counted(gate_pair) -> None:
+    first, second, store = gate_pair
+    for _ in range(20):
+        decision = await first.authorize("https://site.test/p", USER, hop=True)
+        assert (await store.get_decision(decision.id)).hop is True
+    assert (await second.authorize("https://site.test/p", USER)).effective_class is USER
+
+
+async def test_allowed_decision_time_is_the_admission_time(make_gate, clock) -> None:
+    kit = await make_gate("User-agent: *\nDisallow:\n")
+    await kit.gate.authorize("https://site.test/a", USER)
+    second = await kit.gate.authorize("https://site.test/b", USER)
+    assert second.decided_at.timestamp() == pytest.approx(clock())

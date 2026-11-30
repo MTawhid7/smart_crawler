@@ -44,6 +44,7 @@ document_id: 5c8e0b6a7d2f41e39a0c6b1d2e3f4a5b
 | Code | Meaning |
 |---|---|
 | 0 | a document was returned, whatever its access state |
+| 1 | an unexpected internal error (a bug); a one-line message goes to standard error |
 | 2 | usage or configuration error (for example, no contact URL, or an invalid URL) |
 | 3 | denied by policy; the reason (`ai-signal`, `unsafe-target`, …) is printed to standard error |
-| 4 | the fetch failed (`network`, `timeout`, `too_large`, `too_many_redirects`, `bad_redirect`) |
+| 4 | the fetch failed (`network`, `timeout`, `too_large`, `too_many_redirects`, `bad_redirect`, `unsupported_encoding`) |

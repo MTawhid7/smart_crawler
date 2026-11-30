@@ -43,6 +43,8 @@ class RecordingTransport(httpx.MockTransport):
 
 
 class FakeClock:
+    """Seconds since the epoch, advanced only by the test (or by FakeSleep)."""
+
     def __init__(self, start: float = 1000.0) -> None:
         self.now = start
 

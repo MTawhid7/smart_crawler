@@ -10,10 +10,11 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Literal
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 from protego import Protego
 
@@ -67,6 +68,22 @@ def _scan_groups(text: str) -> list[_Group]:
     return groups
 
 
+_ESCAPE = re.compile(r"%[0-9a-fA-F]{2}")
+_PATTERN_SAFE = ":/?#[]@!$&'()*+,;=%-._~"
+
+
+def _canonical_escapes(text: str) -> str:
+    return _ESCAPE.sub(lambda m: m.group(0).upper(), quote(text, safe=_PATTERN_SAFE))
+
+
+def _pattern_matches(pattern: str, target: str) -> bool:
+    """RFC 9309 §2.2.2 path matching: '*' matches any characters, a final '$' anchors."""
+    anchored = pattern.endswith("$")
+    body = pattern[:-1] if anchored else pattern
+    regex = ".*".join(re.escape(part) for part in _canonical_escapes(body).split("*"))
+    return re.match(regex + ("$" if anchored else ""), target) is not None
+
+
 def _split_rule(value: str) -> tuple[str, str]:
     """Split '[/path] preferences' into (path, preferences); no path means ''."""
     if not value.startswith("/"):
@@ -98,7 +115,9 @@ class RobotsFile:
 
     def signals_for(self, url: str) -> AiSignals:
         parts = urlsplit(url)
-        target = (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+        target = _canonical_escapes(
+            (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+        )
         found: list[AiSignals] = []
         for rule_name, attribute, source in _SIGNAL_FIELDS:
             values = [v for name, v in self._own_rules if name == rule_name]
@@ -107,8 +126,9 @@ class RobotsFile:
             matching: list[tuple[int, str]] = []
             for value in values:
                 path, prefs = _split_rule(value)
-                if not path or target.startswith(path):
-                    matching.append((len(path), prefs))
+                # Content-Usage paths match like Allow/Disallow (aipref attach-05 §3.1).
+                if not path or _pattern_matches(path, target):
+                    matching.append((len(_canonical_escapes(path)), prefs))
             if not matching:
                 continue
             longest = max(length for length, _ in matching)
@@ -205,6 +225,7 @@ class RobotsCache:
         if 200 <= raw.status < 300:
             text = raw.body.decode("utf-8", errors="replace")
             return RobotsResult(url, RobotsStatus.PARSED, RobotsFile.parse(text), snapshot.id)
-        if raw.status >= 500:
+        if raw.status >= 500 or raw.status == 429:
+            # 429 asks us to slow down; reading it as "no robots.txt" would do the opposite.
             return RobotsResult(url, RobotsStatus.UNREACHABLE, None, snapshot.id)
         return RobotsResult(url, RobotsStatus.UNAVAILABLE, None, snapshot.id)

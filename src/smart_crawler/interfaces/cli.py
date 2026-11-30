@@ -2,8 +2,9 @@
 
     smart-crawler fetch URL [--json] [--data-dir DIR]
 
-Exit codes: 0 a document was returned (whatever its access state), 2 usage
-or configuration error, 3 denied by policy, 4 the fetch failed.
+Exit codes: 0 a document was returned (whatever its access state), 1 an
+unexpected internal error, 2 usage or configuration error, 3 denied by
+policy, 4 the fetch failed.
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import replace
 from pathlib import Path
 
-from dotenv import load_dotenv
+from dotenv import find_dotenv, load_dotenv
 
 from smart_crawler.domain import Document
 from smart_crawler.orchestration import (
@@ -31,6 +32,7 @@ from smart_crawler.orchestration import (
 from smart_crawler.settings import Settings
 
 EXIT_OK = 0
+EXIT_INTERNAL = 1
 EXIT_USAGE = 2
 EXIT_DENIED = 3
 EXIT_FAILED = 4
@@ -117,7 +119,7 @@ def main(
     except SystemExit as exc:  # argparse exits on --help and on usage errors
         return exc.code if isinstance(exc.code, int) else EXIT_USAGE
     if env is None:
-        load_dotenv()
+        load_dotenv(find_dotenv(usecwd=True))  # the .env of the directory the user is in
         env = os.environ
     try:
         settings = Settings.from_env(env)
@@ -126,7 +128,11 @@ def main(
         return EXIT_USAGE
     if args.data_dir is not None:
         settings = replace(settings, data_dir=args.data_dir)
-    return asyncio.run(_fetch(open_acquirer or Acquirer.open, settings, args.url, args.json))
+    try:
+        return asyncio.run(_fetch(open_acquirer or Acquirer.open, settings, args.url, args.json))
+    except Exception as exc:  # a bug, not a user error: say so in one line
+        print(f"internal error: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return EXIT_INTERNAL
 
 
 if __name__ == "__main__":

@@ -18,7 +18,9 @@ Before any page request, the policy gate decides whether it may be made and reco
 - the URL, and the **request class** the caller's operation implied (`requested_class`) and the one actually applied (`effective_class`). They differ when the loophole guard turns a burst of user-initiated requests into autonomous ones;
 - whether the request was **allowed**, and if not, the **reason** (`robots-disallow`, `robots-unreachable`, `ai-signal`, `crawl-delay-too-long`, `unsafe-target`) with a free-text detail;
 - the **robots verdict**: which robots.txt was consulted, its status (`parsed`, `unavailable`, `unreachable`), whether its rules were applied, and the crawl-delay;
-- the **AI-usage signals** seen.
+- the **AI-usage signals** seen;
+- whether it was a **redirect hop** continuing an earlier request;
+- **when**: for a denied request, when it was refused; for an allowed one, when it was admitted (after its rate-limit wait), which is when the request started. The rate limit and the loophole guard of every process read these times, so the policy holds across processes.
 
 Denied requests are recorded too. That is what makes the invariant "0 policy violations" checkable: an auditor can list every decision and compare it with every snapshot.
 
@@ -54,8 +56,8 @@ A document's `access` says what its text reflects, so a consumer never mistakes 
 | Access | Meaning | Text |
 |---|---|---|
 | `open` | the page's main content | yes |
-| `paywall-stripped` | the page declared paywalled sections; they were removed | the free part only |
-| `paywall-withheld` | the page declared itself not free without naming sections | none; metadata kept |
+| `paywall-stripped` | the page declared paywalled sections; they were removed, and full-text fields dropped from its structured data | the free part only |
+| `paywall-withheld` | the page declared itself not free, without naming sections that can be located exactly | none; metadata kept, full-text fields dropped |
 | `ai-use-withheld` | the response's `Content-Usage` header says no to AI use | none |
 | `blocked` | a bot-protection challenge or a payment wall; not bypassed | none |
 | `http-error` | the server answered with an error status | none |

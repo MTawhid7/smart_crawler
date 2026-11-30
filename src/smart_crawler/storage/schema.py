@@ -31,4 +31,12 @@ MIGRATIONS: tuple[str, ...] = (
         json TEXT NOT NULL
     );
     """,
+    # 2: per-host history, so the loophole guard and rate limits hold across processes.
+    """
+    ALTER TABLE policy_decisions ADD COLUMN host TEXT;
+    ALTER TABLE policy_decisions ADD COLUMN decided_ts REAL;
+    ALTER TABLE policy_decisions ADD COLUMN requested_class TEXT;
+    ALTER TABLE policy_decisions ADD COLUMN hop INTEGER NOT NULL DEFAULT 0;
+    CREATE INDEX policy_decisions_by_host ON policy_decisions(host, decided_ts);
+    """,
 )

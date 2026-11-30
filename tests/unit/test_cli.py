@@ -6,7 +6,7 @@ import pytest
 
 from smart_crawler.domain import Document
 from smart_crawler.interfaces.cli import main
-from smart_crawler.orchestration import Acquirer
+from smart_crawler.orchestration import Acquirer, ConfigError
 from smart_crawler.settings import Settings
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "html"
@@ -81,3 +81,35 @@ def test_fetch_failure_exits_4(run_cli: Callable[..., tuple[int, str, str]]) -> 
     code, _, err = run_cli(["fetch", URL], page=fail)
     assert code == 4
     assert "network" in err
+
+
+def test_unexpected_error_exits_1_without_traceback(capsys: pytest.CaptureFixture[str]) -> None:
+    async def broken(settings: Settings) -> Acquirer:
+        raise RuntimeError("boom")
+
+    env = {"SMART_CRAWLER_CONTACT_URL": CONTACT}
+    assert main(["fetch", URL], env=env, open_acquirer=broken) == 1
+    err = capsys.readouterr().err
+    assert "internal error" in err
+    assert "boom" in err
+    assert "Traceback" not in err
+
+
+def test_env_file_is_read_from_the_working_directory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("SMART_CRAWLER_CONTACT_URL", raising=False)
+    monkeypatch.delenv("SMART_CRAWLER_DATA_DIR", raising=False)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".env").write_text(
+        "SMART_CRAWLER_CONTACT_URL=https://github.com/example-org/from-cwd\n"
+        f"SMART_CRAWLER_DATA_DIR={tmp_path / 'store'}\n"
+    )
+    seen: list[Settings] = []
+
+    async def capture(settings: Settings) -> Acquirer:
+        seen.append(settings)
+        raise ConfigError("stop here")
+
+    assert main(["fetch", URL], open_acquirer=capture) == 2
+    assert seen[0].contact_url == "https://github.com/example-org/from-cwd"

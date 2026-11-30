@@ -1,5 +1,7 @@
 import asyncio
 import gzip
+import tracemalloc
+import zlib
 from collections.abc import AsyncIterator
 
 import httpx
@@ -10,6 +12,11 @@ from smart_crawler.fetch.http import FetchError, HttpFetcher, Limits
 from smart_crawler.policy.network import Resolver, UnsafeTarget
 
 UA = "SmartCrawler/0.1.0 (+https://github.com/example-org/smart-crawler)"
+
+
+def streamed(body: bytes, headers: dict[str, str] | None = None) -> httpx.Response:
+    """A response whose body arrives as a stream, as from the network (not pre-read)."""
+    return httpx.Response(200, headers=headers or {}, stream=httpx.ByteStream(body))
 
 
 def redirect(location: str, status: int = 301) -> httpx.Response:
@@ -123,11 +130,7 @@ async def test_truncate_mode_returns_prefix(site, public_resolver) -> None:
 async def test_gzip_bomb_is_stopped(site, public_resolver) -> None:
     bomb = gzip.compress(b"\0" * (5 * 2**20))
     transport = site(
-        {
-            "https://site.test/": lambda request: httpx.Response(
-                200, headers={"Content-Encoding": "gzip"}, content=bomb
-            )
-        }
+        {"https://site.test/": lambda request: streamed(bomb, {"Content-Encoding": "gzip"})}
     )
     with pytest.raises(FetchError) as caught:
         await fetcher_for(transport, public_resolver).get("https://site.test/", max_bytes=10_000)
@@ -180,3 +183,138 @@ async def test_verify_peer_fails_closed_without_peer_info(site, public_resolver)
     assert fetcher.verify_peer is True
     with pytest.raises(UnsafeTarget, match="peer address unavailable"):
         await fetcher.get("https://site.test/")
+
+
+# --- hardening after the final review ---------------------------------------
+
+
+async def test_redirect_to_malformed_host_is_bad_redirect(site, public_resolver) -> None:
+    transport = site({"https://site.test/a": redirect("http://[evil/")})
+    with pytest.raises(FetchError) as caught:
+        await fetcher_for(transport, public_resolver).get("https://site.test/a")
+    assert caught.value.reason == "bad_redirect"
+
+
+async def test_accept_encoding_is_explicit(site, public_resolver) -> None:
+    transport = site({"https://site.test/": httpx.Response(200, text="ok")})
+    await fetcher_for(transport, public_resolver).get("https://site.test/")
+    assert transport.requests[0].headers["Accept-Encoding"] == "gzip, deflate"
+
+
+@pytest.mark.parametrize("coding", ["gzip", "deflate", "raw-deflate"])
+async def test_compressed_bodies_are_decoded(site, public_resolver, coding: str) -> None:
+    text = b"hello compressed world " * 100
+    if coding == "gzip":
+        payload = gzip.compress(text)
+    else:
+        wbits = zlib.MAX_WBITS if coding == "deflate" else -zlib.MAX_WBITS
+        compressor = zlib.compressobj(wbits=wbits)
+        payload = compressor.compress(text) + compressor.flush()
+    header = "gzip" if coding == "gzip" else "deflate"
+    transport = site(
+        {"https://site.test/": lambda request: streamed(payload, {"Content-Encoding": header})}
+    )
+    result = await fetcher_for(transport, public_resolver).get("https://site.test/")
+    assert result.body == text
+
+
+async def test_stacked_content_encoding_is_rejected(site, public_resolver) -> None:
+    payload = gzip.compress(gzip.compress(b"\0" * 2**20))
+    transport = site(
+        {
+            "https://site.test/": lambda request: streamed(
+                payload, {"Content-Encoding": "gzip, gzip"}
+            )
+        }
+    )
+    with pytest.raises(FetchError) as caught:
+        await fetcher_for(transport, public_resolver).get("https://site.test/")
+    assert caught.value.reason == "unsupported_encoding"
+
+
+class ChunkedStream(httpx.AsyncByteStream):
+    def __init__(self, payload: bytes, size: int = 64 * 1024) -> None:
+        self._payload = payload
+        self._size = size
+
+    async def __aiter__(self) -> AsyncIterator[bytes]:
+        for start in range(0, len(self._payload), self._size):
+            yield self._payload[start : start + self._size]
+
+
+def gzip_of_zeros(megabytes: int) -> bytes:
+    compressor = zlib.compressobj(wbits=16 + zlib.MAX_WBITS)
+    block = b"\0" * 2**20
+    parts = [compressor.compress(block) for _ in range(megabytes)]
+    return b"".join(parts) + compressor.flush()
+
+
+async def test_streamed_gzip_bomb_memory_is_bounded(site, public_resolver) -> None:
+    payload = gzip_of_zeros(400)  # ~400 KB on the wire, 400 MiB inflated
+    transport = site(
+        {
+            "https://site.test/": lambda request: httpx.Response(
+                200, headers={"Content-Encoding": "gzip"}, stream=ChunkedStream(payload)
+            )
+        }
+    )
+    fetcher = fetcher_for(transport, public_resolver)
+    tracemalloc.start()
+    try:
+        with pytest.raises(FetchError) as caught:
+            await fetcher.get("https://site.test/")
+        _, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    assert caught.value.reason == "too_large"
+    assert peak < 40 * 2**20
+
+
+class FakeNetworkStream:
+    def __init__(self, address: tuple[str, int]) -> None:
+        self._address = address
+
+    def get_extra_info(self, name: str) -> object:
+        return self._address if name == "server_addr" else None
+
+
+async def test_private_peer_in_response_is_unsafe(site, public_resolver) -> None:
+    transport = site(
+        {
+            "https://site.test/": lambda request: httpx.Response(
+                200, text="ok", extensions={"network_stream": FakeNetworkStream(("10.0.0.1", 443))}
+            )
+        }
+    )
+    fetcher = HttpFetcher(UA, transport=transport, resolver=public_resolver, verify_peer=True)
+    with pytest.raises(UnsafeTarget):
+        await fetcher.get("https://site.test/")
+
+
+async def test_connect_time_check_sends_nothing_to_a_rebound_address(public_resolver) -> None:
+    received: list[bytes] = []
+
+    async def handle(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        try:
+            data = await asyncio.wait_for(reader.readuntil(b"\r\n\r\n"), timeout=2)
+            received.append(data)
+            writer.write(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok")
+            await writer.drain()
+        except (asyncio.IncompleteReadError, TimeoutError, ConnectionError):
+            pass
+        finally:
+            writer.close()
+
+    server = await asyncio.start_server(handle, "127.0.0.1", 0)
+    port = server.sockets[0].getsockname()[1]
+    # The fake resolver says "public"; the real connection lands on 127.0.0.1,
+    # as with DNS rebinding.
+    fetcher = HttpFetcher(UA, resolver=public_resolver, verify_peer=True)
+    try:
+        with pytest.raises(UnsafeTarget):
+            await fetcher.get(f"http://localhost:{port}/secret")
+    finally:
+        await fetcher.aclose()
+        server.close()
+        await server.wait_closed()
+    assert received == []

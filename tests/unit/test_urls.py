@@ -48,3 +48,9 @@ def test_origin_host_and_robots_url() -> None:
 def test_normalization_is_idempotent() -> None:
     url = "HTTPS://Example.org/a/../%7eb?q=1#x"
     assert normalize_url(normalize_url(url)) == normalize_url(url)
+
+
+@pytest.mark.parametrize("bad", ["http://[x]/", "http://[::1/", "https://[evil/path"])
+def test_malformed_bracketed_host_is_invalid(bad: str) -> None:
+    with pytest.raises(InvalidUrl):
+        normalize_url(bad)

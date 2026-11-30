@@ -13,7 +13,13 @@ from smart_crawler.process.decode import decode_html
 from smart_crawler.process.language import LanguageSource, detect_language
 from smart_crawler.process.links import extract_outlinks
 from smart_crawler.process.metadata import PageMetadata, extract_metadata
-from smart_crawler.process.paywall import find_paywall, strip_paywalled
+from smart_crawler.process.paywall import (
+    find_paywall,
+    redact_text_fields,
+    remove_embedded_jsonld,
+    selectors_usable,
+    strip_paywalled,
+)
 from smart_crawler.process.render import extract_main_xml, render_main_content
 from smart_crawler.process.structured import extract_structured
 
@@ -57,10 +63,19 @@ def process_html(body: bytes, *, url: str, content_type: str | None) -> Processe
     metadata = extract_metadata(tree, text, url, structured)
     html_lang = tree.get("lang")
 
-    paywall = find_paywall(structured.jsonld)
+    paywall = find_paywall([*structured.jsonld, *structured.microdata])
     markdown = ""
     blocks: list[Block] = []
-    if paywall.paywalled and not paywall.selectors:
+    if paywall.paywalled:
+        # The paywall rule (ADR 0008) fails closed: paywalled text must not survive
+        # in structured data either, and if the declared paywalled sections cannot
+        # be located exactly, no text is extracted at all.
+        structured = StructuredData(
+            jsonld=redact_text_fields(structured.jsonld),
+            microdata=redact_text_fields(structured.microdata),
+            opengraph=structured.opengraph,
+        )
+    if paywall.paywalled and not (paywall.selectors and selectors_usable(paywall.selectors)):
         access = Access.PAYWALL_WITHHELD
     else:
         source = text
@@ -68,6 +83,7 @@ def process_html(body: bytes, *, url: str, content_type: str | None) -> Processe
         if paywall.paywalled:
             stripped = _parse(text)
             strip_paywalled(stripped, paywall.selectors)
+            remove_embedded_jsonld(stripped)
             source = lxml.html.tostring(stripped, encoding="unicode")
             access = Access.PAYWALL_STRIPPED
         xml = extract_main_xml(source, url)
