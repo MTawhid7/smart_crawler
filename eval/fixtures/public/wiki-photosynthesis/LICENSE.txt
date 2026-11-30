@@ -1,0 +1,5 @@
+License: CC-BY-SA-4.0
+Source: https://en.wikipedia.org/wiki/Photosynthesis
+Attribution: Wikipedia contributors
+Retrieved: 2026-11-30
+Recorded by Smart Crawler's scripts/record_fixtures.py for evaluation; the bodies are stored exactly as the server sent them.

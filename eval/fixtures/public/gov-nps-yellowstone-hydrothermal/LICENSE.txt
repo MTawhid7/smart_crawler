@@ -1,0 +1,5 @@
+License: public-domain
+Source: https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm
+Attribution: National Park Service
+Retrieved: 2026-11-30
+Recorded by Smart Crawler's scripts/record_fixtures.py for evaluation; the bodies are stored exactly as the server sent them.

@@ -1,0 +1,5 @@
+License: PSF-2.0
+Source: https://docs.python.org/3/library/asyncio-task.html
+Attribution: Python Software Foundation
+Retrieved: 2026-11-30
+Recorded by Smart Crawler's scripts/record_fixtures.py for evaluation; the bodies are stored exactly as the server sent them.

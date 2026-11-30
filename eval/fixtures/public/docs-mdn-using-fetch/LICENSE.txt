@@ -1,0 +1,5 @@
+License: CC-BY-SA-2.5
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+Attribution: Mozilla Contributors
+Retrieved: 2026-11-30
+Recorded by Smart Crawler's scripts/record_fixtures.py for evaluation; the bodies are stored exactly as the server sent them.

@@ -1,0 +1,81 @@
+{
+  "case_id": "docs-kubernetes-pods",
+  "recorded_at": "2026-11-30T14:41:15.092440Z",
+  "user_agent": "SmartCrawler/0.1.0 (+https://github.com/MTawhid7/smart_crawler)",
+  "exchanges": [
+    {
+      "url": "https://kubernetes.io/robots.txt",
+      "status": 200,
+      "headers": [
+        [
+          "age",
+          "0"
+        ],
+        [
+          "cache-control",
+          "public,max-age=0,must-revalidate"
+        ],
+        [
+          "content-length",
+          "148"
+        ],
+        [
+          "content-type",
+          "text/plain; charset=UTF-8"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:41:14 GMT"
+        ],
+        [
+          "etag",
+          "\"b18676f7a6b6b1befa66e2e2bc8d9292-ssl\""
+        ],
+        [
+          "server",
+          "Netlify"
+        ]
+      ],
+      "body": "001.bin"
+    },
+    {
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+      "status": 200,
+      "headers": [
+        [
+          "age",
+          "0"
+        ],
+        [
+          "cache-control",
+          "public,max-age=0,must-revalidate"
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "content-type",
+          "text/html; charset=UTF-8"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:41:14 GMT"
+        ],
+        [
+          "etag",
+          "W/\"792f8533ada05ffa8d59cbe94a27407f-ssl\""
+        ],
+        [
+          "server",
+          "Netlify"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ]
+      ],
+      "body": "002.bin"
+    }
+  ]
+}

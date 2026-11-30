@@ -1,0 +1,96 @@
+{
+  "case_id": "listing-data-gov-earthquake",
+  "recorded_at": "2026-11-30T14:41:31.469398Z",
+  "user_agent": "SmartCrawler/0.1.0 (+https://github.com/MTawhid7/smart_crawler)",
+  "exchanges": [
+    {
+      "url": "https://catalog.data.gov/robots.txt",
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "text/plain; charset=utf-8"
+        ],
+        [
+          "content-length",
+          "157"
+        ],
+        [
+          "last-modified",
+          "Tue, 24 Nov 2026 15:41:30 GMT"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:06:41 GMT"
+        ],
+        [
+          "etag",
+          "\"6b05b02a-9d\""
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "age",
+          "2539"
+        ]
+      ],
+      "body": "001.bin"
+    },
+    {
+      "url": "https://catalog.data.gov/dataset/?q=earthquake",
+      "status": 301,
+      "headers": [
+        [
+          "content-type",
+          "text/html"
+        ],
+        [
+          "content-length",
+          "162"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:41:30 GMT"
+        ],
+        [
+          "location",
+          "/"
+        ]
+      ],
+      "body": "002.bin"
+    },
+    {
+      "url": "https://catalog.data.gov/",
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:11:02 GMT"
+        ],
+        [
+          "cache-control",
+          "public, max-age=3600, must-revalidate"
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "vary",
+          "Accept-Encoding,Cookie"
+        ],
+        [
+          "age",
+          "1828"
+        ]
+      ],
+      "body": "003.bin"
+    }
+  ]
+}

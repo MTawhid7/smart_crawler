@@ -1,0 +1,81 @@
+{
+  "case_id": "gov-nps-yellowstone-hydrothermal",
+  "recorded_at": "2026-11-30T14:42:14.312194Z",
+  "user_agent": "SmartCrawler/0.1.0 (+https://github.com/MTawhid7/smart_crawler)",
+  "exchanges": [
+    {
+      "url": "https://www.nps.gov/robots.txt",
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "text/plain"
+        ],
+        [
+          "content-length",
+          "138"
+        ],
+        [
+          "date",
+          "Tue, 10 Nov 2026 06:49:03 GMT"
+        ],
+        [
+          "server",
+          "NPS.gov"
+        ],
+        [
+          "last-modified",
+          "Thu, 27 Mar 2025 15:58:57 GMT"
+        ],
+        [
+          "etag",
+          "\"8dfeb825319fdb1:0-gzip\""
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "age",
+          "1756390"
+        ]
+      ],
+      "body": "001.bin"
+    },
+    {
+      "url": "https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm",
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "text/html;charset=UTF-8"
+        ],
+        [
+          "date",
+          "Mon, 09 Nov 2026 18:59:40 GMT"
+        ],
+        [
+          "server",
+          "NPS.gov"
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "age",
+          "1798954"
+        ]
+      ],
+      "body": "002.bin"
+    }
+  ]
+}

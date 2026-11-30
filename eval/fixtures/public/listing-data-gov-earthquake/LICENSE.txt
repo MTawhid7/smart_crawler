@@ -1,0 +1,5 @@
+License: public-domain
+Source: https://catalog.data.gov/dataset/?q=earthquake
+Attribution: U.S. General Services Administration (Data.gov)
+Retrieved: 2026-11-30
+Recorded by Smart Crawler's scripts/record_fixtures.py for evaluation; the bodies are stored exactly as the server sent them.

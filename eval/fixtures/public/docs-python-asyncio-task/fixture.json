@@ -1,0 +1,93 @@
+{
+  "case_id": "docs-python-asyncio-task",
+  "recorded_at": "2026-11-30T14:41:13.539092Z",
+  "user_agent": "SmartCrawler/0.1.0 (+https://github.com/MTawhid7/smart_crawler)",
+  "exchanges": [
+    {
+      "url": "https://docs.python.org/robots.txt",
+      "status": 200,
+      "headers": [
+        [
+          "content-length",
+          "221"
+        ],
+        [
+          "server",
+          "nginx"
+        ],
+        [
+          "content-type",
+          "text/plain"
+        ],
+        [
+          "last-modified",
+          "Mon, 30 Nov 2026 14:41:05 GMT"
+        ],
+        [
+          "etag",
+          "\"6b0d8b01-205\""
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "age",
+          "0"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:41:12 GMT"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ]
+      ],
+      "body": "001.bin"
+    },
+    {
+      "url": "https://docs.python.org/3/library/asyncio-task.html",
+      "status": 200,
+      "headers": [
+        [
+          "content-length",
+          "25741"
+        ],
+        [
+          "server",
+          "nginx"
+        ],
+        [
+          "content-type",
+          "text/html"
+        ],
+        [
+          "last-modified",
+          "Mon, 30 Nov 2026 13:03:54 GMT"
+        ],
+        [
+          "etag",
+          "\"6b0d743a-2b43d\""
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "age",
+          "2530"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:41:12 GMT"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ]
+      ],
+      "body": "002.bin"
+    }
+  ]
+}

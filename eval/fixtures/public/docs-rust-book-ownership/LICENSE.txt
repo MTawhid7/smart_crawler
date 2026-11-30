@@ -1,0 +1,5 @@
+License: MIT OR Apache-2.0
+Source: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html
+Attribution: The Rust Project Developers
+Retrieved: 2026-11-30
+Recorded by Smart Crawler's scripts/record_fixtures.py for evaluation; the bodies are stored exactly as the server sent them.

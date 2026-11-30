@@ -1,0 +1,97 @@
+{
+  "case_id": "wiki-ada-lovelace",
+  "recorded_at": "2026-11-30T14:41:52.118084Z",
+  "user_agent": "SmartCrawler/0.1.0 (+https://github.com/MTawhid7/smart_crawler)",
+  "exchanges": [
+    {
+      "url": "https://en.wikipedia.org/robots.txt",
+      "status": 200,
+      "headers": [
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:12:06 GMT"
+        ],
+        [
+          "cache-control",
+          "s-maxage=3600, must-revalidate, max-age=0"
+        ],
+        [
+          "server",
+          "ATS/9.2.16"
+        ],
+        [
+          "last-modified",
+          "Fri, 30 Oct 2026 13:58:26 GMT"
+        ],
+        [
+          "content-type",
+          "text/plain; charset=utf-8"
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "age",
+          "1785"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "content-length",
+          "5283"
+        ]
+      ],
+      "body": "001.bin"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+      "status": 200,
+      "headers": [
+        [
+          "date",
+          "Sun, 29 Nov 2026 21:17:43 GMT"
+        ],
+        [
+          "server",
+          "ATS/9.2.16"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "last-modified",
+          "Fri, 27 Nov 2026 19:00:09 GMT"
+        ],
+        [
+          "content-type",
+          "text/html; charset=UTF-8"
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "age",
+          "62647"
+        ],
+        [
+          "cache-control",
+          "private, s-maxage=0, max-age=0, must-revalidate, no-transform"
+        ],
+        [
+          "vary",
+          "Accept-Encoding,X-Subdomain,Cookie,Authorization,User-Agent"
+        ],
+        [
+          "content-length",
+          "132058"
+        ]
+      ],
+      "body": "002.bin"
+    }
+  ]
+}

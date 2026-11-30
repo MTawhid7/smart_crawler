@@ -10,7 +10,7 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/news-npr-billionaire-medical-lab/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:08.804757Z'
   gold: eval/gold/news-npr-billionaire-medical-lab.yaml
   attribution: ''
   notes: ''
@@ -26,7 +26,7 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/news-guardian-gene-test-cancers/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:09.365202Z'
   gold: eval/gold/news-guardian-gene-test-cancers.yaml
   attribution: ''
   notes: ''
@@ -42,7 +42,7 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/news-bbc-science-article/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:09.621990Z'
   gold: eval/gold/news-bbc-science-article.yaml
   attribution: ''
   notes: ''
@@ -58,13 +58,13 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/news-conversation-animal-language/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:10.541864Z'
   gold: eval/gold/news-conversation-animal-language.yaml
   attribution: ''
   notes: The Conversation publishes under CC BY-ND 4.0; kept local because the page around the article
     is not covered.
-- id: news-ars-peatlands
-  url: https://arstechnica.com/science/2026/11/draining-peatlands-is-responsible-for-a-few-percent-of-our-global-warming/
+- id: news-sciencedaily-release
+  url: https://www.sciencedaily.com/releases/2026/11/261130004241.htm
   page_type: news
   operations:
   - fetch
@@ -74,11 +74,11 @@
   license: unknown
   redistributable: false
   synthetic: false
-  fixture: eval/fixtures/local/news-ars-peatlands/
-  recorded_at: null
-  gold: eval/gold/news-ars-peatlands.yaml
+  fixture: eval/fixtures/local/news-sciencedaily-release/
+  recorded_at: '2026-11-30T14:44:43.543641Z'
+  gold: eval/gold/news-sciencedaily-release.yaml
   attribution: ''
-  notes: ''
+  notes: Replaced an Ars Technica article, which answered our bot with HTTP 405 on 2026-11-30.
 - id: docs-python-asyncio-task
   url: https://docs.python.org/3/library/asyncio-task.html
   page_type: documentation
@@ -90,7 +90,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/docs-python-asyncio-task/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:13.539092Z'
   gold: eval/gold/docs-python-asyncio-task.yaml
   attribution: Python Software Foundation
   notes: ''
@@ -105,7 +105,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/docs-mdn-using-fetch/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:13.982267Z'
   gold: eval/gold/docs-mdn-using-fetch.yaml
   attribution: Mozilla Contributors
   notes: ''
@@ -120,7 +120,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/docs-kubernetes-pods/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:15.092440Z'
   gold: eval/gold/docs-kubernetes-pods.yaml
   attribution: The Kubernetes Authors
   notes: ''
@@ -135,7 +135,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/docs-rust-book-ownership/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:15.326389Z'
   gold: eval/gold/docs-rust-book-ownership.yaml
   attribution: The Rust Project Developers
   notes: ''
@@ -150,7 +150,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/docs-sqlite-wal/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:17.756052Z'
   gold: eval/gold/docs-sqlite-wal.yaml
   attribution: The SQLite developers
   notes: ''
@@ -192,7 +192,7 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/spa-mastodon-profile/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:18.190875Z'
   gold: eval/gold/spa-mastodon-profile.yaml
   attribution: ''
   notes: Mastodon's web client renders posts with JavaScript.
@@ -206,7 +206,7 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/spa-bluesky-profile/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:19.858923Z'
   gold: eval/gold/spa-bluesky-profile.yaml
   attribution: ''
   notes: The Bluesky web app renders posts with JavaScript.
@@ -221,7 +221,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/listing-nasa-planets/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:20.350460Z'
   gold: eval/gold/listing-nasa-planets.yaml
   attribution: NASA
   notes: The v0 prototype's only real crawl started here.
@@ -236,7 +236,7 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/listing-books-toscrape/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:25.611941Z'
   gold: eval/gold/listing-books-toscrape.yaml
   attribution: ''
   notes: A sandbox site built for scraping practice.
@@ -251,7 +251,7 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/listing-hacker-news-front/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:28.367090Z'
   gold: eval/gold/listing-hacker-news-front.yaml
   attribution: ''
   notes: ''
@@ -266,7 +266,7 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/listing-arxiv-cs-ir-recent/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:28.873677Z'
   gold: eval/gold/listing-arxiv-cs-ir-recent.yaml
   attribution: ''
   notes: ''
@@ -281,7 +281,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/listing-data-gov-earthquake/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:31.469398Z'
   gold: eval/gold/listing-data-gov-earthquake.yaml
   attribution: U.S. General Services Administration (Data.gov)
   notes: ''
@@ -296,7 +296,7 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/product-books-toscrape-item/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:35.703095Z'
   gold: eval/gold/product-books-toscrape-item.yaml
   attribution: ''
   notes: ''
@@ -311,7 +311,7 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/product-pypi-httpx/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:37.278549Z'
   gold: eval/gold/product-pypi-httpx.yaml
   attribution: ''
   notes: ''
@@ -326,7 +326,7 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/product-openlibrary-work/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:42.254193Z'
   gold: eval/gold/product-openlibrary-work.yaml
   attribution: ''
   notes: ''
@@ -341,12 +341,12 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/product-wikidata-jupiter/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:45.252687Z'
   gold: eval/gold/product-wikidata-jupiter.yaml
   attribution: Wikidata contributors
   notes: 'An entity page: structured statements, CC0.'
-- id: forum-stackoverflow-yield
-  url: https://stackoverflow.com/questions/231767/what-does-the-yield-keyword-do-in-python
+- id: forum-lobsters-roc-release
+  url: https://lobste.rs/s/bbo39t/roc_version_0_1_0_eight_years_making
   page_type: forum
   operations:
   - fetch
@@ -355,11 +355,12 @@
   license: unknown
   redistributable: false
   synthetic: false
-  fixture: eval/fixtures/local/forum-stackoverflow-yield/
-  recorded_at: null
-  gold: eval/gold/forum-stackoverflow-yield.yaml
+  fixture: eval/fixtures/local/forum-lobsters-roc-release/
+  recorded_at: '2026-11-30T14:44:44.726621Z'
+  gold: eval/gold/forum-lobsters-roc-release.yaml
   attribution: ''
-  notes: ''
+  notes: Replaced a Stack Overflow question, which served a Cloudflare challenge to our bot on 2026-11-30
+    (recorded as blocked, not bypassed).
 - id: forum-hacker-news-thread
   url: https://news.ycombinator.com/item?id=8863
   page_type: forum
@@ -371,7 +372,7 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/forum-hacker-news-thread/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:46.747897Z'
   gold: eval/gold/forum-hacker-news-thread.yaml
   attribution: ''
   notes: A long-lived thread with nested comments.
@@ -386,7 +387,7 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/forum-python-discourse-json-streaming/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:48.112331Z'
   gold: eval/gold/forum-python-discourse-json-streaming.yaml
   attribution: ''
   notes: ''
@@ -402,7 +403,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/wiki-jupiter/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:49.671674Z'
   gold: eval/gold/wiki-jupiter.yaml
   attribution: Wikipedia contributors
   notes: ''
@@ -418,7 +419,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/wiki-photosynthesis/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:51.078998Z'
   gold: eval/gold/wiki-photosynthesis.yaml
   attribution: Wikipedia contributors
   notes: ''
@@ -434,7 +435,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/wiki-ada-lovelace/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:52.118084Z'
   gold: eval/gold/wiki-ada-lovelace.yaml
   attribution: Wikipedia contributors
   notes: ''
@@ -450,7 +451,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/wiki-list-of-largest-cities/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:53.074022Z'
   gold: eval/gold/wiki-list-of-largest-cities.yaml
   attribution: Wikipedia contributors
   notes: Table-heavy.
@@ -465,7 +466,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/gov-nasa-jupiter-facts/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:41:53.512275Z'
   gold: eval/gold/gov-nasa-jupiter-facts.yaml
   attribution: NASA
   notes: ''
@@ -480,7 +481,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/gov-usgs-earthquake-magnitude/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:42:13.351555Z'
   gold: eval/gold/gov-usgs-earthquake-magnitude.yaml
   attribution: U.S. Geological Survey
   notes: ''
@@ -495,7 +496,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/gov-nps-yellowstone-hydrothermal/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:42:14.312194Z'
   gold: eval/gold/gov-nps-yellowstone-hydrothermal.yaml
   attribution: National Park Service
   notes: ''
@@ -510,7 +511,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/gov-weather-lightning-science/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:42:15.652263Z'
   gold: eval/gold/gov-weather-lightning-science.yaml
   attribution: NOAA National Weather Service
   notes: ''
@@ -525,7 +526,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/pdf-nist-ai-rmf/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:42:19.090692Z'
   gold: eval/gold/pdf-nist-ai-rmf.yaml
   attribution: National Institute of Standards and Technology
   notes: ''
@@ -540,10 +541,10 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/pdf-arxiv-craw4llm/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:42:19.553567Z'
   gold: eval/gold/pdf-arxiv-craw4llm.yaml
   attribution: ''
-  notes: License to be confirmed when recorded; public only if CC BY.
+  notes: 'Kept local: the paper''s license was not checked.'
 - id: pdf-arxiv-dpo
   url: https://arxiv.org/pdf/2305.18290
   page_type: pdf
@@ -555,12 +556,13 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/pdf-arxiv-dpo/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:42:20.625906Z'
   gold: eval/gold/pdf-arxiv-dpo.yaml
   attribution: ''
-  notes: 'Equation-heavy LaTeX: the case the owner wants Docling for.'
+  notes: 'Kept local: the paper''s license was not checked. Equation-heavy LaTeX: the case the owner wants
+    Docling for.'
 - id: pdf-nasa-scanned-report
-  url: https://ntrs.nasa.gov/citations/19660015575
+  url: https://ntrs.nasa.gov/api/citations/19650024244/downloads/19650024244.pdf
   page_type: pdf
   operations:
   - fetch
@@ -570,10 +572,10 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/pdf-nasa-scanned-report/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:45:22.524678Z'
   gold: eval/gold/pdf-nasa-scanned-report.yaml
   attribution: NASA
-  notes: A scanned 1960s report (needs OCR); URL confirmed when recorded.
+  notes: Lunar landing and site selection study (1965), a scanned NASA report that needs OCR.
 - id: long-paul-graham-great-work
   url: https://paulgraham.com/greatwork.html
   page_type: long-form
@@ -585,12 +587,12 @@
   redistributable: false
   synthetic: false
   fixture: eval/fixtures/local/long-paul-graham-great-work/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:42:25.083338Z'
   gold: eval/gold/long-paul-graham-great-work.yaml
   attribution: ''
   notes: ''
 - id: long-wikisource-time-machine
-  url: https://en.wikisource.org/wiki/The_Time_Machine_(Wells)/Chapter_1
+  url: https://en.wikisource.org/wiki/The_Time_Machine_(Heinemann_text)/Chapter_3
   page_type: long-form
   operations:
   - fetch
@@ -600,7 +602,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/long-wikisource-time-machine/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:44:49.980582Z'
   gold: eval/gold/long-wikisource-time-machine.yaml
   attribution: Wikisource contributors; text by H. G. Wells (public domain)
   notes: ''
@@ -615,10 +617,10 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/long-gwern-scaling-hypothesis/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:42:30.264102Z'
   gold: eval/gold/long-gwern-scaling-hypothesis.yaml
   attribution: Gwern Branwen
-  notes: ''
+  notes: Served as text/markdown to our bot on 2026-11-30; its gold waits for Markdown processing.
 - id: synthetic-robots-disallow-all
   url: https://robots-disallow.synthetic.example/articles/tide-pools
   page_type: robots
@@ -702,7 +704,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/nonen-wiki-de-jupiter/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:42:33.263065Z'
   gold: eval/gold/nonen-wiki-de-jupiter.yaml
   attribution: Wikipedia contributors
   notes: ''
@@ -716,7 +718,7 @@
   redistributable: true
   synthetic: false
   fixture: eval/fixtures/public/nonen-wiki-ja-jupiter/
-  recorded_at: null
+  recorded_at: '2026-11-30T14:42:34.465674Z'
   gold: eval/gold/nonen-wiki-ja-jupiter.yaml
   attribution: Wikipedia contributors
   notes: ''

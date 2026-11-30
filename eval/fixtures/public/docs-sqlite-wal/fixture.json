@@ -1,0 +1,69 @@
+{
+  "case_id": "docs-sqlite-wal",
+  "recorded_at": "2026-11-30T14:41:17.756052Z",
+  "user_agent": "SmartCrawler/0.1.0 (+https://github.com/MTawhid7/smart_crawler)",
+  "exchanges": [
+    {
+      "url": "https://www.sqlite.org/robots.txt",
+      "status": 200,
+      "headers": [
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:41:16 GMT"
+        ],
+        [
+          "last-modified",
+          "Fri, 06 Feb 2026 18:10:21 GMT"
+        ],
+        [
+          "cache-control",
+          "max-age=120"
+        ],
+        [
+          "etag",
+          "\"m69862e8ds64\""
+        ],
+        [
+          "content-type",
+          "text/plain; charset=utf-8"
+        ],
+        [
+          "content-length",
+          "100"
+        ]
+      ],
+      "body": "001.bin"
+    },
+    {
+      "url": "https://www.sqlite.org/wal.html",
+      "status": 200,
+      "headers": [
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:41:17 GMT"
+        ],
+        [
+          "last-modified",
+          "Sun, 29 Nov 2026 00:46:49 GMT"
+        ],
+        [
+          "cache-control",
+          "max-age=120"
+        ],
+        [
+          "etag",
+          "\"m6b0b75f9sa49f\""
+        ],
+        [
+          "content-type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "content-length",
+          "42143"
+        ]
+      ],
+      "body": "002.bin"
+    }
+  ]
+}

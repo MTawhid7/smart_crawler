@@ -1,0 +1,81 @@
+{
+  "case_id": "gov-weather-lightning-science",
+  "recorded_at": "2026-11-30T14:42:15.652263Z",
+  "user_agent": "SmartCrawler/0.1.0 (+https://github.com/MTawhid7/smart_crawler)",
+  "exchanges": [
+    {
+      "url": "https://www.weather.gov/robots.txt",
+      "status": 404,
+      "headers": [
+        [
+          "server",
+          "Apache"
+        ],
+        [
+          "content-type",
+          "text/html; charset=UTF-8"
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "content-length",
+          "5564"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "cache-control",
+          "private, max-age=600"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:42:15 GMT"
+        ]
+      ],
+      "body": "001.bin"
+    },
+    {
+      "url": "https://www.weather.gov/safety/lightning-science-overview",
+      "status": 200,
+      "headers": [
+        [
+          "server",
+          "Apache"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "content-length",
+          "5653"
+        ],
+        [
+          "content-type",
+          "text/html; charset=UTF-8"
+        ],
+        [
+          "cache-control",
+          "max-age=180"
+        ],
+        [
+          "expires",
+          "Mon, 30 Nov 2026 14:45:15 GMT"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:42:15 GMT"
+        ]
+      ],
+      "body": "002.bin"
+    }
+  ]
+}

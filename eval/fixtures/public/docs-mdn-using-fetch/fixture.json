@@ -1,0 +1,109 @@
+{
+  "case_id": "docs-mdn-using-fetch",
+  "recorded_at": "2026-11-30T14:41:13.982267Z",
+  "user_agent": "SmartCrawler/0.1.0 (+https://github.com/MTawhid7/smart_crawler)",
+  "exchanges": [
+    {
+      "url": "https://developer.mozilla.org/robots.txt",
+      "status": 200,
+      "headers": [
+        [
+          "content-length",
+          "109"
+        ],
+        [
+          "expires",
+          "Thu, 26 Nov 2026 10:57:41 GMT"
+        ],
+        [
+          "etag",
+          "\"435773ff2b284f28a3739a24f8d4a849\""
+        ],
+        [
+          "cache-control",
+          "public, max-age=3600"
+        ],
+        [
+          "last-modified",
+          "Tue, 06 Oct 2026 10:58:28 GMT"
+        ],
+        [
+          "content-type",
+          "text/plain"
+        ],
+        [
+          "server",
+          "Google Frontend"
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "age",
+          "943"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:41:13 GMT"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ]
+      ],
+      "body": "001.bin"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "status": 200,
+      "headers": [
+        [
+          "content-length",
+          "27668"
+        ],
+        [
+          "last-modified",
+          "Mon, 30 Nov 2026 00:56:07 GMT"
+        ],
+        [
+          "cache-control",
+          "public, max-age=3600"
+        ],
+        [
+          "etag",
+          "\"62ae227d952a32d4ad472415035d3547\""
+        ],
+        [
+          "server",
+          "Google Frontend"
+        ],
+        [
+          "content-type",
+          "text/html"
+        ],
+        [
+          "expires",
+          "Mon, 30 Nov 2026 03:17:33 GMT"
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "age",
+          "1091"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:41:13 GMT"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ]
+      ],
+      "body": "002.bin"
+    }
+  ]
+}

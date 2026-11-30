@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: http://ntrs.nasa.gov/sitemap.xml

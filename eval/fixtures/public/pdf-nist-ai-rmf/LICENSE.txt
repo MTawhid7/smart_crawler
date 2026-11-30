@@ -1,0 +1,5 @@
+License: public-domain
+Source: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf
+Attribution: National Institute of Standards and Technology
+Retrieved: 2026-11-30
+Recorded by Smart Crawler's scripts/record_fixtures.py for evaluation; the bodies are stored exactly as the server sent them.

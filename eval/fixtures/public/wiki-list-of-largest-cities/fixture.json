@@ -1,0 +1,97 @@
+{
+  "case_id": "wiki-list-of-largest-cities",
+  "recorded_at": "2026-11-30T14:41:53.074022Z",
+  "user_agent": "SmartCrawler/0.1.0 (+https://github.com/MTawhid7/smart_crawler)",
+  "exchanges": [
+    {
+      "url": "https://en.wikipedia.org/robots.txt",
+      "status": 200,
+      "headers": [
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:12:06 GMT"
+        ],
+        [
+          "cache-control",
+          "s-maxage=3600, must-revalidate, max-age=0"
+        ],
+        [
+          "server",
+          "ATS/9.2.16"
+        ],
+        [
+          "last-modified",
+          "Fri, 30 Oct 2026 13:58:26 GMT"
+        ],
+        [
+          "content-type",
+          "text/plain; charset=utf-8"
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "age",
+          "1786"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "content-length",
+          "5283"
+        ]
+      ],
+      "body": "001.bin"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+      "status": 200,
+      "headers": [
+        [
+          "date",
+          "Mon, 30 Nov 2026 06:01:27 GMT"
+        ],
+        [
+          "server",
+          "mw-web.eqiad.next-76f675946d-njvsr"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "last-modified",
+          "Mon, 30 Nov 2026 05:52:08 GMT"
+        ],
+        [
+          "content-type",
+          "text/html; charset=UTF-8"
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "age",
+          "31224"
+        ],
+        [
+          "cache-control",
+          "private, s-maxage=0, max-age=0, must-revalidate, no-transform"
+        ],
+        [
+          "vary",
+          "Accept-Encoding,X-Subdomain,Cookie,Authorization,User-Agent"
+        ],
+        [
+          "content-length",
+          "118273"
+        ]
+      ],
+      "body": "002.bin"
+    }
+  ]
+}

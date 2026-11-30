@@ -1,0 +1,73 @@
+{
+  "case_id": "listing-nasa-planets",
+  "recorded_at": "2026-11-30T14:41:20.350460Z",
+  "user_agent": "SmartCrawler/0.1.0 (+https://github.com/MTawhid7/smart_crawler)",
+  "exchanges": [
+    {
+      "url": "https://science.nasa.gov/robots.txt",
+      "status": 200,
+      "headers": [
+        [
+          "server",
+          "nginx"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:41:20 GMT"
+        ],
+        [
+          "content-type",
+          "text/plain; charset=utf-8"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "cache-control",
+          "max-age=300, must-revalidate"
+        ]
+      ],
+      "body": "001.bin"
+    },
+    {
+      "url": "https://science.nasa.gov/solar-system/planets/",
+      "status": 200,
+      "headers": [
+        [
+          "server",
+          "nginx"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 14:41:20 GMT"
+        ],
+        [
+          "content-type",
+          "text/html; charset=UTF-8"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "link",
+          "<https://science.nasa.gov/?p=98273>; rel=shortlink"
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "cache-control",
+          "max-age=300, must-revalidate"
+        ]
+      ],
+      "body": "002.bin"
+    }
+  ]
+}

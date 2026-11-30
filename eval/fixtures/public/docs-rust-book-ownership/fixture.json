@@ -1,0 +1,81 @@
+{
+  "case_id": "docs-rust-book-ownership",
+  "recorded_at": "2026-11-30T14:41:15.326389Z",
+  "user_agent": "SmartCrawler/0.1.0 (+https://github.com/MTawhid7/smart_crawler)",
+  "exchanges": [
+    {
+      "url": "https://doc.rust-lang.org/robots.txt",
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "text/plain"
+        ],
+        [
+          "content-length",
+          "382"
+        ],
+        [
+          "server",
+          "AmazonS3"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 03:44:26 GMT"
+        ],
+        [
+          "last-modified",
+          "Fri, 27 Nov 2026 19:27:56 GMT"
+        ],
+        [
+          "etag",
+          "\"b83010e1e6253e1240ac41453b990d61\""
+        ],
+        [
+          "age",
+          "39410"
+        ]
+      ],
+      "body": "001.bin"
+    },
+    {
+      "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "text/html"
+        ],
+        [
+          "server",
+          "AmazonS3"
+        ],
+        [
+          "date",
+          "Mon, 30 Nov 2026 01:47:22 GMT"
+        ],
+        [
+          "last-modified",
+          "Fri, 27 Nov 2026 19:24:57 GMT"
+        ],
+        [
+          "content-encoding",
+          "gzip"
+        ],
+        [
+          "etag",
+          "W/\"fa54ee44e40b89f1e2095be9ab09c3aa\""
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "age",
+          "46434"
+        ]
+      ],
+      "body": "002.bin"
+    }
+  ]
+}
