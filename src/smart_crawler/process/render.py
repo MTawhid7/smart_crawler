@@ -11,18 +11,10 @@ than using trafilatura's Markdown output, because we need:
 
 from __future__ import annotations
 
-import warnings
-
 import lxml.etree
 
 from smart_crawler.domain import Block, BlockKind
-
-with warnings.catch_warnings():
-    # trafilatura imports urllib3's optional SOCKS support, which warns when PySocks
-    # is absent. We never use a proxy (the network guard forbids it), so the
-    # warning is noise.
-    warnings.filterwarnings("ignore", message="SOCKS support in urllib3")
-    import trafilatura
+from smart_crawler.process._trafilatura import trafilatura
 
 _LINE_BREAK = "\x00"
 
