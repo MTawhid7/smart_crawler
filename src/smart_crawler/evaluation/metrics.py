@@ -35,6 +35,8 @@ class FetchScore:
     forbidden_found: list[str]
     missing_includes: list[str] = field(default_factory=list)
     present_excludes: list[str] = field(default_factory=list)
+    # Dates the pipeline set although the page states none (gold leaves them empty).
+    unstated_dates: list[str] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -44,6 +46,7 @@ class Aggregate:
     exclusion_precision: float | None  # micro-averaged over snippets
     metadata_accuracy: float | None  # micro-averaged over stated fields
     outcome_accuracy: float
+    unstated_dates: int = 0  # cases with at least one date the page does not state
 
 
 def _url_key(url: str) -> str:
@@ -114,6 +117,13 @@ def score_fetch(case: Case, gold: Gold, outcome: Outcome) -> FetchScore:
         forbidden_found=forbidden,
         missing_includes=missing,
         present_excludes=present,
+        unstated_dates=[
+            name
+            for name in ("published", "modified")
+            if document is not None
+            and getattr(gold.metadata, name) is None
+            and getattr(document, name)
+        ],
     )
 
 
@@ -133,6 +143,7 @@ def _aggregate(scores: list[FetchScore]) -> Aggregate:
         ),
         metadata_accuracy=_ratio(sum(fields), len(fields)),
         outcome_accuracy=sum(s.outcome_ok for s in scores) / len(scores),
+        unstated_dates=sum(bool(s.unstated_dates) for s in scores),
     )
 
 

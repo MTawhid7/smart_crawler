@@ -185,3 +185,15 @@ def test_a_reduced_precision_date_matches_by_prefix() -> None:
     assert score_fetch(case(), month, Outcome("document", dated)).metadata == {"published": True}
     other = gold(metadata=GoldMetadata(published="2023-08"))
     assert score_fetch(case(), other, Outcome("document", dated)).metadata == {"published": False}
+
+
+def test_dates_the_page_does_not_state_are_counted() -> None:
+    dated = document().model_copy(update={"published": "2024-01-01", "modified": None})
+    score = score_fetch(case(), gold(), Outcome("document", dated))
+    assert score.unstated_dates == ["published"]
+    stated = gold(metadata=GoldMetadata(published="2024-01-01"))
+    assert score_fetch(case(), stated, Outcome("document", dated)).unstated_dates == []
+    agg = aggregate(
+        [score, score_fetch(case(), stated, Outcome("document", dated))], statuses={"draft"}
+    )
+    assert agg["all"].unstated_dates == 1

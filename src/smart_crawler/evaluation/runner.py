@@ -150,15 +150,15 @@ def _aggregate_table(aggregates: dict[str, Aggregate]) -> list[str]:
         return ["No cases with this gold status yet."]
     lines = [
         "| Page type | Cases | Inclusion recall | Exclusion precision | Metadata accuracy "
-        "| Outcome accuracy |",
-        "|---|---|---|---|---|---|",
+        "| Outcome accuracy | Unstated dates |",
+        "|---|---|---|---|---|---|---|",
     ]
     for name, agg in aggregates.items():
         label = "**all**" if name == "all" else name
         lines.append(
             f"| {label} | {agg.cases} | {_percent(agg.inclusion_recall)} | "
             f"{_percent(agg.exclusion_precision)} | {_percent(agg.metadata_accuracy)} | "
-            f"{_percent(agg.outcome_accuracy)} |"
+            f"{_percent(agg.outcome_accuracy)} | {agg.unstated_dates} |"
         )
     return lines
 
@@ -205,8 +205,8 @@ def render_report(result: RunResult) -> str:
         "",
         "## Per case",
         "",
-        "| Case | Type | Gold | Outcome | Included | Excluded | Metadata |",
-        "|---|---|---|---|---|---|---|",
+        "| Case | Type | Gold | Outcome | Included | Excluded | Metadata | Unstated dates |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for s in result.scores:
         meta_ok = sum(s.metadata.values())
@@ -216,7 +216,7 @@ def render_report(result: RunResult) -> str:
             f"{'ok' if s.outcome_ok else 'WRONG'} | {s.included}/{s.include_total} | "
             f"{s.excluded}/{s.exclude_total} | {meta_ok}/{len(s.metadata)}"
             + (f" (wrong: {', '.join(wrong)})" if wrong else "")
-            + " |"
+            + f" | {', '.join(s.unstated_dates) or '—'} |"
         )
     if result.skipped:
         lines += ["", "## Skipped", "", "| Case | Reason |", "|---|---|"]
