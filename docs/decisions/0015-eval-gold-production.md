@@ -10,7 +10,7 @@ Every quality number in the project is measured against gold data: the correct m
 
 ## Decision
 
-- **Claude drafts the gold** following the annotation guidelines (`docs/evaluation/annotation-guidelines.md`). Claude is a different model family from the Gemini-based pipeline, which reduces shared blind spots.
+- **Claude drafts the gold** following the [annotation guidelines](../evaluation/annotation-guidelines.md). Claude is a different model family from the Gemini-based pipeline, which reduces shared blind spots.
 - **Scripts verify** that every gold quote and value exists verbatim (after normalization) in its fixture.
 - **The project owner reviews** a stratified ~20% sample — chosen per page type with a fixed random seed — plus every disputed item.
 - Each gold item has a status: `draft`, `human-verified` or `disputed`.

@@ -10,7 +10,7 @@ v0's roadmap marked five milestones "Implemented" that had never run against a r
 
 ## Decision
 
-We will develop against an **evaluation harness** ([design §6](../design/2026-11-30-v1-platform-design.md#6-development-strategy); evaluation methodology in `docs/evaluation/methodology.md`):
+We will develop against an **evaluation harness** ([design §6](../design/2026-11-30-v1-platform-design.md#6-development-strategy); [evaluation methodology](../evaluation/methodology.md)):
 
 - A versioned corpus of real and synthetic pages with gold data, recorded as fixtures and replayed offline in CI; periodic live runs.
 - Every case runs in capability tiers **D, D+L and D+L+A**; the difference is the degradation curve.

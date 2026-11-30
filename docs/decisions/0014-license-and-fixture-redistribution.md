@@ -12,7 +12,7 @@ The repository will be public on GitHub. The license determines which dependenci
 
 - The project is licensed under **Apache-2.0** (`LICENSE`, and `license = "Apache-2.0"` in `pyproject.toml`).
 - **Dependencies** must have compatible licenses; permissive licenses are preferred. Tools under AGPL/GPL or revenue-threshold licenses (e.g., Firecrawl, Marker, MinerU) may only be optional, separately installed adapters, and only after a license review recorded in an ADR.
-- **Fixtures:** only redistributable pages are committed — Wikipedia (CC BY-SA, with attribution), US federal public-domain pages, openly licensed papers, and our own synthetic pages — each with a license and attribution record. Everything else lives in a gitignored `eval/fixtures/local/` and is re-recorded by script (corpus spec in `docs/evaluation/corpus.md`).
+- **Fixtures:** only redistributable pages are committed — Wikipedia (CC BY-SA, with attribution), US federal public-domain pages, openly licensed papers, and our own synthetic pages — each with a license and attribution record. Everything else lives in a gitignored `eval/fixtures/local/` and is re-recorded by script ([corpus spec](../evaluation/corpus.md)).
 - **Public readiness** is checked in CI (`scripts/check_public_readiness.py`): no environment files, crawl output, databases, absolute home paths or secret-like strings in tracked files.
 - The crawler's contact URL is the repository URL; it is never a personal email address.
 
