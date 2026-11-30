@@ -21,6 +21,10 @@ The order follows reuse: everything depends on 1A; 1B measures every later miles
 
 ## Decisions taken while splitting the phase
 
-- **PDF parsing in the deterministic floor (1C).** The design names Docling for PDFs, but Docling's standard install pulls in PyTorch and downloads layout models from Hugging Face on first use. That breaks the floor's rule of "no model downloads" ([ADR 0012](../decisions/0012-capability-tiers-graceful-degradation.md)). 1C therefore uses a pure-Python PDF parser (pypdf) in the D tier, keeping page-level provenance, and offers Docling as an optional extra in the L tier. 1C records this in an ADR.
+- **PDF parsing in the deterministic floor (1C).** The design names Docling for PDFs, but Docling's standard install pulls in PyTorch and downloads layout models from Hugging Face on first use. That breaks the floor's rule of "no model downloads" ([ADR 0012](../decisions/0012-capability-tiers-graceful-degradation.md)). 1C therefore uses a pure-Python PDF parser (pypdf) in the D tier, keeping page-level provenance. The project owner wants Docling as the advanced parser in the L tier, an optional extra. pypdf cannot handle two cases that matter for research use:
+  - papers with complex LaTeX notation and equations;
+  - scanned books, which need OCR.
+
+  1C records this in an ADR. The Docling adapter lands with the document-parsing work of Phase 3, or earlier if the 1B corpus shows pypdf failing on these cases.
 - **When v0 code leaves the tree (1E).** The design's `frontier` and `discovery` packages would shadow v0's `frontier.py` and `discovery.py`, and v0's `crawler.py` imports both. v0 is therefore removed as a whole at the start of 1E, together with its 16 tests. v0 stays available at tag `v0-prototype`, and the assessment's `file:line` citations refer to that tag. Until then, no v1 module may reuse a v0 module name: `agent`, `browser`, `config`, `crawler`, `discovery`, `documents`, `extractor`, `frontier`, `main`, `retry`.
 - **The live contact URL (before 1B).** Live fetching refuses to run without `SMART_CRAWLER_CONTACT_URL` ([ADR 0008](../decisions/0008-crawler-etiquette.md)). 1A needs no live fetching, because its tests use in-process transports. 1B records fixtures from the live web, so the project owner sets the contact URL, to the GitHub repository URL, before 1B starts.
