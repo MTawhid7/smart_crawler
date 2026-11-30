@@ -18,6 +18,7 @@ from smart_crawler.domain.models import (
     Snapshot,
     StructuredData,
 )
+from smart_crawler.domain.urls import InvalidUrl, host_of, normalize_url, origin, robots_url
 
 __all__ = [
     "Access",
@@ -27,6 +28,7 @@ __all__ = [
     "DenyReason",
     "Document",
     "FetchTier",
+    "InvalidUrl",
     "Outlink",
     "PolicyDecision",
     "Redirect",
@@ -36,5 +38,9 @@ __all__ = [
     "Snapshot",
     "StructuredData",
     "document_id",
+    "host_of",
     "new_id",
+    "normalize_url",
+    "origin",
+    "robots_url",
 ]
